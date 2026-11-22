@@ -19,6 +19,8 @@ appear in the owner's own inbox should be added to `local/`, not here.
 - Cutshort (India): `from:cutshort.io`
 - foundit / Monster: `from:(monsterindia.com OR foundit.in)`. Skip "beware of fraudsters" and verify mails.
 - Glassdoor / Indeed / Instahyre / Wellfound: `from:(glassdoor.com OR indeed.com OR instahyre.com OR wellfound.com OR angel.co)`
+- Tech/Remote boards: `from:(dice.com OR weworkremotely.com OR remoteok.com OR flexjobs.com OR remote.co OR builtin.com OR underdog.io OR hired.com OR trueup.io)`
+- Startup boards: `from:(crunchboard.com OR ycombinator.com)`
 - Japan: `from:bizreach.co.jp`
 - Employer talent-community alerts: `subject:("jobs that match" OR "new jobs at" OR "matching jobs" OR "job alert" OR "is hiring" OR "early applicant")`
 - Recruiters (people): `newer_than:7d (subject:(opportunity OR role OR position OR opening OR hiring) OR "your profile") -from:(linkedin.com naukri.com hirist.tech cutshort.io monsterindia.com glassdoor.com indeed.com) -category:promotions`
@@ -59,6 +61,27 @@ appear in the owner's own inbox should be added to `local/`, not here.
 
 ## 4. Aggregators and regional boards (extend for your markets)
 
+### Tech & Startup Specialized
+
+- **Wellfound** (formerly AngelList): wellfound.com (10M+ job seekers, salary/equity transparent, startup-focused)
+- **Y Combinator Work at a Startup**: workatastartup.com (YC portfolio companies only, requires login)
+- **Dice**: dice.com (specialized IT/tech jobs, established 1990, tech-only focus)
+- **Crunchboard**: crunchboard.com (TechCrunch's job board, tech-savvy audience)
+- **Built In**: builtin.com (tech startups across US cities)
+- **Underdog.io**: underdog.io (curated for experienced tech professionals)
+- **TrueUp**: trueup.io (AI-powered tech job scanner for startups and big tech)
+- **Hired**: hired.com (reverse marketplace for engineers, data scientists, UX designers)
+
+### Remote Work Specialized
+
+- **We Work Remotely**: weworkremotely.com (largest remote work community, GitHub/Zapier/Basecamp)
+- **Remote.co**: remote.co (curated fully remote positions with culture info)
+- **FlexJobs**: flexjobs.com (vetted remote/flexible jobs, scam-free)
+- **RemoteWeek**: remoteweek.io (verified high-quality remote jobs)
+- **Remote OK**: remoteok.com/api?tag=backend (live-tested API available)
+
+### General & Regional
+
 - Google Jobs coverage via web search: `site:job-boards.greenhouse.io OR site:boards.greenhouse.io "{{loc}}" "Senior" backend`. Repeat for `site:jobs.lever.co`, `site:jobs.ashbyhq.com`, `site:myworkdayjobs.com`, `site:jobs.smartrecruiters.com` and `site:apply.workable.com`.
 - India: naukri.com, instahyre.com, hirist.tech, cutshort.io, foundit.in, wellfound.com, iimjobs.com.
 - Singapore: MyCareersFuture API (live-tested) `POST https://api.mycareersfuture.gov.sg/v2/search?limit=20&page=0` with body `{"search":"senior software engineer","sortBy":["new_posting_date"]}`. Detail: `GET /v2/jobs/{uuid}`. Employment Pass eligibility uses COMPASS (mom.gov.sg).
@@ -66,8 +89,8 @@ appear in the owner's own inbox should be added to `local/`, not here.
 - Germany / EU: Arbeitnow API (live-tested) `GET https://www.arbeitnow.com/api/job-board-api` (also arbeitnow.com/visa-sponsorship-jobs), berlinstartupjobs.com, welcometothejungle.com.
 - UK: GOV.UK "Register of licensed sponsors: workers" (CSV, refreshed often). Use it to check sponsorship and to discover employers (filter to "Skilled Worker").
 - Thailand: th.jobsdb.com.
-- US / remote: remoteok.com/api?tag=backend (live-tested), weworkremotely.com, builtin.com.
-- Global: levels.fyi/jobs (browser only), hiring.cafe (browser), HN "Who is hiring" via `https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring` (live-tested), workatastartup.com (login).
+- US / remote: builtin.com, hiring.cafe (browser).
+- Global: levels.fyi/jobs (browser only), HN "Who is hiring" via `https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring` (live-tested).
 
 ## 5. New-board discovery
 

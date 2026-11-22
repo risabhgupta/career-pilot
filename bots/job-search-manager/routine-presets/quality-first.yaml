@@ -18,12 +18,17 @@ parameters:
 
   # Sources (highly curated)
   enable_linkedin_guest: true
+  enable_linkedin_easy_apply: true  # Apply via LinkedIn for dream roles
   enable_ats_apis: true
-  enable_job_boards: false
+  enable_job_boards: false  # Dream roles only - no generic boards
+  enable_job_board_apply: false  # Dream roles only - employer sites preferred
   enable_email_alerts: true
 
   # Only from specific companies/sources
   whitelist_companies_only: false  # Set to true + define whitelist
+
+  # Multi-channel strategy (apply both on employer site AND LinkedIn for dream roles)
+  dual_channel_application: true  # Every channel counts for dream roles
 
   # LinkedIn (read-only essentially)
   linkedin_profile_views_per_day: 5

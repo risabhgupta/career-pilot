@@ -18,9 +18,14 @@ parameters:
 
   # Sources (prioritize high-quality)
   enable_linkedin_guest: true
+  enable_linkedin_easy_apply: true  # Apply via LinkedIn for maximum reach
   enable_ats_apis: true
-  enable_job_boards: false  # Disable generic boards
+  enable_job_boards: false  # Disable generic boards for quality focus
+  enable_job_board_apply: false  # Quality focus - employer sites only
   enable_email_alerts: true
+
+  # Multi-channel strategy (apply both on employer site AND LinkedIn for top roles)
+  dual_channel_application: true  # Apply via both LinkedIn AND employer ATS
 
   # LinkedIn (minimal activity)
   linkedin_profile_views_per_day: 10

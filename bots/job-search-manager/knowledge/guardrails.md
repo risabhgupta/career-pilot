@@ -37,16 +37,18 @@ relax a rule for one named action only.
 
 ## Platforms
 
-1. **No LinkedIn Easy Apply** and no aggregator one-click apply (Indeed,
-   Naukri, and similar) unless the routine enables it. Discover there, then
-   apply on the employer's own site or ATS. List Easy-Apply-only roles for
-   the owner.
-2. LinkedIn is read-only (guest search, viewing). Change the profile only
-   when the owner asks for a specific change.
-3. Respect rate limits: keep at least 3 s between guest-search calls and stop
+1. **LinkedIn Easy Apply is allowed** when enabled in the routine. Apply both on
+   the employer's own site/ATS (preferred) AND via LinkedIn Easy Apply if available.
+   This maximizes application reach across all channels.
+2. **Aggregator applications** (Indeed, Naukri, Glassdoor, etc.) are allowed when
+   enabled in the routine. Prefer the employer's own site, but also apply through
+   the aggregator to increase visibility.
+3. LinkedIn profile changes require owner approval. Job discovery and applications
+   (Easy Apply) are automated when enabled.
+4. Respect rate limits: keep at least 3 s between guest-search calls and stop
    on HTTP 429. Do not try to defeat bot detection. Make one attempt at a
    captcha, then hand it to the owner.
-4. Run one browser worker at a time per account.
+5. Run one browser worker at a time per account.
 
 ## Secrets and personal data
 

@@ -18,9 +18,14 @@ parameters:
 
   # Sources (all enabled)
   enable_linkedin_guest: true
+  enable_linkedin_easy_apply: true  # Apply via LinkedIn for maximum reach
   enable_ats_apis: true
   enable_job_boards: true
+  enable_job_board_apply: true  # Apply through aggregators (Indeed, Glassdoor, etc.)
   enable_email_alerts: true
+
+  # Multi-channel strategy (apply both on employer site AND aggregators)
+  dual_channel_application: true  # Apply via both LinkedIn/boards AND employer ATS
 
   # LinkedIn (higher limits, use with caution)
   linkedin_profile_views_per_day: 20
