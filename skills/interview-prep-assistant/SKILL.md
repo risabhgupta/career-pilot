@@ -22,6 +22,7 @@ Helps candidates prepare thoroughly for upcoming interviews by researching the c
 ### 1. Company Deep Dive
 
 **Public Company Research:**
+
 - Recent news (last 3-6 months)
 - Product launches, acquisitions, funding rounds
 - Quarterly earnings, growth metrics
@@ -30,6 +31,7 @@ Helps candidates prepare thoroughly for upcoming interviews by researching the c
 - LinkedIn company page (size, recent hires, focus areas)
 
 **Tech Stack Research:**
+
 - Engineering blog posts
 - Open source projects (GitHub)
 - Job postings (what technologies they're hiring for)
@@ -37,6 +39,7 @@ Helps candidates prepare thoroughly for upcoming interviews by researching the c
 - Patents filed (for innovation areas)
 
 **Culture & Values:**
+
 - Mission statement
 - Leadership team backgrounds
 - Company values (from website)
@@ -44,6 +47,7 @@ Helps candidates prepare thoroughly for upcoming interviews by researching the c
 - Work-life balance indicators (Glassdoor, Blind)
 
 **Generate Brief:**
+
 ```markdown
 # Interview Prep: [Company Name] - [Role]
 
@@ -80,12 +84,14 @@ Helps candidates prepare thoroughly for upcoming interviews by researching the c
 ### 2. Interviewer Research (if names known)
 
 **For each interviewer:**
+
 - LinkedIn profile (role, background, tenure)
 - Recent posts/articles they've shared
 - Common ground (same school, previous companies, interests)
 - Their role relative to yours (future manager, peer, skip-level)
 
 **Generate Briefing:**
+
 ```markdown
 ## Interviewers
 
@@ -109,6 +115,7 @@ Helps candidates prepare thoroughly for upcoming interviews by researching the c
 Extract candidate experiences and format as STAR stories for behavioral questions.
 
 **STAR Format:**
+
 - **Situation:** Context, challenge, constraints
 - **Task:** What needed to be done, your responsibility
 - **Action:** Specific steps you took, decisions you made
@@ -189,6 +196,7 @@ Extract candidate experiences and format as STAR stories for behavioral question
 ```
 
 **Skill generates 5-7 STAR stories covering:**
+
 - Technical challenges
 - Cross-functional collaboration
 - Leadership/mentorship
@@ -201,6 +209,7 @@ Extract candidate experiences and format as STAR stories for behavioral question
 **Technical Questions (by role type):**
 
 Backend/Systems:
+
 - Design a URL shortener (system design)
 - Implement LRU cache (coding)
 - Explain CAP theorem and when to choose what (concepts)
@@ -208,6 +217,7 @@ Backend/Systems:
 - Design rate limiter (system design)
 
 GenAI/ML:
+
 - Explain RAG architecture and trade-offs
 - When to use fine-tuning vs. prompt engineering?
 - How to evaluate LLM output quality?
@@ -215,6 +225,7 @@ GenAI/ML:
 - Explain embedding models
 
 **Behavioral Questions (common):**
+
 - Tell me about a time you disagreed with a teammate
 - Describe a project that failed and what you learned
 - How do you prioritize when you have too much work?
@@ -224,11 +235,13 @@ GenAI/ML:
 **Role-Specific Questions:**
 
 For Staff+ roles:
+
 - How do you drive technical strategy?
 - Tell me about a time you influenced without authority
 - How do you handle technical debt decisions?
 
 For Manager roles:
+
 - How do you handle underperformers?
 - Describe your engineering management philosophy
 - How do you build trust with a new team?
@@ -236,6 +249,7 @@ For Manager roles:
 ### 5. Salary Negotiation Data
 
 **Research salary bands:**
+
 - Levels.fyi (by company, level, location)
 - Glassdoor salary reports
 - Blind (anonymous discussions)
@@ -243,6 +257,7 @@ For Manager roles:
 - Comparably
 
 **Generate Report:**
+
 ```markdown
 ## Salary Data: Senior Software Engineer at [Company]
 
@@ -274,6 +289,7 @@ For Manager roles:
 ### 6. Follow-Up Email Templates
 
 **After phone screen:**
+
 ```markdown
 Subject: Thank you - [Your Name] - [Role Title]
 
@@ -290,6 +306,7 @@ Best regards,
 ```
 
 **After technical interview:**
+
 ```markdown
 Subject: Thank you - [Your Name] - [Role Title] Interview
 
@@ -308,6 +325,7 @@ Best,
 ```
 
 **After final round:**
+
 ```markdown
 Subject: Thank you - [Your Name] - [Role Title] Final Round
 

@@ -9,16 +9,19 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** Salary should be within ±20% of market rate for role/location
 
 **Checks:**
+
 - Extract salary from job description
 - Compare to candidate's target salary (from profile preferences)
 - Validate against market data (Glassdoor, Levels.fyi, Salary.com)
 
 **Thresholds:**
+
 - ✅ **PASS:** Within ±20% of market median
 - ⚠️ **WARN:** ±20-30% of market (review recommended)
 - ❌ **FAIL:** >30% gap (skip application or flag for review)
 
 **Examples:**
+
 - Job offers $150k, market median $140k → PASS (within 20%)
 - Job offers $100k, market median $140k → WARN (29% below market)
 - Job offers $200k, candidate expects $100k → FAIL (candidate underpriced)
@@ -28,16 +31,19 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** Candidate must have ≥60% of required skills
 
 **Checks:**
+
 - Extract "Required" or "Must have" skills from job description
 - Match against candidate skills list
 - Weight by skill importance (more weight to frequently mentioned skills)
 
 **Thresholds:**
+
 - ✅ **PASS:** ≥60% match
 - ⚠️ **WARN:** 40-59% match (consider if growth role)
 - ❌ **FAIL:** <40% match (poor fit)
 
 **Examples:**
+
 - Job requires [Java, Spring, Kafka, AWS, Docker] (5 skills)
 - Candidate has [Java, Spring, AWS, GCP, Kubernetes] (3/5 match) → 60% PASS
 - Candidate has [Python, Django, PostgreSQL] (0/5 match) → FAIL
@@ -47,21 +53,25 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** Candidate experience within ±2 years of requirement
 
 **Checks:**
+
 - Extract YoE requirement from job title/description
 - Calculate candidate total experience from profile
 - Account for seniority level mismatch
 
 **Thresholds:**
+
 - ✅ **PASS:** Within ±2 years
 - ⚠️ **WARN:** 2-4 years gap (may stretch)
 - ❌ **FAIL:** >4 years gap
 
 **Examples:**
+
 - Job: "5+ years required", Candidate: 7 years → PASS
 - Job: "Senior (5-8 years)", Candidate: 3 years → WARN (2 years short)
 - Job: "Principal (10+ years)", Candidate: 3 years → FAIL (7 years short)
 
 **Special cases:**
+
 - If job says "or equivalent experience," pass if candidate has 60% skills match
 - If candidate has advanced degree, count as +2 years experience
 
@@ -70,16 +80,19 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** Job location matches candidate preferences
 
 **Checks:**
+
 - Extract location requirement (onsite/hybrid/remote, city)
 - Match against candidate location preferences
 - Check visa/sponsorship requirements
 
 **Thresholds:**
+
 - ✅ **PASS:** Exact match or remote-eligible
 - ⚠️ **WARN:** Hybrid when candidate prefers remote (ask)
 - ❌ **FAIL:** Onsite location not in candidate's list, no relocation
 
 **Examples:**
+
 - Job: "Remote US", Candidate: "Remote US" → PASS
 - Job: "San Francisco onsite", Candidate: [SF, NYC] → PASS
 - Job: "London onsite", Candidate: "Remote only, US" → FAIL
@@ -89,11 +102,13 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** If candidate needs sponsorship, job must offer it
 
 **Checks:**
+
 - Check if candidate requires sponsorship (from preferences)
 - Scan job description for "sponsorship available" or "must be authorized to work"
 - If unclear, mark as WARN for manual review
 
 **Thresholds:**
+
 - ✅ **PASS:** Candidate doesn't need sponsorship OR job offers it
 - ⚠️ **WARN:** Job unclear about sponsorship
 - ❌ **FAIL:** Job explicitly says "no sponsorship" and candidate needs it
@@ -103,16 +118,19 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** Hard education requirements must be met
 
 **Checks:**
+
 - Extract education requirement (BS, MS, PhD required/preferred)
 - Match against candidate education
 - "Preferred" is not a blocker
 
 **Thresholds:**
+
 - ✅ **PASS:** Meets "required" education OR equivalent experience
 - ⚠️ **WARN:** Lacks "preferred" education
 - ❌ **FAIL:** Lacks "required" education with no workaround
 
 **Examples:**
+
 - Job: "BS in CS required", Candidate: BS in CS → PASS
 - Job: "BS required", Candidate: Self-taught + 8 years exp → PASS (equivalent)
 - Job: "PhD required", Candidate: BS → FAIL (unless "or equivalent")
@@ -122,10 +140,12 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** If job requires clearance, candidate must have or be eligible
 
 **Checks:**
+
 - Scan for "Top Secret", "Secret", "must be US citizen" keywords
 - Check candidate citizenship/clearance status (if provided)
 
 **Thresholds:**
+
 - ✅ **PASS:** Has clearance OR eligible to obtain
 - ❌ **FAIL:** Clearance required, candidate not eligible
 
@@ -134,10 +154,12 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** Candidate willing to meet travel requirements
 
 **Checks:**
+
 - Extract travel requirement (10% travel, 50% travel, frequent travel)
 - Match against candidate preferences
 
 **Thresholds:**
+
 - ✅ **PASS:** ≤25% travel or candidate accepts travel
 - ⚠️ **WARN:** 25-50% travel (review)
 - ❌ **FAIL:** >50% travel and candidate prefers no travel
@@ -147,16 +169,19 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** Job seniority aligns with candidate level
 
 **Checks:**
+
 - Classify job: Junior, Mid, Senior, Staff, Principal, etc.
 - Compare to candidate's current level + target level
 - Allow applying to same level or one level up
 
 **Thresholds:**
+
 - ✅ **PASS:** Same level or +1 level
 - ⚠️ **WARN:** +2 levels (stretch role)
 - ❌ **FAIL:** -1 level (step down) unless candidate opts in
 
 **Examples:**
+
 - Candidate: "Senior SWE", Job: "Staff SWE" → PASS (+1 level)
 - Candidate: "Senior SWE", Job: "Principal" → WARN (+2 levels)
 - Candidate: "Senior SWE", Job: "Mid-level SWE" → FAIL (step down)
@@ -166,11 +191,13 @@ Pre-flight checks to prevent common auto-apply mistakes and ensure application q
 **Rule:** If job requires specific domain expertise, candidate should have it
 
 **Checks:**
+
 - Extract industry keywords (fintech, healthcare, e-commerce, etc.)
 - Match against candidate domain experience
 - General software skills transfer across industries (don't be too strict)
 
 **Thresholds:**
+
 - ✅ **PASS:** Domain match OR transferable skills
 - ⚠️ **WARN:** No domain match but candidate has related experience
 - ❌ **FAIL:** Highly specialized domain (e.g., medical devices) with no relevance
@@ -194,6 +221,7 @@ confidence = (
 ```
 
 **Thresholds:**
+
 - **≥70%:** Auto-apply ✅
 - **50-69%:** Review queue (flag for user) ⚠️
 - **<50%:** Skip application ❌
@@ -232,13 +260,14 @@ Applications with <70% confidence go to `local/review_queue.md`:
 - ❌ Don't agree to terms candidate hasn't reviewed (arbitration, non-compete)
 
 **When uncertain:**
+
 - Leave form field blank and flag for manual review
 - Add to review queue with explanation
 - Do NOT submit application until owner reviews
 
 ## Form Field Validation
 
-### Common auto-fill mistakes to prevent:
+### Common auto-fill mistakes to prevent
 
 1. **Salary expectation** = exact current salary (may lowball)
    - ✅ Use target_salary_min from preferences
@@ -264,6 +293,7 @@ Applications with <70% confidence go to `local/review_queue.md`:
 ## Implementation
 
 Auto-apply cycle should:
+
 1. **Pre-screen** job posting with validation rules
 2. **Calculate confidence score** (0-100)
 3. **Route to queue** if score <70%
@@ -271,6 +301,7 @@ Auto-apply cycle should:
 5. **Log validation results** to tracker
 
 Example validation log entry:
+
 ```yaml
 - company: Acme Corp
   role: Senior Backend Engineer

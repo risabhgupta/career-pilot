@@ -68,7 +68,7 @@
             "properties": {
               "theme": { "type": "string", "enum": ["band", "minimal"] },
               "font": { "type": "string" },
-              "accent": { "type": "string", "pattern": "^[0-9A-F]{6}$" }
+              "accent": { "type": "string", "pattern": "^[0-9A-Fa-f]{6}$" }
             }
           },
           "metrics": {

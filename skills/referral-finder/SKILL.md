@@ -29,6 +29,7 @@ Find warm introductions and referral opportunities at target companies. Referral
 ### 1. Identify Target Companies
 
 From:
+
 - `local/tracker.md` - companies you're interested in
 - `local/target_companies.yaml` - dream companies list
 - Job search results - companies with matching roles
@@ -36,21 +37,25 @@ From:
 ### 2. Find Connections (Read-Only)
 
 **1st-degree LinkedIn connections:**
+
 - Search candidate's LinkedIn connections for people at target company
 - Filter by relevant departments (Engineering, Product, Hiring)
 - Prioritize: same team > same function > same company
 
 **2nd-degree connections (mutual connections):**
+
 - Find mutual friends who know someone at target company
 - Alumni from same school
 - Former colleagues from previous companies
 
 **Alumni networks:**
+
 - University alumni working at target company
 - Bootcamp/program alumni
 - Professional association members
 
 **GitHub/Open Source:**
+
 - Developers who contribute to same projects
 - People who star/fork your repositories
 - Conference co-speakers/attendees
@@ -58,18 +63,21 @@ From:
 ### 3. Connection Assessment
 
 **Strong connections (ask directly):**
+
 - Worked together previously
 - Interacted recently (last 6 months)
 - Strong professional relationship
 - Same team/project experience
 
 **Moderate connections (warm intro via mutual):**
+
 - 2nd-degree via strong mutual connection
 - Alumni from same program
 - Same interest group/community
 - Interacted occasionally
 
 **Weak connections (network building first):**
+
 - 2nd-degree via weak mutual
 - Same school but different years/majors
 - Just connected, no interaction
@@ -78,6 +86,7 @@ From:
 ### 4. Generate Referral Request Messages
 
 **Principles:**
+
 - **Personalize:** Mention specific connection (how you know them, common experience)
 - **Be specific:** Which role, why you're interested, what you bring
 - **Make it easy:** Provide resume, offer to send info they need
@@ -85,6 +94,7 @@ From:
 - **Follow up:** Thank them regardless of outcome
 
 **Template for Strong Connection:**
+
 ```markdown
 Subject: Catching up + asking for a favor
 
@@ -103,6 +113,7 @@ Thanks!
 ```
 
 **Template for Alumni Connection:**
+
 ```markdown
 Subject: Fellow [University] alum interested in [Company]
 
@@ -123,6 +134,7 @@ Go [school mascot]!
 ```
 
 **Template for 2nd-Degree (via mutual friend):**
+
 ```markdown
 To mutual friend:
 
@@ -199,6 +211,7 @@ Track in `local/referrals.md`:
 6. **Meetups:** Attend local meetups where their engineers speak
 
 **Timeline for cold → warm:**
+
 - Engage with content: 2-4 weeks
 - Comment on 3-5 posts meaningfully
 - Share one of their articles with your perspective
@@ -209,11 +222,13 @@ Track in `local/referrals.md`:
 ### 7. Informational Interview Requests
 
 **When to use:**
+
 - No open role, but want to learn about company
 - Building relationship before asking for referral
 - Career advice from someone in target role
 
 **Template:**
+
 ```markdown
 Subject: Informational chat about [Company/Role]?
 
@@ -232,7 +247,8 @@ Thanks for considering!
 
 ## Referral Etiquette
 
-### DO:
+### DO
+
 - ✅ Personalize every request
 - ✅ Make it easy for them (provide resume, talking points)
 - ✅ Give them an out ("No pressure if timing isn't right")
@@ -241,7 +257,8 @@ Thanks for considering!
 - ✅ Offer to return the favor in the future
 - ✅ Respect their time (keep initial ask short)
 
-### DON'T:
+### DON'T
+
 - ❌ Mass message 20 people at same company
 - ❌ Ask for referral immediately after connecting (cold)
 - ❌ Send generic copy-paste messages
@@ -253,17 +270,20 @@ Thanks for considering!
 ## Follow-Up Strategy
 
 **After referral request:**
+
 - Day 3-4: Gentle follow-up if no response
 - Day 7: Final follow-up, then move on
 - After 2 no-responses: Don't ask again
 
 **After referral submitted:**
+
 - Week 1: "Any updates from your side?"
 - Week 2: "Still in process, will keep you posted"
 - After interview: "Had interview, went well! Thanks again"
 - After outcome: "Got offer/rejection - appreciate your help!"
 
 **Keep them updated:**
+
 - Referrers want to know outcome (reflects on them)
 - Brief updates: "Phone screen scheduled", "Moving to final round"
 - Always close the loop: "Accepted offer" or "Decided to go elsewhere"
@@ -271,11 +291,13 @@ Thanks for considering!
 ## Output
 
 **Generated files:**
+
 - `local/referrals.md` - tracking all referral asks
 - `local/referral_messages_[company].md` - draft messages per company
 - `local/network_map.yaml` - connections at target companies
 
 **Metrics to track:**
+
 - Referral ask success rate (% who agree to refer)
 - Referral → interview rate
 - Referral → offer rate
@@ -310,6 +332,7 @@ Thanks for considering!
 **Outcome:** 2 offers from 15 referrals (13% conversion)
 
 **Compare to cold applications:**
+
 - 100 cold applications
 - 5 interviews (5%)
 - 1-2 offers (20-40% interview → offer)

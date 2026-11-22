@@ -82,18 +82,31 @@ v0.3.0: ~75% complete
 - ⏳ Test suite (future)
 - ⏳ HTML reports (future)
 - ⏳ Error recovery (future)
+## [0.2.1] - 2026-11-23
+
+### Fixed
+
+- `analytics_engine.py`: previous-period trend was always +0.0%; ATS acknowledgements ("submitted", "under review") no longer count as replies; funnel is cumulative; applications younger than `--min-age-days` (default 14) are not judged; `--min-sample` gate before recommendations; role types match whole words; later tables and `| --- |` rows parsed; medium-priority advice printed; summary interview count matches the funnel. Added `--tracker`, `--dry-run`, `--min-age-days`, `--min-sample`.
+- `optimize_ats.py`: reads PDF/DOCX resumes and strips HTML from JDs; word-form matching; keeps C++, C#, CI/CD, Go; acronyms and skills match whole words only; under-used keywords no longer reported as stuffed; no double penalty for gaps; tips no longer suggest claiming experience; dropped outdated "DOCX beats PDF" advice; warns on 404/JS-only JD pages.
+- CI: narrow per-file allowlist (`scripts/pii_allowlist.txt`) for fictional salary examples; markdown lint errors fixed; schema colour field accepts lowercase hex; CV-version example validated against its schema.
+
+### Changed
+
+- Docs and skills reworded so referral and interview features stay draft-only and fact-based (no automated LinkedIn actions, no invented STAR numbers or salaries).
 
 ## [0.2.0] - 2026-11-23
 
 ### Added
 
 **Analytics & Metrics:**
+
 - `analytics-optimizer` skill: Track response rates, interview conversion, offer rates by source/version/role type
 - `analytics_engine.py` script: Automated metrics computation and recommendation generation
 - Analytics reporting system with weekly summaries and actionable insights
 - North-star metric tracking (response rate target: 5-10%)
 
 **Resume Optimization:**
+
 - Resume A/B testing system with multiple targeted versions (technical, leadership, GenAI specialist, fullstack, startup)
 - `cv_version.schema.json`: Schema for defining resume variants with performance tracking
 - `cv_versions.example.yaml`: 5 pre-built resume versions with different emphasis
@@ -103,6 +116,7 @@ v0.3.0: ~75% complete
 - Match score algorithm (0-100) for job-resume alignment
 
 **LinkedIn Safety:**
+
 - `linkedin_safety.md`: Comprehensive 2025-2026 rate limit guidelines
 - `linkedin_state.yaml`: Activity tracking, acceptance rate monitoring, warm-up protocol
 - Business hours enforcement (Mon-Fri 9am-6pm, no weekends)
@@ -111,6 +125,7 @@ v0.3.0: ~75% complete
 - Warm-up protocol for new/inactive accounts (gradual ramp over 5 weeks)
 
 **Application Validation:**
+
 - `validation_rules.md`: 10-category pre-flight validation system
 - Confidence scoring (0-100) with auto-apply thresholds (≥70% apply, <50% skip)
 - Review queue for flagged applications (50-69% confidence)
@@ -118,12 +133,14 @@ v0.3.0: ~75% complete
 - Salary validation (±20% market rate), skills match (≥60%), experience match (±2 years)
 
 **Company Intelligence:**
+
 - `company_history.yaml`: Track all applications per company with response rates
 - Automatic blacklist after 3 no-responses → 1 year cooldown
 - Per-company application limits (max 5 lifetime, 2/year, 1/quarter)
 - Cooldown policies (90-730 days depending on outcome)
 
 **Interview Preparation:**
+
 - `interview-prep-assistant` skill: Comprehensive prep 24-48h before interviews
 - Company deep dive (news, tech stack, culture, recent activity)
 - Interviewer research (LinkedIn profiles, common ground, talking points)
@@ -133,6 +150,7 @@ v0.3.0: ~75% complete
 - Follow-up email templates (phone screen, technical, final round)
 
 **Referral Finding:**
+
 - `referral-finder` skill: Identify connections at target companies (10-20x higher response rate)
 - Connection assessment (strong/moderate/weak)
 - Personalized referral request message templates
@@ -142,12 +160,14 @@ v0.3.0: ~75% complete
 - Referral etiquette guidelines and ROI analysis
 
 **New Templates:**
+
 - `cv_versions.example.yaml`
 - `analytics.example.yaml`
 - `linkedin_state.example.yaml`
 - `company_history.example.yaml`
 
 **New State Paths:**
+
 - `local/analytics.yaml` - metrics tracking
 - `local/cv_versions.yaml` - resume variants config
 - `local/linkedin_state.yaml` - rate limit monitoring
@@ -172,6 +192,7 @@ v0.3.0: ~75% complete
 ### Research-Driven
 
 Based on extensive research:
+
 - LinkedIn rate limits and safety (3 sources)
 - ATS optimization best practices (4 sources)
 - Job search metrics and success rates (4 sources)

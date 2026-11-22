@@ -63,6 +63,7 @@ Tracks and analyzes job application performance metrics to identify what's worki
 ## Process
 
 ### 1. Data collection
+
 ```yaml
 # Read tracker entries
 - Parse application records (company, role, source, date, status, resume_version)
@@ -72,6 +73,7 @@ Tracks and analyzes job application performance metrics to identify what's worki
 ```
 
 ### 2. Metric computation
+
 ```python
 # Core calculations
 response_rate = (num_responses / num_applications) * 100
@@ -89,6 +91,7 @@ monthly_trend = compare_to_previous_period()
 ```
 
 ### 3. Anomaly detection
+
 - Alert if response rate drops >30% from baseline
 - Flag sources with 0% response after 20+ applications
 - Identify resume versions underperforming by >50%
@@ -97,28 +100,33 @@ monthly_trend = compare_to_previous_period()
 ### 4. Recommendations
 
 **If response rate < 5%:**
+
 - Resume needs optimization (keywords, ATS formatting)
 - May be applying to mismatched roles
 - Cover letter/application answers need work
 - Consider narrowing target criteria
 
 **If interview rate low but response rate OK:**
+
 - Recruiter screening issues
 - Phone screen preparation needed
 - Salary expectations may be misaligned
 
 **If offer rate low but interview rate OK:**
+
 - Interview preparation needs work
 - Technical skills gap
 - Behavioral interview training
 - May be interviewing for wrong level
 
 **Source optimization:**
+
 - Double down on sources with >10% response rate
 - Reduce or stop sources with <2% after 30+ applications
 - Prioritize referrals (typically 10-20x higher response)
 
 **Resume version optimization:**
+
 - Use version with highest response rate for similar roles
 - A/B test versions on similar companies
 - Retire underperforming versions after 50 applications
@@ -221,11 +229,13 @@ alert_threshold: 0.05  # response rate below this triggers urgent alert
 ## Integration
 
 The job-digest skill should include analytics summary in weekly reports:
+
 - Current response rate + trend
 - Top 3 recommendations
 - Pipeline health check
 
 The auto-apply-job-cycle skill should:
+
 - Avoid sources flagged as "STOP"
 - Prefer sources with >10% response rate
 - Use best-performing resume version for each role type
