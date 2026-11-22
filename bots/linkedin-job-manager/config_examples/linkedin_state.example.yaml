@@ -1,0 +1,97 @@
+# LinkedIn activity tracking and rate limit monitoring
+# Location: local/linkedin_state.yaml (git-ignored)
+# Auto-updated by auto-apply-job-cycle skill
+
+schema_version: "1.0"
+last_updated: "2025-01-15T14:30:00"
+
+account_info:
+  account_type: free  # free | premium
+  account_age_days: 180
+  warm_up_phase: false  # true for new/inactive accounts
+  warm_up_week: 0  # 0 = fully warmed up, 1-5 = warmup in progress
+
+daily_limits:
+  # Resets at midnight in owner's timezone
+  connection_requests:
+    limit: 20  # Safe limit for this account
+    sent_today: 12
+    last_reset: "2025-01-15T00:00:00"
+
+  messages:
+    limit: 35
+    sent_today: 8
+    last_reset: "2025-01-15T00:00:00"
+
+  profile_views:
+    limit: 70
+    viewed_today: 23
+    last_reset: "2025-01-15T00:00:00"
+
+  searches:
+    limit: 15
+    performed_today: 3
+    last_reset: "2025-01-15T00:00:00"
+
+  easy_apply:
+    limit: 5  # Very conservative
+    applied_today: 0
+    last_reset: "2025-01-15T00:00:00"
+
+acceptance_tracking:
+  connection_requests_sent: 150
+  connection_requests_accepted: 52
+  acceptance_rate: 34.7  # percentage
+  last_7_days:
+    sent: 85
+    accepted: 28
+    rate: 32.9
+  status: healthy  # healthy | warning | danger
+
+weekly_tracking:
+  week_start: "2025-01-13"
+  connections_this_week: 95
+  messages_this_week: 142
+  weekly_connection_limit: 140
+
+restrictions:
+  is_restricted: false
+  restriction_start: null
+  restriction_end: null
+  restriction_reason: null
+  cooldown_days_remaining: 0
+
+activity_schedule:
+  # Business hours only (owner's timezone)
+  active_days: [1, 2, 3, 4, 5]  # Mon-Fri (0=Sunday)
+  active_hours_start: "09:00"
+  active_hours_end: "18:00"
+  exclude_hours: ["12:00-13:00"]  # Lunch break
+  randomization_minutes: 30  # ±30 min variance
+
+last_activity:
+  timestamp: "2025-01-15T14:15:00"
+  action: profile_view
+  target: "linkedin.com/in/john-doe"
+
+activity_log:
+  # Last 100 actions (for pattern detection)
+  - timestamp: "2025-01-15T14:15:00"
+    action: profile_view
+    success: true
+  - timestamp: "2025-01-15T13:45:00"
+    action: connection_request
+    success: true
+    personalized: true
+  - timestamp: "2025-01-15T11:30:00"
+    action: message
+    success: true
+    type: draft
+
+warnings:
+  - timestamp: "2025-01-10T15:00:00"
+    type: acceptance_rate_low
+    message: "Acceptance rate dropped to 28%. Reducing connection volume."
+    action_taken: "Reduced daily limit from 25 to 20"
+
+safety_mode: conservative  # conservative | moderate | aggressive

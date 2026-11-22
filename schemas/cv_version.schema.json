@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/grok-bot/schemas/cv_version.schema.json",
+  "title": "CV Version Configuration",
+  "description": "Defines multiple resume versions for A/B testing and role-specific targeting",
+  "type": "object",
+  "required": ["schema_version", "versions"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "default_version": {
+      "type": "string",
+      "description": "Name of the default version to use when role type is unclear"
+    },
+    "versions": {
+      "type": "array",
+      "description": "List of resume versions with different emphases",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "target_roles"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "description": "Version identifier (e.g., 'technical-v2', 'leadership-v1')"
+          },
+          "description": {
+            "type": "string",
+            "description": "What this version emphasizes"
+          },
+          "target_roles": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Role types this version works best for"
+          },
+          "emphasize": {
+            "type": "object",
+            "description": "What to emphasize in this version",
+            "properties": {
+              "skills": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Skill categories to highlight"
+              },
+              "experience_keywords": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Keywords to emphasize in experience bullets"
+              },
+              "summary_focus": {
+                "type": "string",
+                "description": "What to emphasize in the summary"
+              },
+              "bullet_prioritization": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Bullet point keywords to prioritize (shown first)"
+              }
+            }
+          },
+          "deemphasize": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "What to downplay or omit"
+          },
+          "style_overrides": {
+            "type": "object",
+            "description": "Override default style settings",
+            "properties": {
+              "theme": { "type": "string", "enum": ["band", "minimal"] },
+              "font": { "type": "string" },
+              "accent": { "type": "string", "pattern": "^[0-9A-F]{6}$" }
+            }
+          },
+          "metrics": {
+            "type": "object",
+            "description": "Performance tracking for this version",
+            "properties": {
+              "applications": { "type": "integer", "minimum": 0 },
+              "responses": { "type": "integer", "minimum": 0 },
+              "response_rate": { "type": "number", "minimum": 0, "maximum": 100 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

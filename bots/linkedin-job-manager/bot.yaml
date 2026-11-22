@@ -2,12 +2,13 @@
 schema_version: "1.0"
 id: linkedin-job-manager
 name: LinkedIn & Job-Search Manager
-version: 0.1.0
+version: 0.2.0
 description: >-
   Manages one person's job search end to end: CV and LinkedIn optimisation,
-  ATS-safe CV building, fresh-role discovery across LinkedIn, job boards and
-  public ATS APIs, auto-apply rounds on employer sites, application-status
-  tracking from email and a morning digest.
+  ATS-safe CV building with A/B testing, fresh-role discovery across LinkedIn,
+  job boards and public ATS APIs, auto-apply rounds with accuracy validation,
+  application-status tracking, analytics & metrics, interview preparation,
+  referral finding, and comprehensive reporting.
 tags: [career, job-search, linkedin, cv, ats, automation]
 
 persona:
@@ -88,6 +89,9 @@ skills:
   - ats-cv-builder
   - profile-presence
   - job-digest
+  - analytics-optimizer
+  - interview-prep-assistant
+  - referral-finder
 
 routines:
   - routines/auto-apply-every-2h.yaml
@@ -96,11 +100,17 @@ routines:
 knowledge:
   - knowledge/guardrails.md
   - knowledge/source_registry.md
+  - knowledge/linkedin_safety.md
+  - knowledge/validation_rules.md
 
 templates:
   - templates/candidate_profile.example.yaml
   - templates/answer_bank.example.md
   - templates/tracker.example.md
+  - config_examples/cv_versions.example.yaml
+  - config_examples/analytics.example.yaml
+  - config_examples/linkedin_state.example.yaml
+  - config_examples/company_history.example.yaml
 
 state:
   # Paths the skills read/write. All live under the git-ignored local/ folder.
@@ -109,6 +119,12 @@ state:
   tracker: local/tracker.md
   cv_dir: local/cv/
   jobs_dir: local/jobs/          # seen.jsonl, backlog.md, boards.json, rotation.json
+  analytics: local/analytics.yaml
+  cv_versions: local/cv_versions.yaml
+  linkedin_state: local/linkedin_state.yaml
+  company_history: local/company_history.yaml
+  interviews_dir: local/interviews/
+  referrals: local/referrals.md
 
 parameters:
   candidate_name: { description: "Owner's preferred name", required: true }

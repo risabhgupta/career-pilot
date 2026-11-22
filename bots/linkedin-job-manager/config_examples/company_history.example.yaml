@@ -1,0 +1,146 @@
+# Company application history and blacklist
+# Location: local/company_history.yaml (git-ignored)
+# Tracks all applications to each company, prevents over-applying
+
+schema_version: "1.0"
+last_updated: "2025-01-15T14:30:00"
+
+companies:
+  acme-corp:
+    name: Acme Corp
+    domain: acme.com
+    linkedin: linkedin.com/company/acme
+    applications:
+      - role: Senior Software Engineer
+        applied_date: "2024-11-20"
+        status: rejected
+        days_to_response: 14
+        resume_version: technical-v1
+      - role: Staff Engineer
+        applied_date: "2025-01-10"
+        status: screened
+        days_to_response: 3
+        resume_version: leadership-v1
+    total_applications: 2
+    responses: 1
+    response_rate: 50.0
+    last_application: "2025-01-10"
+    cooldown_until: "2025-04-10"  # 90 days after last application
+    status: active  # active | blacklist | cooldown
+    notes: "Good response rate, continue applying"
+
+  megacorp-inc:
+    name: MegaCorp Inc
+    domain: megacorp.com
+    linkedin: linkedin.com/company/megacorp
+    applications:
+      - role: Backend Engineer
+        applied_date: "2024-10-15"
+        status: no_response
+        days_to_response: null
+        resume_version: technical-v1
+      - role: Platform Engineer
+        applied_date: "2024-12-01"
+        status: no_response
+        days_to_response: null
+        resume_version: technical-v2
+      - role: Software Engineer II
+        applied_date: "2025-01-05"
+        status: no_response
+        days_to_response: null
+        resume_version: fullstack-v1
+    total_applications: 3
+    responses: 0
+    response_rate: 0.0
+    last_application: "2025-01-05"
+    cooldown_until: "2026-01-05"  # 1 year cooldown after 3 ghostings
+    status: blacklist
+    blacklist_reason: "3 applications with zero responses - likely ATS or company issue"
+    notes: "Do not apply again until blacklist expires"
+
+  startup-xyz:
+    name: Startup XYZ
+    domain: startupxyz.io
+    linkedin: linkedin.com/company/startup-xyz
+    applications:
+      - role: Founding Engineer
+        applied_date: "2025-01-12"
+        status: interview
+        days_to_response: 1
+        resume_version: startup-focused-v1
+        interview_rounds:
+          - round: 1
+            type: recruiter_screen
+            date: "2025-01-14"
+            outcome: passed
+          - round: 2
+            type: technical
+            date: "2025-01-18"
+            outcome: pending
+    total_applications: 1
+    responses: 1
+    response_rate: 100.0
+    last_application: "2025-01-12"
+    cooldown_until: null  # Active interview, no cooldown
+    status: active
+    notes: "Fast response, great culture fit, prioritize"
+
+blacklist_rules:
+  # Automatic blacklist triggers
+  - rule: zero_response_after_n_applications
+    threshold: 3
+    cooldown_days: 365
+
+  - rule: rejected_after_final_round
+    threshold: 1
+    cooldown_days: 180
+    notes: "Don't reapply immediately after final-round rejection"
+
+  - rule: low_glassdoor_rating
+    threshold: 3.0
+    enabled: false  # User can enable
+    notes: "Skip companies with Glassdoor <3.0"
+
+  - rule: current_employer
+    cooldown_days: 9999  # Effectively permanent
+    notes: "Never apply to current employer"
+
+manual_blacklist:
+  # User-specified companies to never apply to
+  - name: "Current Employer Inc"
+    reason: "Current employer"
+    permanent: true
+
+  - name: "Bad Experience Co"
+    reason: "Previous negative experience"
+    blacklist_until: "2026-12-31"
+
+  - name: "No Sponsorship Corp"
+    reason: "Doesn't sponsor visas"
+    permanent: false
+
+cooldown_policy:
+  # Days to wait before reapplying to same company
+  default: 90
+  after_rejection: 180
+  after_no_response: 90
+  after_interview: 365
+  after_offer_declined: 730  # 2 years
+
+per_company_limits:
+  # Maximum applications per company
+  max_lifetime_applications: 5
+  max_per_year: 2
+  max_per_quarter: 1
+
+warnings:
+  - company: "MegaCorp Inc"
+    timestamp: "2025-01-05"
+    message: "Third application with no response - blacklisting"
+
+stats:
+  total_companies_applied: 87
+  companies_responded: 32
+  companies_blacklisted: 8
+  companies_on_cooldown: 23
+  average_response_rate: 36.8

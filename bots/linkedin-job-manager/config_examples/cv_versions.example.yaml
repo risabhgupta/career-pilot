@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=../../../schemas/cv_version.schema.json
+# EXAMPLE: Multiple resume versions for A/B testing and role-specific optimization
+# Copy to local/cv_versions.yaml (git-ignored) and customize
+
+schema_version: "1.0"
+default_version: technical-v2
+
+versions:
+  - name: technical-v2
+    description: Emphasizes backend systems, distributed architecture, and technical depth
+    target_roles:
+      - Senior Software Engineer
+      - Staff Software Engineer
+      - Backend Engineer
+      - Platform Engineer
+      - Systems Engineer
+      - Infrastructure Engineer
+    emphasize:
+      skills:
+        - Backend & APIs
+        - Data & Messaging
+        - Cloud & DevOps
+      experience_keywords:
+        - scaled
+        - distributed
+        - microservices
+        - throughput
+        - latency
+        - architecture
+        - Kafka
+        - Redis
+        - Kubernetes
+      summary_focus: >-
+        Technical expertise in scaling high-throughput distributed systems
+      bullet_prioritization:
+        - scaled
+        - billion
+        - performance
+        - architecture
+        - built
+    deemphasize:
+      - management responsibilities
+      - non-technical achievements
+    style_overrides:
+      theme: minimal
+      accent: "0E7C86"
+    metrics:
+      applications: 70
+      responses: 8
+      response_rate: 11.4
+
+  - name: leadership-v1
+    description: Emphasizes team leadership, cross-functional collaboration, and strategic impact
+    target_roles:
+      - Lead Software Engineer
+      - Engineering Manager
+      - Staff Software Engineer
+      - Principal Engineer
+      - Head of Engineering
+    emphasize:
+      skills:
+        - System Design
+        - Backend & APIs
+        - Cloud & DevOps
+      experience_keywords:
+        - led team
+        - mentored
+        - cross-functional
+        - roadmap
+        - strategy
+        - stakeholders
+        - delivered
+        - ownership
+      summary_focus: >-
+        Leadership in building teams and delivering large-scale systems
+      bullet_prioritization:
+        - led
+        - team
+        - mentored
+        - delivered
+        - cross-functional
+    deemphasize: []
+    style_overrides:
+      theme: band
+      accent: "2563EB"
+    metrics:
+      applications: 30
+      responses: 3
+      response_rate: 10.0
+
+  - name: genai-specialist-v1
+    description: Emphasizes GenAI, LLM, and AI platform experience
+    target_roles:
+      - AI Engineer
+      - ML Engineer
+      - GenAI Engineer
+      - AI Platform Engineer
+      - LLM Engineer
+    emphasize:
+      skills:
+        - GenAI
+        - Backend & APIs
+        - Data & Messaging
+      experience_keywords:
+        - GenAI
+        - LLM
+        - LangChain
+        - LangGraph
+        - RAG
+        - embeddings
+        - agents
+        - prompt engineering
+        - AI
+        - machine learning
+      summary_focus: >-
+        Building production GenAI systems and AI-powered platforms
+      bullet_prioritization:
+        - GenAI
+        - LLM
+        - AI
+        - built
+        - production
+    deemphasize:
+      - non-AI projects
+    style_overrides:
+      theme: minimal
+      accent: "7C3AED"
+    metrics:
+      applications: 20
+      responses: 4
+      response_rate: 20.0
+
+  - name: fullstack-v1
+    description: Balanced emphasis on frontend and backend capabilities
+    target_roles:
+      - Full Stack Engineer
+      - Software Engineer
+      - Full Stack Developer
+    emphasize:
+      skills:
+        - Backend & APIs
+        - Languages
+        - Cloud & DevOps
+      experience_keywords:
+        - full stack
+        - frontend
+        - backend
+        - end-to-end
+        - web application
+        - API
+        - database
+        - React
+        - TypeScript
+      summary_focus: >-
+        Full-stack engineer building end-to-end web applications
+      bullet_prioritization:
+        - built
+        - delivered
+        - full stack
+        - end-to-end
+    deemphasize: []
+    style_overrides:
+      theme: minimal
+    metrics:
+      applications: 15
+      responses: 2
+      response_rate: 13.3
+
+  - name: startup-focused-v1
+    description: Emphasizes velocity, ownership, breadth, and 0-to-1 experience
+    target_roles:
+      - Software Engineer (Startup)
+      - Founding Engineer
+      - Early Engineer
+      - Senior Engineer (Startup)
+    emphasize:
+      skills:
+        - Backend & APIs
+        - Languages
+        - Cloud & DevOps
+        - GenAI
+      experience_keywords:
+        - 0-to-1
+        - launched
+        - shipped
+        - fast-paced
+        - ownership
+        - wore many hats
+        - early stage
+        - built from scratch
+        - MVP
+      summary_focus: >-
+        Versatile engineer with track record of shipping products fast
+      bullet_prioritization:
+        - launched
+        - shipped
+        - built
+        - 0-to-1
+        - from scratch
+    deemphasize:
+      - large enterprise processes
+    style_overrides:
+      theme: minimal
+      accent: "EA580C"
+    metrics:
+      applications: 0
+      responses: 0
+      response_rate: 0.0
