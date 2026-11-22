@@ -1,0 +1,24 @@
+# Dead Letter Queue - Failed Applications Tracking
+# This file tracks applications that failed after multiple retry attempts
+# Review regularly and decide: retry manually, skip, or investigate
+
+failed_applications: []
+
+# Example failed application entry:
+# - company: Acme Corp
+#   role: Senior Backend Engineer
+#   applied_date: 2025-01-15
+#   failed_at: 2025-01-15T14:30:00Z
+#   error_type: FormSubmissionTimeout
+#   error_message: "Form submission timeout after 30 seconds"
+#   attempts: 5
+#   status: manual_review_required  # manual_review_required, needs_investigation, permanent_failure, retry_later
+#   last_retry: 2025-01-16T14:30:00Z
+#   source: LinkedIn
+#   job_url: https://linkedin.com/jobs/view/12345
+
+# Status values:
+#   manual_review_required: Owner should review and decide action
+#   needs_investigation: Technical issue, need to debug
+#   permanent_failure: Skip this application, can't be fixed
+#   retry_later: Will automatically retry after cooldown
