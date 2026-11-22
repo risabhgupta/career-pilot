@@ -238,7 +238,8 @@ Applications with <70% confidence go to `local/review_queue.md`:
 - **Posted:** 2 days ago
 - **Why flagged:** Salary 25% below market, missing 2/5 required skills
 
-**Validation Results:**
+**Validation Results**
+
 - ❌ Salary: $100k (market: $130k, -23%)
 - ⚠️ Skills: 60% match (missing Kafka, Redis)
 - ✅ Experience: 5 years (requires 3-5)
@@ -270,22 +271,27 @@ Applications with <70% confidence go to `local/review_queue.md`:
 ### Common auto-fill mistakes to prevent
 
 1. **Salary expectation** = exact current salary (may lowball)
+
    - ✅ Use target_salary_min from preferences
    - ✅ Or market rate + 10-15%
 
 2. **Years of experience** = rounded up aggressively
+
    - ✅ Calculate exactly from experience dates
    - ❌ Don't claim 10 years when candidate has 7
 
 3. **Skills checkboxes** = check all that sound relevant
+
    - ✅ Only check if explicitly listed in candidate skills
    - ❌ Don't check "Expert in X" if candidate is beginner
 
 4. **Availability** = "immediately" when candidate is employed
+
    - ✅ Use notice_period from preferences (usually 2 weeks)
    - ✅ Or "2-4 weeks" if currently employed
 
 5. **Cover letter** = generic template
+
    - ✅ Customize per job with specific role details
    - ✅ Mention 2-3 matching qualifications
    - ❌ Don't use same boilerplate for every job

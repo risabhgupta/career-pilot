@@ -11,6 +11,7 @@ versioning: [Semantic Versioning](https://semver.org/).
 ### Added
 
 **Configuration Wizard CLI:**
+
 - Interactive setup wizard (scripts/configure.py, 600+ lines)
 - Step-by-step profile configuration
 - Auto-generates candidate_profile.yaml, answer_bank.md, tracker.md
@@ -19,6 +20,7 @@ versioning: [Semantic Versioning](https://semver.org/).
 - 10-minute onboarding vs 1+ hour manual setup
 
 **MCP Server Infrastructure:**
+
 - Email MCP server (mcp-servers/email/server.py, 272 lines)
   - Tools: read_emails, search_job_alerts, send_email_draft, get_confirmation_codes
   - IMAP/SMTP integration
@@ -48,12 +50,14 @@ versioning: [Semantic Versioning](https://semver.org/).
 - MCP servers README (comprehensive setup guide)
 
 **Routine Parameter Presets:**
+
 - aggressive.yaml - High volume (100 apps/round, every 1h, 65% threshold)
 - balanced.yaml - Default strategy (70 apps/round, every 2h, 70% threshold)
 - selective.yaml - Quality focus (20 apps/round, every 4h, 80% threshold)
 - quality-first.yaml - Dream jobs only (10 apps/round, daily, 85% threshold)
 
 **Documentation:**
+
 - V0.3.0_PLAN.md with implementation roadmap
 - MCP servers setup and troubleshooting guide
 - Routine preset comparison and use cases
@@ -61,6 +65,7 @@ versioning: [Semantic Versioning](https://semver.org/).
 ### Technical Details
 
 **MCP Servers:**
+
 - 1,267 lines of server code
 - Full async/await support
 - Error handling and status reporting
@@ -68,6 +73,7 @@ versioning: [Semantic Versioning](https://semver.org/).
 - Claude Desktop integration ready
 
 **Routine Presets:**
+
 - 4 strategies for different job search scenarios
 - Benchmarks and expected outcomes
 - Use case recommendations
@@ -76,6 +82,7 @@ versioning: [Semantic Versioning](https://semver.org/).
 ### Progress
 
 v0.3.0: ~75% complete
+
 - ✅ Configuration wizard
 - ✅ All 4 MCP servers
 - ✅ Routine presets
