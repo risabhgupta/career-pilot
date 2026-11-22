@@ -2,7 +2,7 @@
 schema_version: "1.0"
 id: linkedin-job-manager
 name: LinkedIn & Job-Search Manager
-version: 0.2.0
+version: 0.2.1
 description: >-
   Manages one person's job search end to end: CV and LinkedIn optimisation,
   ATS-safe CV building with A/B testing, fresh-role discovery across LinkedIn,

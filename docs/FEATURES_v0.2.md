@@ -17,6 +17,7 @@
 ## 📊 Analytics & Metrics
 
 ### What You Get
+
 - **Response rate tracking** (north-star metric: 5-10%)
 - **Performance by source** (LinkedIn, referrals, boards)
 - **Resume version comparison** (which performs best)
@@ -25,7 +26,8 @@
 - **Actionable recommendations** (stop/continue/increase)
 
 ### Key Insights
-```
+
+```text
 ✅ Your response rate: 7.3% (target: 5-10%) - STRONG
 ⚠️ STOP: Indeed (2.5% response after 40 apps)
 ⬆️ INCREASE: Referrals (40% response rate!)
@@ -33,6 +35,7 @@
 ```
 
 ### How It Works
+
 1. Parses your tracker markdown into structured data
 2. Computes metrics by dimensions (source, version, day, role type)
 3. Compares to benchmarks (industry averages)
@@ -45,7 +48,9 @@
 ## 📄 Resume Optimization
 
 ### A/B Testing System
+
 Create multiple targeted resume versions:
+
 - **Technical:** Backend/systems roles (emphasizes scale, architecture, Kafka/Redis)
 - **Leadership:** Staff+/management (emphasizes team building, strategy, delivery)
 - **GenAI Specialist:** AI/LLM roles (emphasizes LangChain, RAG, prompt engineering)
@@ -53,12 +58,15 @@ Create multiple targeted resume versions:
 - **Startup-Focused:** Early stage (emphasizes 0-to-1, velocity, ownership)
 
 ### Version Selection
+
 Bot automatically picks best version for each job based on:
+
 - Role keywords
 - Historical performance (tracked in analytics)
 - Target company type
 
 ### Performance Tracking
+
 ```yaml
 technical-v2:
   applications: 70
@@ -76,13 +84,15 @@ generalist-v1:
 ## 🎯 ATS Optimization
 
 ### Keyword Analysis
+
 - Extracts 1-3 word phrases from job descriptions
 - Compares to your resume keywords
 - Identifies missing high-priority keywords
 - Checks keyword density (target: 2-3 occurrences)
 
 ### Match Score (0-100)
-```
+
+```text
 85+  = Excellent match (auto-apply)
 70-84 = Good match (apply)
 60-69 = Moderate (review)
@@ -90,7 +100,9 @@ generalist-v1:
 ```
 
 ### Acronym Expansion
+
 Automatically suggests expansions:
+
 - API → API (Application Programming Interface)
 - ML → ML (Machine Learning)
 - AWS → AWS (Amazon Web Services)
@@ -102,31 +114,36 @@ Automatically suggests expansions:
 ## 🛡️ LinkedIn Safety
 
 ### Rate Limits (2025-2026 Safe Thresholds)
+
 - **Connection requests:** 15-25/day (free), 20-30/day (premium)
 - **Messages:** 20-40/day (free), 50-75/day (premium)
 - **Profile views:** 50-100/day
 - **Weekly cap:** ~100-150 connections
 
 ### DANGER ZONES
+
 - ❌ 40+ connections/day = ban risk
 - ❌ <20-25% acceptance rate = throttling
 - ❌ Weekend/night activity = bot detection
 - ❌ Exact same schedule = pattern detection
 
 ### Warm-Up Protocol (New/Inactive Accounts)
-```
+
+```text
 Weeks 1-2: 30-40% of max (10 connections/day)
 Weeks 3-4: 50-60% of max (15 connections/day)
 Week 5+:   70-80% of max (20 connections/day)
 ```
 
 ### Business Hours Only
+
 - **Active:** Mon-Fri, 9am-6pm in your timezone
 - **Inactive:** Weekends, holidays, nights
 - **Randomization:** ±30 min variance, vary daily volume
 
 ### Acceptance Rate Monitoring
-```
+
+```text
 >30%:  Healthy ✅
 20-25%: Warning (reduce volume) ⚠️
 <20%:  Danger (STOP, 7-day cooldown) ❌
@@ -139,6 +156,7 @@ Week 5+:   70-80% of max (20 connections/day)
 ## ✅ Application Validation
 
 ### Pre-Flight Checks (10 Categories)
+
 1. **Salary:** Within ±20% of market rate
 2. **Skills:** ≥60% match to required skills
 3. **Experience:** Within ±2 years of requirement
@@ -151,6 +169,7 @@ Week 5+:   70-80% of max (20 connections/day)
 10. **Domain:** Industry match or transferable
 
 ### Confidence Scoring
+
 ```python
 confidence = weighted_sum(all_checks)
 
@@ -160,7 +179,9 @@ confidence = weighted_sum(all_checks)
 ```
 
 ### Review Queue
+
 Flagged applications go to `local/review_queue.md`:
+
 ```markdown
 ### Acme Corp - Senior SWE
 Confidence: 65%
@@ -181,7 +202,9 @@ Recommendation: SKIP unless willing to negotiate
 ## 🏢 Company Intelligence
 
 ### Application History
+
 Tracks every application to each company:
+
 - Total applications
 - Response rate
 - Last application date
@@ -189,12 +212,14 @@ Tracks every application to each company:
 - Interview history
 
 ### Auto-Blacklist Triggers
+
 1. **3 applications, 0 responses** → 1-year cooldown
 2. **Rejected after final round** → 6-month cooldown
 3. **Low Glassdoor rating** (optional) → skip
 4. **Current employer** → permanent blacklist
 
 ### Cooldown Policies
+
 ```yaml
 default: 90 days
 after_rejection: 180 days
@@ -204,6 +229,7 @@ after_offer_declined: 730 days (2 years)
 ```
 
 ### Per-Company Limits
+
 ```yaml
 max_lifetime_applications: 5
 max_per_year: 2
@@ -217,13 +243,16 @@ max_per_quarter: 1
 ## 🤝 Referral Finding
 
 ### Why Referrals Matter
+
 - **Response rate:** 30-50% (vs. 2-5% cold)
 - **Interview rate:** 20-30% (vs. 5-10% cold)
 - **10-20x higher ROI** than cold applications
 - **4x more likely** to be hired
 
 ### Connection Identification
+
 Bot finds (read-only):
+
 - 1st-degree LinkedIn connections at target company
 - 2nd-degree via mutual friends
 - Alumni from your school
@@ -231,7 +260,8 @@ Bot finds (read-only):
 - Same professional associations
 
 ### Connection Assessment
-```
+
+```text
 Strong (ask directly):
 - Worked together previously
 - Interacted recently (last 6 months)
@@ -248,12 +278,15 @@ Weak (build relationship first):
 ```
 
 ### Personalized Messages
+
 Bot drafts tailored requests:
+
 - **Strong:** Direct ask with context
 - **Alumni:** School connection + career interest
 - **2nd-degree:** Intro request to mutual friend
 
 ### Referral Pipeline Tracking
+
 ```markdown
 ## Active Referral Asks
 - Acme Corp: Asked Jane (1st-degree) on 2026-01-15
@@ -266,7 +299,8 @@ Bot drafts tailored requests:
 ```
 
 ### Expected ROI
-```
+
+```text
 15 referral asks
 → 12 agree (80%)
 → 7 interviews (58%)
@@ -285,6 +319,7 @@ Conclusion: 15 referrals ≈ 100 cold apps, WAY less time
 ### Generated 24-48h Before Interview
 
 **1. Company Research:**
+
 - Recent news (last 3-6 months)
 - Product launches, funding, acquisitions
 - Tech stack (blog, GitHub, job posts)
@@ -292,6 +327,7 @@ Conclusion: 15 referrals ≈ 100 cold apps, WAY less time
 - Mission, values, leadership
 
 **2. Interviewer Intel:**
+
 - LinkedIn profiles (role, background, tenure)
 - Recent posts they've shared
 - Common ground (school, companies)
@@ -299,6 +335,7 @@ Conclusion: 15 referrals ≈ 100 cold apps, WAY less time
 
 **3. STAR Stories (5-7):**
 Extracted from your experience, formatted as:
+
 ```markdown
 ### Scaled System to Handle 1B Requests/Day
 
@@ -319,11 +356,13 @@ Answers: "Optimize system", "Technical challenge"
 ```
 
 **4. Practice Questions:**
+
 - Technical (system design, coding, debugging)
 - Behavioral (STAR format, common questions)
 - Role-specific (Staff+, Manager, Specialist)
 
 **5. Salary Data:**
+
 - Levels.fyi research
 - Glassdoor reports
 - Blind discussions
@@ -331,6 +370,7 @@ Answers: "Optimize system", "Technical challenge"
 - Negotiation scripts
 
 **6. Follow-Up Templates:**
+
 - After phone screen
 - After technical round
 - After final interview
@@ -345,21 +385,24 @@ Answers: "Optimize system", "Technical challenge"
 ## 📈 Success Metrics
 
 ### Response Rate (North Star)
-```
+
+```text
 <5%:  Needs immediate optimization ❌
 5-10%: Strong, maintain approach ✅
 >10%: Excellent, 2x industry average 🌟
 ```
 
 ### Conversion Benchmarks (2025)
-```
+
+```text
 Application → Response:  5-10%
 Application → Interview: 5-10% (~1 per 6 apps)
 Interview → Offer:       ~37%
 ```
 
 ### Referral Boost
-```
+
+```text
 Cold Application:
 - Response: 2-5%
 - Interview: 5-10%
@@ -370,7 +413,8 @@ Referral:
 ```
 
 ### Application Volume
-```
+
+```text
 Target: 20-30 targeted apps → 1 offer
 Not: 200 spray-and-pray → frustrated
 ```
@@ -380,22 +424,26 @@ Not: 200 spray-and-pray → frustrated
 ## 🔄 Weekly Workflow
 
 ### Monday Morning (10 min)
+
 1. Review morning digest
 2. Check review queue
 3. Send 5-10 referral requests
 
 ### Throughout Week
+
 - Bot applies to jobs every 2 hours
 - Validation filters out poor fits
 - Review queue flags borderline cases
 
 ### Friday Afternoon (20 min)
+
 1. Run weekly analytics
 2. Review recommendations
 3. Update resume versions if needed
 4. Plan next week's referrals
 
 ### Before Interviews (30 min)
+
 1. Review prep document
 2. Practice STAR stories
 3. Research interviewers
@@ -419,6 +467,7 @@ graph LR
 4. **Optimize:** Stop what doesn't work, double down on what does
 
 **Examples:**
+
 - Indeed: 2.5% response → STOP
 - Referrals: 40% response → INCREASE
 - Technical resume: 11.4% response → USE MORE
@@ -429,11 +478,13 @@ graph LR
 ## 🛠️ Technical Stack
 
 ### Scripts
+
 - **analytics_engine.py** (476 lines): Metrics computation, recommendations
 - **optimize_ats.py** (564 lines): Keyword analysis, ATS scoring
 - **build_cv.py** (354 lines): ATS-safe .docx generation
 
 ### Skills (8 total)
+
 - getting-started-job-assistant
 - auto-apply-job-cycle
 - ats-cv-builder
@@ -444,12 +495,14 @@ graph LR
 - **referral-finder** (new)
 
 ### Knowledge Files
+
 - guardrails.md (truthfulness rules)
 - source_registry.md (10+ ATS APIs, 25+ job boards)
 - **linkedin_safety.md** (rate limits, warm-up protocol)
 - **validation_rules.md** (10-category pre-flight checks)
 
 ### State Files (all in git-ignored local/)
+
 - candidate_profile.yaml
 - tracker.md
 - answer_bank.md
@@ -465,17 +518,20 @@ graph LR
 ## 🔐 Privacy & Safety
 
 ### Local-Only Data
+
 ✅ All personal data in git-ignored `local/` folder
 ✅ No cloud upload without explicit user action
 ✅ Resume, tracker, applications never committed to git
 
 ### Truthfulness Guarantees
+
 ✅ Never invents facts, skills, or experience
 ✅ Leaves uncertain form fields blank
 ✅ Flags new questions for user review
 ✅ Claims must trace back to profile
 
 ### LinkedIn Safety
+
 ✅ Respects rate limits (conservative by default)
 ✅ Business hours only (Mon-Fri 9am-6pm)
 ✅ No weekend/night activity
@@ -483,6 +539,7 @@ graph LR
 ✅ Gradual warm-up for new accounts
 
 ### PII & Secret Scanning
+
 ✅ CI pipeline scans for personal data
 ✅ Gitleaks checks for API keys, passwords
 ✅ Validation prevents committing sensitive info
@@ -492,6 +549,7 @@ graph LR
 ## 📚 Research-Driven
 
 Based on 15+ industry sources (2025-2026):
+
 - LinkedIn automation safety guidelines
 - ATS optimization best practices
 - Job search success rates and benchmarks
@@ -505,12 +563,14 @@ Based on 15+ industry sources (2025-2026):
 ## 🚀 What's Next
 
 ### Version 0.3.0 (Planned)
+
 - MCP server implementations
 - Comprehensive test suite
 - Configuration wizard CLI
 - Rich HTML reports with charts
 
 ### Version 0.4.0 (Planned)
+
 - Multi-bot support (GitHub OSS, learning path, portfolio)
 - GDPR compliance features
 - Platform policy monitor

@@ -33,7 +33,7 @@ python scripts/analytics_engine.py --local-dir local --window-days 30
 
 ### Example Insight
 
-```
+```text
 ⚠️ URGENT: STOP applying via Indeed (2.5% response rate after 40 apps)
 ✅ SUCCESS: Referrals performing at 40% - increase referral asks!
 ```
@@ -152,6 +152,7 @@ safety_mode: conservative  # conservative | moderate | aggressive
 ```
 
 **Key Rules:**
+
 - **Never exceed 25 connection requests/day** (ban risk)
 - **No activity on weekends** (looks like bot)
 - **Monitor acceptance rate** (keep above 25%)
@@ -199,6 +200,7 @@ touch local/review_queue.md
 ### How It Works (Automatic)
 
 When bot finds a job, it:
+
 1. **Validates** salary, skills match, experience, location, etc.
 2. **Calculates confidence score** (0-100)
 3. **Routes application:**
@@ -228,6 +230,7 @@ cat local/review_queue.md
 Tell your bot: "I have an interview with Acme Corp on 2026-01-20 at 2pm for Senior SWE role"
 
 **Output:**
+
 - `local/interviews/acme-corp_2026-01-20_prep.md`
 
 ### What's Included
@@ -251,6 +254,7 @@ Tell your bot: "I have an interview with Acme Corp on 2026-01-20 at 2pm for Seni
 Tell your bot: "Find referrals at Acme Corp"
 
 **Bot will:**
+
 1. Search your 1st-degree LinkedIn connections
 2. Find 2nd-degree via mutual friends
 3. Identify alumni from your school
@@ -274,17 +278,20 @@ Tell your bot: "Find referrals at Acme Corp"
 ## Weekly Workflow
 
 ### Monday Morning (10 minutes)
+
 1. Review morning digest (action items, interviews, deadlines)
 2. Check review queue (approve/skip flagged applications)
 3. Send referral requests (5-10/week)
 
 ### Friday Afternoon (20 minutes)
+
 1. Run weekly analytics report
 2. Review recommendations (what to stop, what to increase)
 3. Update resume versions if needed
 4. Plan next week's referral outreach
 
 ### Before Interviews (30 minutes)
+
 1. Review prep document
 2. Practice STAR stories
 3. Research interviewers on LinkedIn
@@ -295,12 +302,14 @@ Tell your bot: "Find referrals at Acme Corp"
 ## Success Metrics to Track
 
 ### Weekly
+
 - **Response rate:** Aim for 5-10%
 - **Applications submitted:** Quality over quantity
 - **Referral asks sent:** 5-10/week
 - **Active interviews:** Need 3x interviews for 1 offer
 
 ### Monthly
+
 - **Interview conversion:** Target 5-10% of applications
 - **Top sources:** Double down on what works
 - **Resume version performance:** Use best-performing
@@ -311,24 +320,31 @@ Tell your bot: "Find referrals at Acme Corp"
 ## Troubleshooting
 
 ### "Not enough data for analytics"
+
 **Solution:** Need at least 10-20 applications. Keep applying!
 
 ### "Low response rate (<5%)"
+
 **Solutions:**
+
 1. Run ATS optimizer on resume
 2. Narrow target criteria (apply to better-fit roles)
 3. Increase referral asks (10-20x higher response)
 4. Use best-performing resume version
 
 ### "LinkedIn account restricted"
+
 **Solutions:**
+
 1. STOP all automation immediately
 2. Wait 7-14 days (cooldown)
 3. Resume at 50% of previous volume
 4. Check acceptance rate (need >25%)
 
 ### "Too many applications in review queue"
+
 **Solutions:**
+
 1. Lower confidence threshold (60% instead of 70%)
 2. Broaden target criteria
 3. Improve resume (increase ATS match scores)

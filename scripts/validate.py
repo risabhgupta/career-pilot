@@ -24,7 +24,8 @@ def load_schema(name):
     return json.loads((ROOT / "schemas" / name).read_text())
 
 
-schemas = {n: load_schema(n) for n in ("bot.schema.json", "routine.schema.json", "candidate_profile.schema.json")}
+schemas = {n: load_schema(n) for n in ("bot.schema.json", "routine.schema.json", "candidate_profile.schema.json",
+                                       "cv_version.schema.json")}
 registry = Registry().with_resources(
     [(s["$id"], Resource.from_contents(s)) for s in schemas.values()]
     + [(n, Resource.from_contents(s)) for n, s in schemas.items()]
@@ -102,6 +103,9 @@ for bot_dir in sorted((ROOT / "bots").iterdir()):
                     err(f"{p}: placeholder {{{{{ph}}}}} not declared in routine or bot parameters")
     for t in bot_dir.glob("templates/*.yaml"):
         check(yaml.safe_load(t.read_text()), "candidate_profile.schema.json", str(t.relative_to(ROOT)))
+    # v0.2.0 added cv_version.schema.json but nothing validated the example against it
+    for t in bot_dir.glob("config_examples/cv_versions*.yaml"):
+        check(yaml.safe_load(t.read_text()), "cv_version.schema.json", str(t.relative_to(ROOT)))
     print(f"bot ok: {bot['id']}")
 
 # placeholders must be snake_case everywhere

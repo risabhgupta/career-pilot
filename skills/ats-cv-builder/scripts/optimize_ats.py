@@ -8,13 +8,19 @@ Based on 2025 ATS best practices:
 - Keywords should appear 2-3x naturally
 - Include both acronym and full term (e.g., "SEO (Search Engine Optimization)")
 - Place strongest matches in top 1/3 of resume
-- .docx format preferred over PDF
+- Text-based PDF or .docx both parse well in modern ATS; scanned/image PDFs,
+  tables, text boxes and multi-column layouts are what break parsers.
+
+Truthfulness: this tool only reports gaps. Add a missing keyword to a resume
+ONLY if the candidate really has that skill/experience.
 """
 
 import re
+import shutil
+import subprocess
 import yaml
 from pathlib import Path
-from typing import Dict, List, Set, Tuple
+from typing import Any, Dict, List, Set, Tuple
 from collections import Counter
 from dataclasses import dataclass
 
@@ -90,20 +96,45 @@ class ATSOptimizer:
         'it', 'its', 'you', 'your', 'we', 'our', 'they', 'their', 'he', 'she',
     }
 
+    # FIX: light lemmatisation so "Designed"/"designing" match "design" and "built" matches "build"
+    IRREGULAR = {'built': 'build', 'building': 'build', 'builds': 'build', 'led': 'lead', 'leading': 'lead',
+                 'leads': 'lead', 'drove': 'drive', 'driving': 'drive', 'drives': 'drive', 'golang': 'go',
+                 'k8s': 'kubernetes', 'postgres': 'postgresql', 'micro-services': 'microservices',
+                 'nodejs': 'node.js', 'restful': 'rest'}
+
+    def _norm(self, w: str) -> str:
+        w = w.rstrip('.')
+        if w in self.IRREGULAR:
+            return self.IRREGULAR[w]
+        for verb in ('build', 'develop', 'design', 'implement', 'create', 'manage', 'architect', 'scale',
+                     'optimize', 'deploy', 'maintain', 'collaborate', 'deliver', 'improve', 'analyze',
+                     'solve', 'debug', 'test', 'mentor', 'automate', 'migrate', 'own'):
+            if w != verb and re.fullmatch(verb.rstrip('e') + r'(?:e|es|ed|ing|s|d)', w):
+                return verb
+        return w
+
+    def _tokens(self, text: str) -> List[str]:
+        # FIX: keep tech tokens the old regex dropped or split: c++, c#, ci/cd, node.js, .net, 2-letter
+        # terms (go, ml, ai); trailing sentence dots are stripped in _norm().
+        raw = re.findall(r'(?<![\w])(?:c\+\+|c#|ci/cd|\.net|[a-z][a-z0-9+#\-\.]*[a-z0-9+#]|[a-z]{2})(?![\w])',
+                         text.lower())
+        return [self._norm(w) for w in raw]
+
     def extract_keywords(self, text: str, min_freq: int = 2) -> List[Tuple[str, int]]:
         """Extract keywords and phrases from text"""
-        # Normalize text
-        text = text.lower()
-
-        # Extract 1-3 word phrases
-        words = re.findall(r'\b[a-z][a-z0-9+#\-\.]*\b', text)
+        words = self._tokens(text)
+        # FIX: "go" is only the language when written as Golang / "Go" in a tech context,
+        # not "Go to homepage" (a 404 page scored 0/100 because of that).
+        if not re.search(r'\bGolang\b|\bGo\b(?=\s*(?:,|/|\(|\)|and\b|or\b|developer|engineer|programming|services?\b|microservices))'
+                         r'|(?:\bin|\bwith|,|/)\s*Go\b', text):
+            words = [w for w in words if w != 'go']
 
         # Count unigrams, bigrams, trigrams
         candidates = []
 
         # Unigrams (single words)
         for word in words:
-            if word not in self.STOP_WORDS and len(word) > 2:
+            if word not in self.STOP_WORDS and (len(word) > 2 or self._is_relevant_keyword(word)):
                 candidates.append(word)
 
         # Bigrams (two words)
@@ -133,20 +164,23 @@ class ATSOptimizer:
             if keyword in category_skills:
                 return True
 
-        # Check if it's a known acronym
-        if keyword.upper() in self.ACRONYM_EXPANSIONS:
+        # Check if it's a known acronym (FIX: case-insensitive so OAuth/SaaS/NoSQL match)
+        if keyword.lower() in {a.lower() for a in self.ACRONYM_EXPANSIONS}:
+            return True
+        if keyword == 'go':
             return True
 
         # Check if it matches technical patterns
+        # FIX: fullmatch on single tokens. re.match() anchored only at the start, so any
+        # trigram beginning with "x-based" ("container-based deployment docker") passed.
+        # (The old "N years" pattern could never match: the tokenizer drops numbers.)
         technical_patterns = [
-            r'\d+\+?\s*years?',  # "5 years", "3+ years"
-            r'[a-z]+\-driven',   # "data-driven", "test-driven"
+            r'[a-z]+\-driven',   # "data-driven", "event-driven"
             r'[a-z]+\-based',    # "cloud-based", "web-based"
-            r'[a-z]+\-focused',  # "customer-focused"
         ]
 
         for pattern in technical_patterns:
-            if re.match(pattern, keyword):
+            if re.fullmatch(pattern, keyword):
                 return True
 
         # Check if it's an action verb (common in requirements)
@@ -193,24 +227,35 @@ class ATSOptimizer:
 
         # Calculate overall match score
         # Based on: keyword coverage, keyword density, missing critical keywords
-        matched_count = len(job_kw_set & resume_kw_set)
-        coverage = (matched_count / len(job_kw_set) * 100) if job_kw_set else 0
-
-        # Penalize for missing high-frequency job keywords
-        critical_missing = [kw for kw in missing[:10] if kw in job_kw_set]
-        coverage_penalty = len(critical_missing) * 5
-
-        match_score = max(0, min(100, coverage - coverage_penalty))
+        # FIX: frequency-weighted coverage. The old score subtracted 5 points for each of the
+        # top-10 missing keywords on top of the coverage ratio, double-counting the same gap
+        # (a resume covering 9 of 16 keywords scored 21/100).
+        job_weights = dict(job_keywords)
+        total_w = sum(job_weights.values())
+        matched_w = sum(c for kw, c in job_weights.items() if kw in resume_kw_set)
+        match_score = round(matched_w / total_w * 100, 1) if total_w else 0.0
 
         # Find acronyms to expand
         acronyms_to_expand = []
         for acronym, expansion in self.ACRONYM_EXPANSIONS.items():
-            if acronym.lower() in resume_text.lower():
+            # FIX: only worth adding when the JD itself uses the spelled-out form, so the
+            # ATS can match either spelling. Otherwise "expand API/REST/SQL" is noise.
+            if expansion.lower() not in job_description.lower():
+                continue
+            # FIX: whole-word, case-sensitive match. Substring matching flagged "AI" in
+            # "maintain", "ML" in "HTML", "UI" in "build" and "IDE" in "provide".
+            if re.search(r'(?<![\w/])' + re.escape(acronym) + r'(?![\w/])', resume_text):
                 # Check if expansion is already present
                 if expansion.lower() not in resume_text.lower():
                     acronyms_to_expand.append((acronym, expansion))
 
         # Generate recommendations
+        if len(job_keywords) < 5:
+            # FIX: guard against empty, expired or 404 job pages
+            recommendations = [f"⚠️ Only {len(job_keywords)} keywords found in the job description - "
+                               "check it is the real posting (not a 404/expired page) before trusting the score"]
+            return ATSAnalysis(job_keywords[:30], resume_keywords[:30], missing[:20], keyword_density,
+                               match_score, recommendations, [])
         recommendations = self._generate_recommendations(
             job_keywords, resume_keywords, missing, keyword_density,
             match_score, acronyms_to_expand
@@ -241,17 +286,18 @@ class ATSOptimizer:
 
         # Missing critical keywords
         if missing[:5]:
-            recs.append(f"🔴 CRITICAL: Add these high-priority keywords: {', '.join(missing[:5])}")
+            recs.append(f"🔴 Top JD keywords missing (add only where truthful): {', '.join(missing[:5])}")
 
         if missing[5:10]:
-            recs.append(f"🟡 IMPORTANT: Consider adding: {', '.join(missing[5:10])}")
+            recs.append(f"🟡 Also missing (add only where truthful): {', '.join(missing[5:10])}")
 
         # Keyword density issues
         under_represented = [kw for kw, d in density.items() if 0 < d < 50]
         if under_represented[:5]:
             recs.append(f"📊 Increase frequency (aim for 2-3x): {', '.join(under_represented[:5])}")
 
-        over_represented = [kw for kw, d in density.items() if d < 70 and density[kw] > 0]
+        # FIX: was "0 < d < 70", which also listed the under-represented keywords as "stuffed"
+        over_represented = [kw for kw, d in density.items() if d == 66.0]
         if over_represented:
             recs.append(f"⚠️ May appear keyword-stuffed (reduce): {', '.join(over_represented[:3])}")
 
@@ -260,26 +306,28 @@ class ATSOptimizer:
             recs.append(f"🔤 Expand acronyms for ATS: {', '.join(f'{a} ({e})' for a, e in acronyms[:5])}")
 
         # Skill categories
-        job_text = ' '.join(kw for kw, _ in job_kw).lower()
-        resume_text = ' '.join(kw for kw, _ in resume_kw).lower()
+        job_set = {kw for kw, _ in job_kw}
+        resume_set = {kw for kw, _ in resume_kw}
 
         for category, skills in self.SKILL_CATEGORIES.items():
-            job_skills = [s for s in skills if s in job_text]
-            resume_skills = [s for s in skills if s in resume_text]
+            # FIX: exact keyword match ('java' was found inside 'javascript', 'go' inside 'good')
+            job_skills = [s for s in skills if s in job_set]
+            resume_skills = [s for s in skills if s in resume_set]
             missing_skills = set(job_skills) - set(resume_skills)
 
             if missing_skills and len(job_skills) > 2:
-                recs.append(f"💡 Add {category} skills: {', '.join(list(missing_skills)[:3])}")
+                recs.append(f"💡 {category} skills in the JD but not the resume (add only if true): "
+                            f"{', '.join(sorted(missing_skills)[:3])}")
 
         # Formatting recommendations
-        recs.append("📄 Ensure .docx format (ATS reads better than PDF)")
+        recs.append("📄 Use a text-based PDF or .docx (no scans, text boxes, tables or multi-column layout)")
         recs.append("📐 Use standard section headers: 'Work Experience', 'Education', 'Skills'")
         recs.append("📍 Place strongest keyword matches in top 1/3 of resume")
 
         return recs
 
     def generate_skills_section(self, job_description: str,
-                               candidate_skills: List[Dict[str, any]]) -> Dict[str, List[str]]:
+                               candidate_skills: List[Dict[str, Any]]) -> Dict[str, List[str]]:
         """Generate optimized skills section based on job requirements"""
         job_text = job_description.lower()
 
@@ -290,7 +338,7 @@ class ATSOptimizer:
             matched = []
             for skill in skill_list:
                 # Check if skill is in job description
-                if skill in job_text:
+                if re.search(r'(?<![\w])' + re.escape(skill) + r'(?![\w])', job_text):
                     # Check if candidate has this skill
                     for cand_category in candidate_skills:
                         if skill.title() in cand_category.get('items', []) or \
@@ -313,8 +361,10 @@ class ATSOptimizer:
             # Find contextually appropriate places to add keyword
             suggestions.append({
                 'keyword': kw,
-                'suggestion': f"Add '{kw}' naturally in relevant experience bullets or skills section",
-                'example': f"Example: 'Implemented {kw} to improve system reliability'"
+                # FIX: the old example ("Implemented {kw} to improve system reliability") invited
+                # inventing experience. Only reword true facts.
+                'suggestion': (f"If the candidate genuinely has '{kw}' experience, name it in the bullet "
+                               f"that already describes that work or in Skills. Otherwise leave it out."),
             })
 
         return suggestions
@@ -345,14 +395,37 @@ def main():
             resume_text += ' ' + ' '.join(exp.get('bullets', []))
         for skill_cat in profile.get('skills', []):
             resume_text += ' ' + ' '.join(skill_cat.get('items', []))
+    elif resume_path.suffix.lower() == '.pdf':
+        # FIX: PDFs crashed with UnicodeDecodeError; extract text the way an ATS would
+        if not shutil.which('pdftotext'):
+            print("Error: pdftotext (poppler-utils) is needed to read PDF resumes")
+            return
+        resume_text = subprocess.run(['pdftotext', '-layout', str(resume_path), '-'],
+                                     capture_output=True, text=True, check=True).stdout
+    elif resume_path.suffix.lower() == '.docx':
+        try:
+            import docx  # python-docx
+        except ImportError:
+            print("Error: python-docx is needed to read .docx resumes")
+            return
+        d = docx.Document(str(resume_path))
+        resume_text = '\n'.join(p.text for p in d.paragraphs)
+        for t in d.tables:
+            for row in t.rows:
+                resume_text += '\n' + ' '.join(c.text for c in row.cells)
     else:
-        with open(resume_path) as f:
+        with open(resume_path, encoding='utf-8', errors='replace') as f:
             resume_text = f.read()
 
     # Load job description
     if args.job_description:
-        with open(args.job_description) as f:
+        with open(args.job_description, encoding='utf-8', errors='replace') as f:
             job_desc = f.read()
+        if args.job_description.lower().endswith(('.html', '.htm')) or '<html' in job_desc[:2000].lower():
+            # FIX: strip tags/scripts so markup words don't become "keywords"
+            job_desc = re.sub(r'(?is)<(script|style)[^>]*>.*?</\1>', ' ', job_desc)
+            job_desc = re.sub(r'(?s)<[^>]+>', ' ', job_desc)
+            job_desc = re.sub(r'&[a-z#0-9]+;', ' ', job_desc)
     elif args.job_url:
         # TODO: Fetch job description from URL
         print("URL fetching not yet implemented")

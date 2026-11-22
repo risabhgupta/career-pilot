@@ -1,0 +1,6 @@
+# Fictional USD examples (not owner data). Format: <glob> <category>. Only "salary" is honoured.
+ENHANCEMENTS_v0.2.md salary
+docs/FEATURES_v0.2.md salary
+bots/linkedin-job-manager/knowledge/validation_rules.md salary
+skills/interview-prep-assistant/SKILL.md salary
+bots/linkedin-job-manager/routine-presets/*.yaml salary

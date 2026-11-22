@@ -7,7 +7,13 @@ Generic patterns: phone numbers (fictional +1 555 01xx allowed), consumer email 
 salary/compensation figures, government-ID shapes, card numbers, private keys and common token
 formats. Owner-specific terms (names, employers, street) go in a git-ignored deny-list:
 local/pii_denylist.txt, one case-insensitive term per line.
+
+Fictional examples that legitimately contain a pattern (e.g. a dollar figure in a salary
+example) can be exempted per file and category in scripts/pii_allowlist.txt:
+    <glob relative to repo root> <category>      e.g.  docs/FEATURES_v0.2.md salary
+Keep it narrow: never allowlist phone, email, token or key categories.
 """
+import fnmatch
 import re
 import sys
 from pathlib import Path
@@ -46,6 +52,15 @@ def main():
     deny = [l.strip() for l in deny_file.read_text().splitlines() if l.strip()] if deny_file.exists() else []
     if deny:
         PATTERNS["denylist"] = re.compile("|".join(re.escape(t) for t in deny), re.I)
+    allow_file = ROOT / "scripts" / "pii_allowlist.txt"
+    file_allow = []
+    if allow_file.exists():
+        for l in allow_file.read_text().splitlines():
+            l = l.split("#", 1)[0].strip()
+            if l:
+                glob, cat = l.split()
+                if cat in ("salary",):          # only low-risk categories may be allowlisted
+                    file_allow.append((glob, cat))
     hits = 0
     for f in sorted(ROOT.rglob("*")):
         if not f.is_file() or any(p in SKIP_DIRS for p in f.relative_to(ROOT).parts):
@@ -61,6 +76,9 @@ def main():
                 for m in rx.finditer(line):
                     s = m.group(0)
                     if any(a.search(s) for a in ALLOW):
+                        continue
+                    rel = str(f.relative_to(ROOT))
+                    if any(c == name and fnmatch.fnmatch(rel, g) for g, c in file_allow):
                         continue
                     if name == "card_number" and not luhn(re.sub(r"\D", "", s)):
                         continue
