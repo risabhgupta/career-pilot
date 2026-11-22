@@ -1,0 +1,105 @@
+java
+kotlin
+scala
+python
+go
+golang
+rust
+c++
+c#
+typescript
+javascript
+node.js
+sql
+spring
+spring boot
+hibernate
+fastapi
+flask
+django
+grpc
+graphql
+rest
+microservices
+event-driven
+distributed systems
+system design
+api design
+kafka
+rabbitmq
+pulsar
+flink
+spark
+hadoop
+airflow
+redis
+postgresql
+mysql
+mongodb
+cassandra
+dynamodb
+elasticsearch
+snowflake
+bigquery
+nosql
+aws
+gcp
+azure
+kubernetes
+docker
+terraform
+helm
+ci/cd
+jenkins
+github actions
+gradle
+maven
+junit
+jvm
+concurrency
+multithreading
+high availability
+high throughput
+low latency
+scalability
+fault tolerance
+idempotency
+observability
+opentelemetry
+prometheus
+grafana
+datadog
+splunk
+payments
+fintech
+fraud
+risk
+credit
+compliance
+pci
+security
+oauth
+iam
+llm
+genai
+rag
+langchain
+langgraph
+agents
+agentic
+mcp
+prompt engineering
+machine learning
+mentoring
+mentor
+architecture
+technical leadership
+cross-functional
+stakeholders
+agile
+scrum
+on-call
+incident
+sla
+testing
+a/b testing

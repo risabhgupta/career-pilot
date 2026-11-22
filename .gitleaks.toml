@@ -1,0 +1,9 @@
+title = "grok-bot gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Example data and placeholders"
+paths = ['''schemas/.*\.json''']
+regexes = ['''\{\{[a-z0-9_]+\}\}''', '''example\.(com|org)''']

@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../../../schemas/candidate_profile.schema.json
+# EXAMPLE ONLY: a fictional candidate. Copy to local/candidate_profile.yaml
+# (git-ignored) and replace every value with true facts from the owner.
+schema_version: "1.0"
+
+candidate:
+  name: Alex Example
+  headline: Senior Software Engineer | Backend & Distributed Systems | Payments | GenAI
+  location: Example City, Example Country
+  relocation: Open to relocation (City A, City B)
+  email: alex@example.com
+  phone: "+1 555 0100"
+  links:
+    - { label: linkedin.com/in/alex-example, url: "https://www.linkedin.com/in/alex-example" }
+    - { label: github.com/alex-example, url: "https://github.com/alex-example" }
+    - { label: alex-example.dev, url: "https://alex-example.dev" }
+
+summary: >-
+  Senior Software Engineer with 8 years of experience designing and scaling
+  high-throughput distributed backend systems for payments and e-commerce.
+  Expert in Java and hands-on in Python and Kotlin; builds microservices with
+  Spring Boot, Kafka, Redis and Kubernetes. Scaled a pricing platform to
+  1 billion requests per day and built production GenAI tooling.
+
+skills:
+  - { category: Languages, items: [Java, Python, Kotlin, SQL] }
+  - { category: Backend & APIs, items: [Spring Boot, FastAPI, gRPC, REST, Microservices, System Design] }
+  - { category: Data & Messaging, items: [Kafka, Redis, PostgreSQL, Spark] }
+  - { category: Cloud & DevOps, items: [AWS, Kubernetes, Docker, CI/CD, Terraform] }
+  - { category: GenAI, items: [LangChain, LangGraph, RAG, MCP, Agentic workflows] }
+  - { category: Observability, items: [OpenTelemetry, Prometheus, Grafana] }
+
+experience:
+  - title: Senior Software Engineer, Pricing Platform
+    company: Example Commerce Co.
+    location: Example City, Example Country
+    start: 2023-01
+    end: present
+    stack: Java, Kotlin, Kafka, Redis, Kubernetes
+    bullets:
+      - "Scaled the pricing platform to **1 billion requests per day** by redesigning hot paths and caching."
+      - "Built a canary-analysis pipeline that gates **300+ deployments per month** on automated metrics."
+      - "Built an internal GenAI assistant (LangGraph, FastAPI) that answers pricing questions from live data."
+  - title: Software Engineer, Payments
+    company: Example Payments Ltd.
+    location: Example City, Example Country
+    start: 2018-06
+    end: 2022-12
+    stack: Java, Spring, PostgreSQL, Kafka
+    bullets:
+      - "Cut new payment-provider integration time from **8 weeks to 1 week** with a pluggable adapter framework."
+      - "Reduced fraud losses by **15%** by adding real-time risk signals to the authorization flow."
+
+education:
+  - degree: B.Tech, Computer Science
+    institution: Example Institute of Technology
+    location: Example City
+    start: 2014-07
+    end: 2018-05
+
+awards:
+  - "Engineering Excellence Award, Example Commerce Co. (2024)"
+
+certifications: []
+publications:
+  - { title: "Zero-downtime database migrations at scale", url: "https://alex-example.dev/migrations" }
+
+# Used by routines and application forms (never printed on the CV)
+preferences:
+  target_titles: [Senior Software Engineer, Staff Software Engineer, Lead Backend Engineer]
+  domains: [distributed systems, payments, GenAI platform]
+  locations: [City A, City B, Remote]
+  work_mode: hybrid
+  needs_sponsorship_for: [Country B]
+  excluded_companies: [Current Employer Inc.]
+  per_company_cap: 3
+
+style:
+  theme: band          # band | minimal
+  font: Calibri        # ATS-safe: Calibri, Arial, Lato, Georgia, Garamond
+  accent: "0E7C86"
+  primary: "14284B"
+  page_size: A4        # A4 | Letter

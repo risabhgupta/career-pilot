@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/grok-bot/schemas/routine.schema.json",
+  "title": "Routine (scheduled prompt)",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "bot", "schedule", "prompt"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "name": { "type": "string" },
+    "bot": { "type": "string" },
+    "enabled": { "type": "boolean" },
+    "schedule": {
+      "type": "object",
+      "required": ["cron", "timezone"],
+      "additionalProperties": false,
+      "properties": {
+        "cron": { "type": "string", "pattern": "^\\S+ \\S+ \\S+ \\S+ \\S+$", "description": "5-field cron" },
+        "timezone": { "type": "string", "description": "IANA zone or {{owner_timezone}}" },
+        "jitter_minutes": { "type": "integer", "minimum": 0, "maximum": 120 },
+        "overlap": { "enum": ["skip", "queue", "allow"] }
+      }
+    },
+    "trigger": { "type": "object", "description": "Optional event trigger (e.g. new email matching a query)." },
+    "skills": { "type": "array", "items": { "type": "string" } },
+    "connectors": { "type": "array", "items": { "type": "string" } },
+    "parameters": { "$ref": "bot.schema.json#/$defs/parameters" },
+    "prompt": { "type": "string", "minLength": 20 },
+    "outputs": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,33 @@
+# Private user data: never commit
+local/*
+!local/README.md
+private/
+*.local.yaml
+*.local.md
+secrets*.json
+*.env
+.env*
+!.env.example
+*token*.txt
+*.pem
+*.key
+cookies*.json
+
+# Generated output
+out/
+*.docx
+*.pdf
+!docs/**/*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

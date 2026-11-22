@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/grok-bot/schemas/bot.schema.json",
+  "title": "Bot definition",
+  "type": "object",
+  "required": ["schema_version", "id", "name", "description", "instructions", "skills"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 1024 },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "persona": {
+      "type": "object",
+      "description": "CrewAI-compatible role/goal/backstory plus tone.",
+      "properties": {
+        "role": { "type": "string" },
+        "goal": { "type": "string" },
+        "backstory": { "type": "string" },
+        "tone": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "instructions": { "type": "string", "minLength": 1, "description": "System prompt. Use TODO if unknown; never invent." },
+    "connectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "purpose"],
+        "properties": {
+          "id": { "type": "string", "enum": ["email", "calendar", "file_storage", "browser", "vault", "web_search", "http", "messaging", "code_host", "shell"] },
+          "purpose": { "type": "string" },
+          "required": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "skills": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } },
+    "routines": { "type": "array", "items": { "type": "string" } },
+    "knowledge": { "type": "array", "items": { "type": "string" } },
+    "templates": { "type": "array", "items": { "type": "string" } },
+    "state": { "type": "object", "additionalProperties": { "type": "string" } },
+    "parameters": { "$ref": "#/$defs/parameters" }
+  },
+  "$defs": {
+    "parameters": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["description"],
+        "properties": {
+          "description": { "type": "string" },
+          "required": { "type": "boolean" },
+          "default": {}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

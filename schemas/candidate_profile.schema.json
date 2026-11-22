@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/grok-bot/schemas/candidate_profile.schema.json",
+  "title": "Candidate profile (input to ats-cv-builder and routines)",
+  "type": "object",
+  "required": ["candidate", "experience"],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "candidate": {
+      "type": "object",
+      "required": ["name", "email"],
+      "properties": {
+        "name": { "type": "string" },
+        "headline": { "type": "string" },
+        "location": { "type": "string" },
+        "relocation": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "links": { "type": "array", "items": { "type": "object", "required": ["url"], "properties": { "label": { "type": "string" }, "url": { "type": "string" } } } }
+      }
+    },
+    "summary": { "type": "string" },
+    "skills": { "type": "array", "items": { "type": "object", "required": ["category", "items"], "properties": { "category": { "type": "string" }, "items": { "type": "array", "items": { "type": "string" } } } } },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "company", "start"],
+        "properties": {
+          "title": { "type": "string" },
+          "company": { "type": "string" },
+          "location": { "type": "string" },
+          "start": { "type": ["string", "integer"] },
+          "end": { "type": ["string", "integer"] },
+          "stack": { "type": "string" },
+          "bullets": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "education": { "type": "array", "items": { "type": "object", "required": ["degree", "institution"] } },
+    "projects": { "type": "array" },
+    "publications": { "type": "array", "items": { "type": "object", "required": ["title", "url"] } },
+    "awards": { "type": "array", "items": { "type": "string" } },
+    "certifications": { "type": "array", "items": { "type": "string" } },
+    "preferences": { "type": "object" },
+    "style": {
+      "type": "object",
+      "properties": {
+        "theme": { "enum": ["band", "minimal"] },
+        "font": { "type": "string" },
+        "accent": { "type": "string", "pattern": "^[0-9A-Fa-f]{6}$" },
+        "primary": { "type": "string", "pattern": "^[0-9A-Fa-f]{6}$" },
+        "page_size": { "enum": ["A4", "Letter"] }
+      }
+    }
+  }
+}

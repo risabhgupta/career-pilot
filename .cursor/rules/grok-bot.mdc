@@ -1,0 +1,8 @@
+---
+description: How to work in the grok-bot repository
+alwaysApply: true
+---
+
+- Read `AGENTS.md` at the repo root and the nearest nested `AGENTS.md`.
+- Never add personal data or secrets; user data lives in git-ignored `local/`.
+- Run `python scripts/validate.py` after any change.

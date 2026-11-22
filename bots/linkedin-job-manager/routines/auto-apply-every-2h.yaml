@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../schemas/routine.schema.json
+schema_version: "1.0"
+id: auto-apply-every-2h
+name: Auto-apply jobs every 2 hours
+bot: linkedin-job-manager
+enabled: false            # turn on after onboarding is complete
+schedule:
+  cron: "0 */2 * * *"
+  timezone: "{{owner_timezone}}"
+  jitter_minutes: 15
+  overlap: skip            # never run two rounds at once (the skill also takes a lock)
+skills: [auto-apply-job-cycle]
+connectors: [email, browser, vault, web_search, http]
+parameters:
+  target_titles: { description: "Titles and seniority, e.g. Senior / Staff / Lead Backend Engineer", required: true }
+  domains: { description: "Domains, e.g. distributed systems, payments, GenAI platform", required: true }
+  locations: { description: "Ordered list of cities/countries; first is preferred", required: true }
+  needs_sponsorship_for: { description: "Countries where visa sponsorship is required", default: "" }
+  work_mode: { description: "on-site / hybrid / remote", default: "on-site or hybrid" }
+  excluded_companies: { description: "Companies to skip, e.g. current employer", default: "" }
+  per_company_cap: { description: "Max applications per company", default: 3 }
+  min_per_round: { description: "Minimum submissions per round (never by lowering the bar)", default: 3 }
+  max_per_round: { description: "Maximum submissions per round", default: 20 }
+  allow_easy_apply: { description: "Allow LinkedIn Easy Apply / aggregator one-click apply", default: false }
+  report_channel: { description: "Where to report, e.g. chat", default: "chat" }
+prompt: |
+  Run one auto-apply round for {{candidate_name}} with the `auto-apply-job-cycle` skill.
+
+  Criteria: titles {{target_titles}}; domains {{domains}}; locations, in priority order,
+  {{locations}}; work mode {{work_mode}}; full-time only. Sponsorship required for
+  {{needs_sponsorship_for}}. Skip {{excluded_companies}}. At most {{per_company_cap}}
+  applications per company. Easy Apply allowed: {{allow_easy_apply}}.
+
+  Inputs: CV = newest file in local/cv/ (say which one you used); answers =
+  local/answer_bank.md; tracker = local/tracker.md; state = local/jobs/;
+  source list = bots/linkedin-job-manager/knowledge/source_registry.md.
+
+  Do, in order: take the overlap lock; sweep email for job alerts, recruiter
+  mail and application-status mail and update the tracker from it; discover
+  roles (LinkedIn guest search, rotating boards, ATS APIs, new boards); dedupe,
+  filter and score; submit at least {{min_per_round}} and at most
+  {{max_per_round}} roles scoring 70+, widening the time window as the skill
+  describes and never lowering the bar; log everything; release the lock.
+
+  Follow bots/linkedin-job-manager/knowledge/guardrails.md. Any question not
+  in the answer bank (consent, legal, AI-use, salary, essays) means: leave the
+  application unsubmitted and add it to the owner's question list.
+
+  Report to {{report_channel}}, short: action items from email with due dates
+  in {{owner_timezone}}; what you submitted with links, plus the running total;
+  grouped questions for the owner; roles the owner must apply to by hand
+  (Easy Apply, captcha, upload failures); sources used and backlog size. If
+  nothing changed, stay quiet.
+outputs:
+  - local/tracker.md
+  - local/jobs/seen.jsonl
+  - local/jobs/backlog.md
+  - local/jobs/boards.json
+  - local/jobs/rotation.json

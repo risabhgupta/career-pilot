@@ -1,0 +1,33 @@
+# grok-bot
+
+> Portable, agent-agnostic AI assistant definitions (persona, skills, routines, knowledge, templates). No personal data; user data lives in git-ignored `local/`. Start with AGENTS.md.
+
+## Start here
+- [AGENTS.md](AGENTS.md): how an agent loads a bot, placeholders, commands, rules
+- [README.md](README.md): overview and layout
+- [docs/architecture.md](docs/architecture.md): concepts and file formats
+- [docs/importing.md](docs/importing.md): mapping to Claude Code, Cursor, Codex, OpenAI Agents SDK, CrewAI, LangGraph, Grok Bot
+
+## Bots
+- [bots/linkedin-job-manager/bot.yaml](bots/linkedin-job-manager/bot.yaml): LinkedIn and job-search manager persona and wiring
+- [bots/linkedin-job-manager/knowledge/guardrails.md](bots/linkedin-job-manager/knowledge/guardrails.md): binding safety rules
+- [bots/linkedin-job-manager/knowledge/source_registry.md](bots/linkedin-job-manager/knowledge/source_registry.md): job sources, public ATS endpoints, Gmail query patterns
+- [bots/linkedin-job-manager/routines/auto-apply-every-2h.yaml](bots/linkedin-job-manager/routines/auto-apply-every-2h.yaml): auto-apply round every 2 hours
+- [bots/linkedin-job-manager/routines/morning-digest.yaml](bots/linkedin-job-manager/routines/morning-digest.yaml): daily 08:00 status digest
+
+## Skills
+- [skills/getting-started-job-assistant/SKILL.md](skills/getting-started-job-assistant/SKILL.md): onboarding interview
+- [skills/auto-apply-job-cycle/SKILL.md](skills/auto-apply-job-cycle/SKILL.md): one discovery + apply round
+- [skills/ats-cv-builder/SKILL.md](skills/ats-cv-builder/SKILL.md): ATS-safe CV rules and generator
+- [skills/profile-presence/SKILL.md](skills/profile-presence/SKILL.md): LinkedIn, GitHub, Medium optimisation
+- [skills/job-digest/SKILL.md](skills/job-digest/SKILL.md): daily application digest
+
+## Templates
+- [candidate_profile.example.yaml](bots/linkedin-job-manager/templates/candidate_profile.example.yaml)
+- [answer_bank.example.md](bots/linkedin-job-manager/templates/answer_bank.example.md)
+- [tracker.example.md](bots/linkedin-job-manager/templates/tracker.example.md)
+
+## Optional
+- [schemas/](schemas/): JSON Schemas
+- [docs/privacy.md](docs/privacy.md), [docs/safety.md](docs/safety.md)
+- [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md)

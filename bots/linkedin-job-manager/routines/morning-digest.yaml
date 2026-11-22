@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../schemas/routine.schema.json
+schema_version: "1.0"
+id: morning-digest
+name: Morning job-search digest
+bot: linkedin-job-manager
+enabled: false
+schedule:
+  cron: "0 8 * * *"
+  timezone: "{{owner_timezone}}"
+  jitter_minutes: 15
+  overlap: skip
+skills: [job-digest]
+connectors: [email, file_storage]
+parameters:
+  digest_folder: { description: "Cloud folder for dated digest docs, e.g. Drive > Job Search", required: true }
+  report_channel: { description: "Where to send the short summary", default: "chat" }
+prompt: |
+  Write {{candidate_name}}'s morning job-search digest with the `job-digest` skill.
+
+  Read local/tracker.md. Sweep email from the last 24 hours (72 hours on Mondays)
+  for acknowledgements, rejections, assessments, interview invites and
+  action-needed mail. Update tracker statuses only from what the emails say.
+
+  Create a dated document "Job Search Digest YYYY-MM-DD" in {{digest_folder}}
+  with: counts by status, changes since yesterday, action items with due
+  dates in {{owner_timezone}}, and the full application table. Never include
+  passwords, codes or account details.
+
+  Do not reply to any email, accept any invite, open any assessment or apply.
+  Send {{report_channel}} the document link plus a 2-3 line summary, with
+  action items first.
+outputs:
+  - local/tracker.md
+  - "{{digest_folder}}/Job Search Digest YYYY-MM-DD"
