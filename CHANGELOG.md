@@ -89,6 +89,7 @@ v0.3.0: ~75% complete
 - ⏳ Test suite (future)
 - ⏳ HTML reports (future)
 - ⏳ Error recovery (future)
+
 ## [0.2.1] - 2026-11-23
 
 ### Fixed

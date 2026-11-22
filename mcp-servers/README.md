@@ -43,6 +43,7 @@ export EMAIL_PASSWORD=app_specific_password  # Not your regular password!
 ```
 
 **Gmail Setup:**
+
 1. Enable 2-factor authentication
 2. Generate app-specific password: https://myaccount.google.com/apppasswords
 3. Use app password (not your regular Gmail password)
@@ -56,12 +57,14 @@ export BROWSER_HEADLESS=true  # Set to false for debugging
 #### Vault Server
 
 **For 1Password:**
+
 ```bash
 export VAULT_TYPE=1password
 # No session needed if using CLI interactively
 ```
 
 **For Bitwarden:**
+
 ```bash
 export VAULT_TYPE=bitwarden
 export BW_SESSION=$(bw login --raw)
@@ -145,12 +148,14 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
 ### Email Server
 
 **Tools:**
+
 - `read_emails()` - Read emails from IMAP mailbox
 - `search_job_alerts()` - Find job alerts from LinkedIn, Indeed, Glassdoor
 - `send_email_draft()` - Create email draft (requires owner approval)
 - `get_confirmation_codes()` - Extract OTP/verification codes
 
 **Use Cases:**
+
 - Monitor job alert emails
 - Extract application confirmation codes
 - Send follow-up emails (draft mode)
@@ -159,6 +164,7 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
 ### Browser Server
 
 **Tools:**
+
 - `navigate()` - Open URL in browser
 - `fill_form()` - Fill application form fields
 - `click_element()` - Click buttons, links
@@ -171,6 +177,7 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
 - `get_cookies()` / `set_cookies()` - Manage cookies
 
 **Use Cases:**
+
 - Fill job application forms
 - Navigate multi-step applications
 - Handle dynamic web pages
@@ -180,6 +187,7 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
 ### Vault Server
 
 **Tools:**
+
 - `store_credential()` - Save username/password
 - `retrieve_credential()` - Get credential by domain
 - `list_credentials()` - Show stored items
@@ -187,10 +195,12 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
 - `delete_credential()` - Remove stored item
 
 **Supported:**
+
 - 1Password CLI
 - Bitwarden CLI
 
 **Use Cases:**
+
 - Store job site logins
 - Auto-fill credentials on application forms
 - Generate secure passwords for new accounts
@@ -199,17 +209,20 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
 ### Job Boards Server
 
 **Tools:**
+
 - `search_jobs()` - Search across multiple boards
 - `get_job_details()` - Fetch full job posting
 - `search_greenhouse()` - Search company's Greenhouse jobs
 - `search_lever()` - Search company's Lever jobs
 
 **Supported Sources:**
+
 - Greenhouse API (public)
 - Lever API (public)
 - Adzuna API (requires free API key)
 
 **Use Cases:**
+
 - Discover new job postings
 - Track company job boards
 - Aggregate opportunities
@@ -218,24 +231,28 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
 ## Security Best Practices
 
 ### Email
+
 - ✅ Use app-specific passwords (not main password)
 - ✅ Enable 2FA on email account
 - ✅ Draft-only mode by default (no auto-sending)
 - ❌ Never commit passwords to git
 
 ### Browser
+
 - ✅ Runs in isolated browser context
 - ✅ Anti-detection measures enabled
 - ✅ Respects robots.txt
 - ⚠️ Use headless mode in production
 
 ### Vault
+
 - ✅ Credentials never logged or cached
 - ✅ Uses system keychain for CLI auth
 - ✅ Short-lived sessions
 - ❌ Never store vault passwords in environment permanently
 
 ### Job Boards
+
 - ✅ Respects API rate limits
 - ✅ No scraping (uses public APIs only)
 - ✅ Caches results to minimize requests
@@ -245,32 +262,38 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
 ### Email Server
 
 **Problem:** Authentication failed
+
 - **Solution:** Use app-specific password, not regular password
 - **Gmail:** https://myaccount.google.com/apppasswords
 - **Outlook:** https://account.live.com/proofs/AppPassword
 
 **Problem:** Can't read emails
+
 - **Solution:** Enable IMAP in email settings
 - **Gmail:** Settings → Forwarding and POP/IMAP → Enable IMAP
 
 ### Browser Server
 
 **Problem:** Browser fails to launch
+
 - **Solution:** Run `playwright install chromium`
 - **Check:** Ensure no other browser processes running
 
 **Problem:** Element not found
+
 - **Solution:** Increase timeout or wait for page load
 - **Debug:** Set `BROWSER_HEADLESS=false` to see what's happening
 
 ### Vault Server
 
 **Problem:** CLI not found
+
 - **Solution:** Install 1Password CLI or Bitwarden CLI
 - **1Password:** `brew install 1password-cli`
 - **Bitwarden:** `npm install -g @bitwarden/cli`
 
 **Problem:** Session expired
+
 - **Solution:** Re-authenticate with CLI
 - **1Password:** `eval $(op signin)`
 - **Bitwarden:** `export BW_SESSION=$(bw unlock --raw)`
@@ -278,10 +301,12 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
 ### Job Boards Server
 
 **Problem:** No results returned
+
 - **Solution:** Check API keys are set correctly
 - **Adzuna:** Sign up for free tier at https://developer.adzuna.com/
 
 **Problem:** Rate limit exceeded
+
 - **Solution:** Reduce search frequency, cache results
 
 ## Development
@@ -324,21 +349,25 @@ mcp inspect email
 ## Limitations
 
 ### Email
+
 - IMAP/SMTP only (no Exchange/Office 365 native)
 - Text emails only (no HTML parsing yet)
 - Draft mode only (no direct sending without approval)
 
 ### Browser
+
 - Chromium only (Firefox/Safari not supported)
 - No CAPTCHA solving (escalates to owner)
 - Single page context (no multi-tab yet)
 
 ### Vault
+
 - CLI-based only (no native API integration)
 - 1Password and Bitwarden only
 - Requires CLI tools installed
 
 ### Job Boards
+
 - Limited to public APIs
 - No LinkedIn Jobs API (uses guest search instead)
 - Indeed/Glassdoor require scraping (not included)
@@ -346,12 +375,14 @@ mcp inspect email
 ## Roadmap
 
 ### v0.4.0
+
 - [ ] Email: HTML parsing, attachment support
 - [ ] Browser: Multi-tab support, proxy configuration
 - [ ] Vault: Native API integration (no CLI dependency)
 - [ ] Job Boards: More sources (Indeed RSS, LinkedIn guest, Wellfound)
 
 ### v0.5.0
+
 - [ ] Error retry logic with exponential backoff
 - [ ] Telemetry and usage analytics
 - [ ] Performance optimizations (connection pooling, caching)
