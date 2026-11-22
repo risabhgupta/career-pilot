@@ -11,7 +11,7 @@
 
 ## Add a bot
 
-1. `cp -r bots/linkedin-job-manager bots/<slug>` (slug: lowercase, hyphens).
+1. `cp -r bots/job-search-manager bots/<slug>` (slug: lowercase, hyphens).
 2. Edit `bot.yaml` (`schemas/bot.schema.json`), `routines/`, `knowledge/`,
    `templates/`.
 3. Add or reuse skills in `skills/`.

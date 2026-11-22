@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Interactive configuration wizard for grok-bot.
+Interactive configuration wizard for career-pilot.
 Sets up candidate profile, answer bank, and initial configuration.
 
 Usage:
-  python scripts/configure.py --bot linkedin-job-manager
-  python scripts/configure.py --bot linkedin-job-manager --resume path/to/resume.pdf
+  python scripts/configure.py --bot job-search-manager
+  python scripts/configure.py --bot job-search-manager --resume path/to/resume.pdf
 """
 
 import argparse

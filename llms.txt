@@ -1,4 +1,4 @@
-# grok-bot
+# career-pilot
 
 > Portable, agent-agnostic AI assistant definitions (persona, skills, routines, knowledge, templates). No personal data; user data lives in git-ignored `local/`. Start with AGENTS.md.
 
@@ -6,14 +6,14 @@
 - [AGENTS.md](AGENTS.md): how an agent loads a bot, placeholders, commands, rules
 - [README.md](README.md): overview and layout
 - [docs/architecture.md](docs/architecture.md): concepts and file formats
-- [docs/importing.md](docs/importing.md): mapping to Claude Code, Cursor, Codex, OpenAI Agents SDK, CrewAI, LangGraph, Grok Bot
+- [docs/importing.md](docs/importing.md): mapping to Claude Code, Cursor, Codex, OpenAI Agents SDK, CrewAI, LangGraph
 
 ## Bots
-- [bots/linkedin-job-manager/bot.yaml](bots/linkedin-job-manager/bot.yaml): LinkedIn and job-search manager persona and wiring
-- [bots/linkedin-job-manager/knowledge/guardrails.md](bots/linkedin-job-manager/knowledge/guardrails.md): binding safety rules
-- [bots/linkedin-job-manager/knowledge/source_registry.md](bots/linkedin-job-manager/knowledge/source_registry.md): job sources, public ATS endpoints, Gmail query patterns
-- [bots/linkedin-job-manager/routines/auto-apply-every-2h.yaml](bots/linkedin-job-manager/routines/auto-apply-every-2h.yaml): auto-apply round every 2 hours
-- [bots/linkedin-job-manager/routines/morning-digest.yaml](bots/linkedin-job-manager/routines/morning-digest.yaml): daily 08:00 status digest
+- [bots/job-search-manager/bot.yaml](bots/job-search-manager/bot.yaml): Job search and career manager persona and wiring
+- [bots/job-search-manager/knowledge/guardrails.md](bots/job-search-manager/knowledge/guardrails.md): binding safety rules
+- [bots/job-search-manager/knowledge/source_registry.md](bots/job-search-manager/knowledge/source_registry.md): job sources, public ATS endpoints, Gmail query patterns
+- [bots/job-search-manager/routines/auto-apply-every-2h.yaml](bots/job-search-manager/routines/auto-apply-every-2h.yaml): auto-apply round every 2 hours
+- [bots/job-search-manager/routines/morning-digest.yaml](bots/job-search-manager/routines/morning-digest.yaml): daily 08:00 status digest
 
 ## Skills
 - [skills/getting-started-job-assistant/SKILL.md](skills/getting-started-job-assistant/SKILL.md): onboarding interview
@@ -23,9 +23,9 @@
 - [skills/job-digest/SKILL.md](skills/job-digest/SKILL.md): daily application digest
 
 ## Templates
-- [candidate_profile.example.yaml](bots/linkedin-job-manager/templates/candidate_profile.example.yaml)
-- [answer_bank.example.md](bots/linkedin-job-manager/templates/answer_bank.example.md)
-- [tracker.example.md](bots/linkedin-job-manager/templates/tracker.example.md)
+- [candidate_profile.example.yaml](bots/job-search-manager/templates/candidate_profile.example.yaml)
+- [answer_bank.example.md](bots/job-search-manager/templates/answer_bank.example.md)
+- [tracker.example.md](bots/job-search-manager/templates/tracker.example.md)
 
 ## Optional
 - [schemas/](schemas/): JSON Schemas

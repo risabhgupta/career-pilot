@@ -1,14 +1,14 @@
-# grok-bot
+# career-pilot
 
 Portable, agent-agnostic definitions of AI assistant "bots": persona, skills,
 scheduled routines, knowledge and templates, in plain Markdown, YAML and JSON
-Schema. Any AI agent (Grok Bot, Claude Code, Cursor, Codex, OpenAI Agents SDK,
+Schema. Any AI agent (Claude Code, Cursor, Codex, OpenAI Agents SDK,
 CrewAI, LangGraph or a custom runtime) can clone this repo and load a bot.
 
-The first bot is **`linkedin-job-manager`**, a generic LinkedIn and
-job-search manager. It optimises a CV and online profiles, builds ATS-safe
-CVs, discovers fresh roles, runs auto-apply rounds, tracks application
-status from email and sends a morning digest.
+The first bot is **`job-search-manager`**, a generic job search and career
+manager. It optimises a CV and online profiles, builds ATS-safe CVs, discovers
+fresh roles, runs auto-apply rounds, tracks application status from email and
+sends a morning digest.
 
 > This repository holds **no personal data**. A user's own facts (CV
 > content, answers, salary, contact details) go into local files created from
@@ -18,15 +18,15 @@ status from email and sends a morning digest.
 ## Quick start (humans)
 
 ```bash
-git clone <this repo> grok-bot && cd grok-bot
+git clone <this repo> career-pilot && cd career-pilot
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python scripts/validate.py          # schema + skill + privacy checks
 
 # create your private, git-ignored working copies
-cp bots/linkedin-job-manager/templates/candidate_profile.example.yaml local/candidate_profile.yaml
-cp bots/linkedin-job-manager/templates/answer_bank.example.md       local/answer_bank.md
-cp bots/linkedin-job-manager/templates/tracker.example.md           local/tracker.md
+cp bots/job-search-manager/templates/candidate_profile.example.yaml local/candidate_profile.yaml
+cp bots/job-search-manager/templates/answer_bank.example.md       local/answer_bank.md
+cp bots/job-search-manager/templates/tracker.example.md           local/tracker.md
 
 # build an ATS-safe CV from your profile
 python skills/ats-cv-builder/scripts/build_cv.py local/candidate_profile.yaml -o local/cv.docx --pdf
@@ -53,7 +53,7 @@ In short:
 ├── AGENTS.md                  instructions for coding/AI agents working on or consuming this repo
 ├── llms.txt                   LLM-friendly index of every important file
 ├── bots/
-│   └── linkedin-job-manager/
+│   └── job-search-manager/
 │       ├── bot.yaml           persona, instructions, connectors, skills, routines
 │       ├── AGENTS.md          bot-scoped rules (nearest AGENTS.md wins)
 │       ├── routines/          schedule + prompt templates (cron + IANA tz)
@@ -74,7 +74,7 @@ In short:
 
 ## Adding another bot
 
-Copy `bots/linkedin-job-manager/` to `bots/<new-slug>/`, edit `bot.yaml`,
+Copy `bots/job-search-manager/` to `bots/<new-slug>/`, edit `bot.yaml`,
 reuse or add skills under `skills/`, then run `python scripts/validate.py`.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 

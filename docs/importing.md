@@ -1,8 +1,8 @@
 # Importing a bot into other agent frameworks
 
-The examples use `linkedin-job-manager`. Replace it with any bot id.
+The examples use `job-search-manager`. Replace it with any bot id.
 
-## Grok Bot
+## Other AI Agents
 
 - Create a bot and paste `bot.yaml > instructions` as its instructions.
 - Add each `skills/<name>/` folder as a skill (its `SKILL.md` is already in the right format).
@@ -21,7 +21,7 @@ The examples use `linkedin-job-manager`. Replace it with any bot id.
 
 ## Cursor
 
-- `.cursor/rules/grok-bot.mdc` is applied automatically. Cursor also reads `AGENTS.md`.
+- `.cursor/rules/career-pilot.mdc` is applied automatically. Cursor also reads `AGENTS.md`.
 - Skills: put the `skills/` folders where your Cursor setup loads Agent Skills
   (for example `.cursor/skills/`), or reference the `SKILL.md` files from a rule.
 
@@ -33,8 +33,8 @@ The examples use `linkedin-job-manager`. Replace it with any bot id.
 ```python
 import yaml
 from agents import Agent
-bot = yaml.safe_load(open("bots/linkedin-job-manager/bot.yaml"))
-guard = open("bots/linkedin-job-manager/knowledge/guardrails.md").read()
+bot = yaml.safe_load(open("bots/job-search-manager/bot.yaml"))
+guard = open("bots/job-search-manager/knowledge/guardrails.md").read()
 agent = Agent(name=bot["name"], instructions=bot["instructions"] + "\n\n" + guard, tools=[...])
 ```
 
@@ -44,7 +44,7 @@ when its description matches) or as a tool that returns the skill body.
 ## CrewAI
 
 ```bash
-python scripts/to_crewai.py bots/linkedin-job-manager -o out/crewai
+python scripts/to_crewai.py bots/job-search-manager -o out/crewai
 # out/crewai/agents.yaml (role/goal/backstory) and tasks.yaml (one task per routine)
 ```
 

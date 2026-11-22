@@ -2,7 +2,7 @@
 
 Instructions for AI agents that clone, consume or modify this repository.
 Explicit user instructions override this file. A nested `AGENTS.md` (for
-example `bots/linkedin-job-manager/AGENTS.md`) wins for files under its folder.
+example `bots/job-search-manager/AGENTS.md`) wins for files under its folder.
 
 ## What this repo is
 
@@ -38,7 +38,7 @@ Leave a placeholder unresolved and ask the user if you have no value for it.
 - Personal-data scan only: `python scripts/pii_scan.py .`
 - Secret scan (if installed): `gitleaks detect --source . --no-git --redact`
 - Smoke-test the CV builder:
-  `python skills/ats-cv-builder/scripts/build_cv.py bots/linkedin-job-manager/templates/candidate_profile.example.yaml -o /tmp/cv.docx`
+  `python skills/ats-cv-builder/scripts/build_cv.py bots/job-search-manager/templates/candidate_profile.example.yaml -o /tmp/cv.docx`
 
 ## Rules when changing this repo
 
