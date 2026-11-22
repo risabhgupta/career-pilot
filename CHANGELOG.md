@@ -6,6 +6,83 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-23
+
+### Added
+
+**Configuration Wizard CLI:**
+- Interactive setup wizard (scripts/configure.py, 600+ lines)
+- Step-by-step profile configuration
+- Auto-generates candidate_profile.yaml, answer_bank.md, tracker.md
+- Creates directory structure
+- Generates initial CV
+- 10-minute onboarding vs 1+ hour manual setup
+
+**MCP Server Infrastructure:**
+- Email MCP server (mcp-servers/email/server.py, 272 lines)
+  - Tools: read_emails, search_job_alerts, send_email_draft, get_confirmation_codes
+  - IMAP/SMTP integration
+  - Job alert extraction
+  - OTP/verification code parsing
+
+- Browser MCP server (mcp-servers/browser/server.py, 410 lines)
+  - Tools: navigate, fill_form, click_element, select_dropdown, upload_file
+  - Tools: screenshot, extract_text, wait_for_element, execute_javascript
+  - Tools: get_cookies, set_cookies, close_browser
+  - Playwright automation with anti-detection
+  - File upload support
+
+- Vault MCP server (mcp-servers/vault/server.py, 365 lines)
+  - Tools: store_credential, retrieve_credential, list_credentials
+  - Tools: generate_password, delete_credential
+  - 1Password CLI integration
+  - Bitwarden CLI integration
+  - Secure credential management
+
+- Job Boards MCP server (mcp-servers/job-boards/server.py, 220 lines)
+  - Tools: search_jobs, get_job_details, search_greenhouse, search_lever
+  - Adzuna API integration
+  - Greenhouse public API
+  - Lever public API
+
+- MCP servers README (comprehensive setup guide)
+
+**Routine Parameter Presets:**
+- aggressive.yaml - High volume (100 apps/round, every 1h, 65% threshold)
+- balanced.yaml - Default strategy (70 apps/round, every 2h, 70% threshold)
+- selective.yaml - Quality focus (20 apps/round, every 4h, 80% threshold)
+- quality-first.yaml - Dream jobs only (10 apps/round, daily, 85% threshold)
+
+**Documentation:**
+- V0.3.0_PLAN.md with implementation roadmap
+- MCP servers setup and troubleshooting guide
+- Routine preset comparison and use cases
+
+### Technical Details
+
+**MCP Servers:**
+- 1,267 lines of server code
+- Full async/await support
+- Error handling and status reporting
+- Environment-based configuration
+- Claude Desktop integration ready
+
+**Routine Presets:**
+- 4 strategies for different job search scenarios
+- Benchmarks and expected outcomes
+- Use case recommendations
+- Warning flags for each strategy
+
+### Progress
+
+v0.3.0: ~75% complete
+- ✅ Configuration wizard
+- ✅ All 4 MCP servers
+- ✅ Routine presets
+- ⏳ Test suite (future)
+- ⏳ HTML reports (future)
+- ⏳ Error recovery (future)
+
 ## [0.2.0] - 2026-11-23
 
 ### Added

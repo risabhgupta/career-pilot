@@ -1,0 +1,69 @@
+# Quality-First Job Search Strategy
+# Minimal volume, maximum targeting
+
+description: >-
+  Quality-first strategy for dream jobs only.
+  Applies once daily with very strict criteria.
+  Best for: Dream companies, perfect-fit roles, or when you have multiple strong opportunities.
+
+schedule:
+  auto_apply: "0 9 * * *"  # Daily at 9am
+  morning_digest: "0 8 * * *"  # Daily at 8am
+
+parameters:
+  applications_per_round: 10
+  score_threshold: 85  # Very high threshold
+  per_company_cap: 1  # One shot per company
+  min_per_round_guarantee: 5
+
+  # Sources (highly curated)
+  enable_linkedin_guest: true
+  enable_ats_apis: true
+  enable_job_boards: false
+  enable_email_alerts: true
+
+  # Only from specific companies/sources
+  whitelist_companies_only: false  # Set to true + define whitelist
+
+  # LinkedIn (read-only essentially)
+  linkedin_profile_views_per_day: 5
+  linkedin_connection_requests_per_day: 0
+
+  # Validation (very strict)
+  min_skills_match: 80
+  allow_salary_mismatch: false
+  require_location_match: true
+  require_seniority_match: true
+  require_domain_match: true  # Must match preferred domains
+
+  # Referral required
+  referral_required: false  # Set to true to ONLY apply with referrals
+  wait_for_referral_days: 7  # Wait up to 1 week for referral
+
+  # Custom review
+  manual_review_all: false  # Set to true to review every application before sending
+
+best_for:
+  - FAANG/top-tier companies only
+  - Very specific role requirements (e.g., "GenAI + payments + remote")
+  - When you have multiple offers and are picky
+  - Building referral network before applying
+  - Final stages of job search (picking between finalists)
+
+approach:
+  - Spend 90% of time on referral finding, 10% on applying
+  - Every application is researched and customized
+  - Target response rate: 20-30% (with referrals)
+  - Quality of offer > speed of offer
+
+benchmarks:
+  - Expected applications: 50-100 per month
+  - Expected response rate: 15-30% (with referrals)
+  - Expected interviews: 8-25 per month
+  - Expected timeline: 8-16 weeks (but highest quality outcomes)
+
+ideal_for:
+  - Staff+ engineers targeting FAANG
+  - Specialized roles (AI research, security architect, etc.)
+  - High-compensation roles ($300k+ TC)
+  - When you can afford to be very selective

@@ -1,0 +1,44 @@
+# Balanced Job Search Strategy (DEFAULT)
+# Moderate volume, good quality-to-quantity ratio
+
+description: >-
+  Balanced strategy for steady progress without overwhelming volume.
+  Applies every 2 hours with standard scoring.
+  Best for: Most job seekers, sustainable long-term search.
+
+schedule:
+  auto_apply: "0 */2 * * *"  # Every 2 hours (current default)
+  morning_digest: "0 8 * * *"  # Daily at 8am
+
+parameters:
+  applications_per_round: 70
+  score_threshold: 70  # Standard threshold
+  per_company_cap: 3
+  min_per_round_guarantee: 30
+
+  # Sources (all enabled)
+  enable_linkedin_guest: true
+  enable_ats_apis: true
+  enable_job_boards: true
+  enable_email_alerts: true
+
+  # LinkedIn (safe defaults)
+  linkedin_profile_views_per_day: 15
+  linkedin_connection_requests_per_day: 0  # No auto-requests
+
+  # Validation (standard)
+  min_skills_match: 60
+  allow_salary_mismatch: false
+  require_location_match: true
+
+best_for:
+  - Most job seekers (mid-senior level)
+  - Sustainable 4-8 week job search
+  - When you have active interviews in pipeline
+  - Response rate is healthy (5-10%)
+
+benchmarks:
+  - Expected applications: 500-800 per month
+  - Expected response rate: 5-10%
+  - Expected interviews: 25-80 per month
+  - Expected timeline: 4-8 weeks to offer

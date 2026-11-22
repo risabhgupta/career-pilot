@@ -1,0 +1,50 @@
+# Selective Job Search Strategy
+# Lower volume, higher quality matches
+
+description: >-
+  Selective strategy focusing on best-fit opportunities.
+  Applies every 4 hours with stricter scoring.
+  Best for: Senior+ roles, employed candidates, or when response rate is already strong.
+
+schedule:
+  auto_apply: "0 */4 * * *"  # Every 4 hours
+  morning_digest: "0 8 * * *"  # Daily at 8am
+
+parameters:
+  applications_per_round: 20
+  score_threshold: 80  # Higher threshold = fewer but better matches
+  per_company_cap: 2
+  min_per_round_guarantee: 10
+
+  # Sources (prioritize high-quality)
+  enable_linkedin_guest: true
+  enable_ats_apis: true
+  enable_job_boards: false  # Disable generic boards
+  enable_email_alerts: true
+
+  # LinkedIn (minimal activity)
+  linkedin_profile_views_per_day: 10
+  linkedin_connection_requests_per_day: 0
+
+  # Validation (strict)
+  min_skills_match: 70  # 70% minimum
+  allow_salary_mismatch: false
+  require_location_match: true
+  require_seniority_match: true  # Don't apply to junior roles
+
+  # Referral priority
+  prioritize_referrals: true  # Try to find referral before applying
+  wait_for_referral_days: 3  # Wait 3 days for referral before cold applying
+
+best_for:
+  - Senior, Staff, Principal level roles
+  - Employed candidates (not urgent)
+  - Specialized/niche roles
+  - When response rate is already 8-12%
+  - Quality over quantity approach
+
+benchmarks:
+  - Expected applications: 150-250 per month
+  - Expected response rate: 8-15%
+  - Expected interviews: 12-30 per month
+  - Expected timeline: 6-12 weeks (but higher quality offers)

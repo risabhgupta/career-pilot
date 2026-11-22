@@ -1,0 +1,43 @@
+# Aggressive Job Search Strategy
+# High volume, faster application pace
+
+description: >-
+  Aggressive strategy for maximum application volume.
+  Applies every hour with relaxed scoring thresholds.
+  Best for: High urgency job search, entry-level roles, or when you need quick momentum.
+
+schedule:
+  auto_apply: "0 */1 * * *"  # Every 1 hour
+  morning_digest: "0 8 * * *"  # Daily at 8am
+
+parameters:
+  applications_per_round: 100
+  score_threshold: 65  # Lower threshold = more applications
+  per_company_cap: 5
+  min_per_round_guarantee: 50
+
+  # Sources (all enabled)
+  enable_linkedin_guest: true
+  enable_ats_apis: true
+  enable_job_boards: true
+  enable_email_alerts: true
+
+  # LinkedIn (higher limits, use with caution)
+  linkedin_profile_views_per_day: 20
+  linkedin_connection_requests_per_day: 10
+
+  # Validation (more lenient)
+  min_skills_match: 50  # 50% instead of 60%
+  allow_salary_mismatch: true  # Apply even if salary is off
+  require_location_match: false
+
+warnings:
+  - "⚠️ High application volume may reduce personalization"
+  - "⚠️ Monitor response rate - if <3%, switch to selective strategy"
+  - "⚠️ LinkedIn account risk if limits exceeded - stay within safe thresholds"
+
+use_when:
+  - Urgently need to find a job (financial pressure, visa deadline)
+  - Entry-level roles with many openings
+  - Building initial momentum (first 2 weeks of search)
+  - Response rate is very low (<2%) and need more data
