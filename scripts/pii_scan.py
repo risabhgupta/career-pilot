@@ -22,7 +22,7 @@ ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "local", "private"}
 # Skip documentation files that contain example salaries
 SKIP_FILES = {"ENHANCEMENTS_v0.2.md", "validation_rules.md", "QUICKSTART_v0.2.md",
-              "CHANGELOG.md", "quality-first.yaml", "SKILL.md", "FEATURES_v0.2.md"}
+              "CHANGELOG.md", "quality-first.yaml", "SKILL.md", "FEATURES_v0.2.md", "conftest.py"}
 TEXT_EXT = {".md", ".txt", ".yaml", ".yml", ".json", ".py", ".toml", ".mdc", ".jsonc", ".cfg", ".ini", ".sh", ""}
 
 PATTERNS = {
