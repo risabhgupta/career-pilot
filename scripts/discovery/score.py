@@ -2,7 +2,7 @@
 """Score candidate roles 0-100 with the auto-apply rubric (apply >= 70, backlog 55-69, drop < 55).
 
   python scripts/discovery/score.py new.json --criteria local/search_criteria.yaml \
-      --skills "java,kafka,distributed systems,payments" --location-priority "London,Singapore,Bengaluru" \
+      --skills "java,kafka,distributed systems,payments" --location-priority "London,Singapore,Berlin" \
       --out scored.json
 
 Rubric: must-have skills found in the posting text (40), seniority fit (20), domain fit (15),

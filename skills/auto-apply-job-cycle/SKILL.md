@@ -33,7 +33,7 @@ Helpers from other skills: `skills/analytics-optimizer/company_check.py`, `track
 ## 1. Source rotation
 Each round runs the core set plus one rotating set, so consecutive rounds never look at the same places only.
 - Core every round: email sweep (step 2), LinkedIn guest search last 24 h (step 3), backlog (step 7).
-- Rotating set by `round mod 4` (example sets; define yours per region in the routine): A = India boards (Naukri, Instahyre, Hirist, Cutshort, foundit, Wellfound); B = Singapore/Japan/Bangkok boards (MyCareersFuture, Japan Dev, TokyoDev, JobsDB TH); C = UK/Germany boards (Arbeitnow API, Berlin Startup Jobs, Welcome to the Jungle, levels.fyi, hiringcafe) plus sponsor-register discovery; D = full ATS API sweep with 72 h filter plus new-board discovery (step 5).
+- Rotating set by `round mod 4` (example sets; define yours per region in the routine): A = home-region job boards (national boards and talent platforms); B = Asia-Pacific boards (e.g. MyCareersFuture, Japan Dev, TokyoDev, JobsDB); C = UK/EU boards (Arbeitnow API, Berlin Startup Jobs, Welcome to the Jungle, levels.fyi, hiring aggregators) plus sponsor-register discovery; D = full ATS API sweep with a 72 h filter plus new-board discovery (step 5).
 - Record the set used in `rotation.json`.
 
 ## 2. Email sweep (alerts and status), newest first, `newer_than:3d` (7d if last round was > 6 h ago)

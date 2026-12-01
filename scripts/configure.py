@@ -637,7 +637,7 @@ Add interview dates, feedback, and other notes below:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Interactive configuration wizard for grok-bot"
+        description="Interactive configuration wizard for career-pilot"
     )
     parser.add_argument(
         "--bot",

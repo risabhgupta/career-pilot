@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Health check script for grok-bot connectors and dependencies.
+Health check script for career-pilot connectors and dependencies.
 Run before routines to verify all systems are operational.
 """
 
@@ -106,11 +106,11 @@ def run_health_checks(verbose: bool = False) -> Dict[str, Tuple[bool, str]]:
 def main():
     """Main entry point"""
     import argparse
-    parser = argparse.ArgumentParser(description="Health check for grok-bot")
+    parser = argparse.ArgumentParser(description="Health check for career-pilot")
     parser.add_argument("--verbose", "-v", action="store_true", help="Verbose output")
     args = parser.parse_args()
 
-    print("🏥 Running grok-bot health checks...\n")
+    print("🏥 Running career-pilot health checks...\n")
 
     checks = run_health_checks(args.verbose)
     all_passed = True
