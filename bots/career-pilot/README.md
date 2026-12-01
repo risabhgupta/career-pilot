@@ -1,4 +1,4 @@
-# linkedin-job-manager
+# career-pilot
 
 A generic LinkedIn and job-search manager bot.
 

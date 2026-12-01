@@ -1,6 +1,6 @@
 # Importing a bot into other agent frameworks
 
-The examples use `job-search-manager`. Replace it with any bot id.
+The examples use `career-pilot`. Replace it with any bot id.
 
 ## Other AI Agents
 
@@ -33,8 +33,8 @@ The examples use `job-search-manager`. Replace it with any bot id.
 ```python
 import yaml
 from agents import Agent
-bot = yaml.safe_load(open("bots/job-search-manager/bot.yaml"))
-guard = open("bots/job-search-manager/knowledge/guardrails.md").read()
+bot = yaml.safe_load(open("bots/career-pilot/bot.yaml"))
+guard = open("bots/career-pilot/knowledge/guardrails.md").read()
 agent = Agent(name=bot["name"], instructions=bot["instructions"] + "\n\n" + guard, tools=[...])
 ```
 
@@ -44,7 +44,7 @@ when its description matches) or as a tool that returns the skill body.
 ## CrewAI
 
 ```bash
-python scripts/to_crewai.py bots/job-search-manager -o out/crewai
+python scripts/to_crewai.py bots/career-pilot -o out/crewai
 # out/crewai/agents.yaml (role/goal/backstory) and tasks.yaml (one task per routine)
 ```
 

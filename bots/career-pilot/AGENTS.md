@@ -1,4 +1,4 @@
-# AGENTS.md (linkedin-job-manager)
+# AGENTS.md (career-pilot)
 
 Bot-scoped rules. These override the root `AGENTS.md` for this folder.
 

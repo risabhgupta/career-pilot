@@ -2,7 +2,7 @@
 schema_version: "1.0"
 id: auto-apply-every-2h
 name: Auto-apply jobs every 2 hours
-bot: linkedin-job-manager
+bot: career-pilot
 enabled: false            # turn on after onboarding is complete
 schedule:
   cron: "0 */2 * * *"
@@ -21,7 +21,9 @@ parameters:
   per_company_cap: { description: "Max applications per company", default: 3 }
   min_per_round: { description: "Minimum submissions per round (never by lowering the bar)", default: 3 }
   max_per_round: { description: "Maximum submissions per round", default: 20 }
-  allow_easy_apply: { description: "Allow LinkedIn Easy Apply / aggregator one-click apply", default: false }
+  allow_easy_apply: { description: "Allow LinkedIn Easy Apply (only for roles with no employer posting) / aggregator one-click apply", default: false }
+  unknown_question_policy: { description: "hold = leave the form unsubmitted and ask; infer_and_report = fill the most confident truthful answer, submit, and report inferred answers", default: "hold" }
+  heard_about_default: { description: "Answer to 'How did you hear about us?' for jobs found on an employer's own board", default: "Careers site" }
   report_channel: { description: "Where to report, e.g. chat", default: "chat" }
 prompt: |
   Run one auto-apply round for {{candidate_name}} with the `auto-apply-job-cycle` skill.
@@ -33,7 +35,7 @@ prompt: |
 
   Inputs: CV = newest file in local/cv/ (say which one you used); answers =
   local/answer_bank.md; tracker = local/tracker.md; state = local/jobs/;
-  source list = bots/linkedin-job-manager/knowledge/source_registry.md.
+  source list = bots/career-pilot/knowledge/source_registry.md.
 
   Do, in order: take the overlap lock; sweep email for job alerts, recruiter
   mail and application-status mail and update the tracker from it; discover
@@ -42,9 +44,13 @@ prompt: |
   {{max_per_round}} roles scoring 70+, widening the time window as the skill
   describes and never lowering the bar; log everything; release the lock.
 
-  Follow bots/linkedin-job-manager/knowledge/guardrails.md. Any question not
-  in the answer bank (consent, legal, AI-use, salary, essays) means: leave the
-  application unsubmitted and add it to the owner's question list.
+  Follow bots/career-pilot/knowledge/guardrails.md. A question not in the
+  answer bank follows {{unknown_question_policy}}: `hold` leaves the application
+  unsubmitted and adds it to the owner's question list; `infer_and_report` fills the
+  most confident truthful answer, submits, and reports it. Consent, legal,
+  immigration and salary questions are never inferred. For "How did you hear
+  about us?" use {{heard_about_default}} for jobs found on the employer's own
+  board, and LinkedIn only if the job was actually found there.
 
   Report to {{report_channel}}, short: action items from email with due dates
   in {{owner_timezone}}; what you submitted with links, plus the running total;

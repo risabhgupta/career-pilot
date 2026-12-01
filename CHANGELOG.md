@@ -6,6 +6,47 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-02
+
+Renamed to **Career Pilot** and brought the repository up to date with the running assistant.
+
+### Added
+
+- `scripts/discovery/`: read-only ATS sweep (Greenhouse, Lever, Ashby, SmartRecruiters,
+  Workable, Recruitee, Personio), LinkedIn logged-out guest search with 429 stop and resume,
+  Workday CXS search, Arbeitnow feed, dedupe against `seen.jsonl` and the tracker, and a
+  0-100 scoring script; unit tests in `tests/unit/test_discovery.py`.
+- `skills/analytics-optimizer/tracker_adapter.py` and `company_check.py`: normalise a tracker
+  (strict table or free-form log) for analytics, and a per-company pre-flight (cap, excluded
+  companies, recent rejections, silent applications).
+- `referral-scan` routine and a rewritten `referral-finder` skill: draft-only referral
+  discovery from a LinkedIn data export, two-way email correspondents and public sources,
+  with +4 / +7 day follow-up tracking.
+- `unknown_question_policy` (`hold` default, `infer_and_report` opt-in) and
+  `heard_about_default` routine parameters; "How did you hear about us?" is answered from
+  the real source.
+- `auto-apply-job-cycle` v2.1: overlap lock, source rotation, pre-flight checks (sponsorship,
+  years of experience, seniority, hard requirements, truthful-fill check), minimum-per-round
+  guarantee via widening rings, analytics line in the report.
+- `docs/capabilities.md`, `config_examples/search_criteria.example.yaml` and `boards.example.json`.
+- `interview-prep-assistant`, `job-digest`, `getting-started-job-assistant` and
+  `ats-cv-builder` updated with operating rules from daily use (assessment handling,
+  `[owner to fill]` story gaps, same-day digest edits, referral and analytics blocks,
+  CV-variant limit, keyword-gap questions).
+
+### Changed
+
+- Project and bot renamed to **Career Pilot**; `bots/job-search-manager/` is now
+  `bots/career-pilot/` with `id: career-pilot` (this also fixes `validate.py`'s
+  "id must equal folder name" error). README rewritten with capabilities, routines,
+  architecture and safety rules.
+- **Safety:** LinkedIn is read-only and logged-out. The earlier multi-channel / dual-channel
+  Easy Apply behaviour and the connection-request and profile-view quotas are removed; the
+  presets now ship with Easy Apply and aggregator apply off, one channel per role, and
+  LinkedIn actions at 0.
+- `analytics-optimizer` skill rewritten around the adapter, engine and per-company check;
+  `referral-finder` no longer cites unsourced statistics.
+
 ## [0.3.0] - 2026-11-23
 
 ### Added

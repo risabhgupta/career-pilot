@@ -1,0 +1,8 @@
+# Copy to local/search_criteria.yaml (git-ignored). Regexes are case-insensitive.
+# Used by scripts/discovery/*.py. Fictional example values; set your own.
+seniority: '\b(senior|sr\.?|staff|lead|principal)\b'
+role: '\b(software|backend|back-end|platform|distributed|infrastructure|payments?|engineer)\b'
+title_exclude: '\b(intern|graduate|director|head of|manager|ios|android|qa|sdet|analyst|designer|recruiter|sales)\b'
+locations: '\b(london|berlin|singapore|remote)\b'     # city/country words that must appear in the location text
+excluded_companies: []                                 # board slugs / company names to skip, e.g. the current employer
+max_age_days: 15

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convert a bot.yaml into CrewAI config (classic agents.yaml + tasks.yaml from routines).
 
-Usage: python scripts/to_crewai.py bots/linkedin-job-manager -o out/crewai
+Usage: python scripts/to_crewai.py bots/career-pilot -o out/crewai
 """
 import argparse
 from pathlib import Path

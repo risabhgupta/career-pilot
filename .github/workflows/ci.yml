@@ -21,7 +21,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python scripts/validate.py
       - name: CV builder smoke test
-        run: python skills/ats-cv-builder/scripts/build_cv.py bots/linkedin-job-manager/templates/candidate_profile.example.yaml -o /tmp/cv.docx
+        run: python skills/ats-cv-builder/scripts/build_cv.py bots/career-pilot/templates/candidate_profile.example.yaml -o /tmp/cv.docx
 
   markdown:
     name: Markdown lint

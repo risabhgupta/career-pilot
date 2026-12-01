@@ -11,7 +11,7 @@ license: MIT
 compatibility: Python 3.10+, python-docx, pyyaml; LibreOffice for PDF export; poppler-utils (pdftotext) for checks.
 metadata:
   version: "1.0"
-  bot: linkedin-job-manager
+  bot: career-pilot
 ---
 
 # ATS CV builder
@@ -20,7 +20,7 @@ metadata:
 
 1. **Source facts.** Read `local/candidate_profile.yaml`. If it is missing,
    extract it from the owner's latest CV into the shape of
-   `bots/linkedin-job-manager/templates/candidate_profile.example.yaml`.
+   `bots/career-pilot/templates/candidate_profile.example.yaml`.
    Ask about every ambiguity. Where two documents conflict (CV vs. offer or
    relieving letter), ask the owner and default to the version a background
    check would see.
@@ -53,3 +53,14 @@ metadata:
 - Hyphenated compounds use non-breaking hyphens so lines never split
   "event-driven". They still extract as ASCII "-".
 - File name: `Firstname_Lastname_Resume.pdf`. Set the document title and author metadata.
+- `optimize_ats.py` and `ats_check.py` scores differ (frequency-weighted vs list
+  coverage). Report one consistently and name which.
+- Per-JD gap report: `python skills/ats-cv-builder/scripts/optimize_ats.py <resume.pdf> -j jd.txt`.
+  Use its missing keywords only as questions for the owner ("do you have X experience?");
+  add a term only if true. If it warns "Only N keywords found", the JD file is a 404 or a
+  JavaScript shell: fetch the real posting first. Ignore density hints that would mean
+  unnatural repetition.
+- CV versions: at most 2 variants (for example backend/distributed vs GenAI-backend) that
+  only reorder and reword the same true facts. Never add a version-specific skill, metric,
+  title or keyword. Record which file went to which application in the tracker
+  (`resume: <file name>`) so analytics can compare versions once each has 20+ mature applications.

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../../../schemas/routine.schema.json
+schema_version: "1.0"
+id: referral-scan
+name: Weekly referral scan (draft-only)
+bot: career-pilot
+enabled: false            # turn on after the owner provides a connections export or names contacts
+schedule:
+  cron: "0 9 * * 1"       # Mondays
+  timezone: "{{owner_timezone}}"
+  jitter_minutes: 30
+  overlap: skip
+skills: [referral-finder]
+connectors: [email, file_storage]
+parameters:
+  max_drafts_per_run: { description: "Referral drafts handed to the owner per run", default: 3 }
+  silent_days_before_ask: { description: "Days with no reply to an application before a referral ask is suggested", default: 10 }
+  report_channel: { description: "Where to send the short summary", default: "chat" }
+prompt: |
+  Run the `referral-finder` skill for {{candidate_name}}.
+
+  Targets: roles scoring 85+ in local/jobs/backlog.md and applications with no reply
+  after {{silent_days_before_ask}} days. Match them against local/private/Connections.csv
+  (the owner's LinkedIn data export) and against two-way email correspondents found with
+  read-only email search. Do not use the owner's logged-in LinkedIn session.
+
+  Write at most {{max_drafts_per_run}} short personal drafts to local/jobs/referrals/
+  and list due follow-ups (+4 days, then +7, then stop). NEVER send, post, connect,
+  like or follow anything: the owner sends every message. Report to {{report_channel}}
+  with person, company, why them, last contact and the draft. Stay quiet if nothing is due.
+outputs:
+  - local/jobs/referrals/drafts_<company>.md
+  - local/jobs/referrals/referrals.md

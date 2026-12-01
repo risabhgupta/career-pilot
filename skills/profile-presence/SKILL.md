@@ -9,7 +9,7 @@ description: >-
 license: MIT
 metadata:
   version: "1.0"
-  bot: linkedin-job-manager
+  bot: career-pilot
 ---
 
 # Profile presence (LinkedIn, GitHub, Medium)

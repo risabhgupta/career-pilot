@@ -14,7 +14,7 @@
 
 - `skills/analytics-optimizer/SKILL.md` (305 lines)
 - `scripts/analytics_engine.py` (476 lines)
-- `bots/linkedin-job-manager/config_examples/analytics.example.yaml`
+- `bots/career-pilot/config_examples/analytics.example.yaml`
 
 **Features:**
 
@@ -39,7 +39,7 @@ offer_rate = (offers / interviews) * 100  # Benchmark: ~37%
 **Files Created:**
 
 - `schemas/cv_version.schema.json`
-- `bots/linkedin-job-manager/config_examples/cv_versions.example.yaml` (169 lines)
+- `bots/career-pilot/config_examples/cv_versions.example.yaml` (169 lines)
 
 **Pre-Built Versions:**
 
@@ -79,8 +79,8 @@ API, REST, SQL, AWS, GCP, CI/CD, ML, AI, JWT, OAuth, GDPR, NoSQL, ETL, MVP, ROI,
 
 **Files Created:**
 
-- `bots/linkedin-job-manager/knowledge/linkedin_safety.md` (194 lines)
-- `bots/linkedin-job-manager/config_examples/linkedin_state.example.yaml` (68 lines)
+- `bots/career-pilot/knowledge/linkedin_safety.md` (194 lines)
+- `bots/career-pilot/config_examples/linkedin_state.example.yaml` (68 lines)
 
 **Safe Limits (2025-2026 Research-Based):**
 
@@ -105,7 +105,7 @@ API, REST, SQL, AWS, GCP, CI/CD, ML, AI, JWT, OAuth, GDPR, NoSQL, ETL, MVP, ROI,
 
 **Files Created:**
 
-- `bots/linkedin-job-manager/knowledge/validation_rules.md` (382 lines)
+- `bots/career-pilot/knowledge/validation_rules.md` (382 lines)
 
 **10-Category Validation System:**
 
@@ -142,7 +142,7 @@ confidence = weighted_sum(all_checks)
 
 **Files Created:**
 
-- `bots/linkedin-job-manager/config_examples/company_history.example.yaml` (137 lines)
+- `bots/career-pilot/config_examples/company_history.example.yaml` (137 lines)
 
 **Automatic Blacklist Rules:**
 
@@ -475,7 +475,7 @@ skills ok: analytics-optimizer, ats-cv-builder, auto-apply-job-cycle,
            getting-started-job-assistant, interview-prep-assistant,
            job-digest, profile-presence, referral-finder
 
-bot ok: linkedin-job-manager
+bot ok: career-pilot
 
 pii_scan: 29 finding(s) [salary examples in docs - intentional]
 
@@ -497,7 +497,7 @@ Follow existing onboarding process - new features automatically available.
 1. **Copy new config files:**
 
 ```bash
-cp bots/linkedin-job-manager/config_examples/*.yaml local/
+cp bots/career-pilot/config_examples/*.yaml local/
 ```
 
 1. **Create new directories:**

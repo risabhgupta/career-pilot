@@ -8,8 +8,8 @@ description: >-
   templates.
 license: MIT
 metadata:
-  version: "1.1"
-  bot: linkedin-job-manager
+  version: "1.2"
+  bot: career-pilot
 ---
 
 # Getting started
@@ -34,9 +34,20 @@ Ask these **one at a time** and wait for each answer:
    company). Voluntary EEO answers are optional.
 6. Which email do you apply with? Connect it so I can read job alerts, status
    mail and verification codes. Connect cloud storage too if you want digests saved there.
-7. Should I submit on my own when every answer on a form is already approved,
+7. When a form asks something not in your answer bank, should I **hold** the
+   application and ask you (default, safest), or **fill the most confident truthful
+   answer, submit, and report what I inferred** so you can correct it later
+   (`unknown_question_policy`)? Either way I never invent facts, never tick optional
+   consents, and ask first about legal, immigration, salary and consent questions.
+   For "How did you hear about us?" I answer from the real source: "Careers site"
+   for jobs found on an employer's own board, LinkedIn only when found there.
+8. Should I submit on my own when every answer on a form is already approved,
    or check with you first? How many applications per round, and should
-   LinkedIn Easy Apply stay off? (Recommended: off.)
+   LinkedIn Easy Apply stay off? (Recommended: off; it is used only as a fallback
+   when a role has no employer posting, if you turn it on.)
+9. Do you want referral help? If yes, export your LinkedIn connections
+   (Settings > Data privacy > Get a copy of your data > Connections) to
+   `local/private/Connections.csv`; I will only draft messages for you to send.
 
 Then:
 
