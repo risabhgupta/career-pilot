@@ -85,3 +85,25 @@ relax a rule for one named action only.
    an acknowledgement email. Save a screenshot path or the text.
 2. Change a tracker status only from evidence. Never guess at an outcome.
 3. Report times in the owner's time zone.
+
+## Compensation, offers, inbox and follow-up
+
+1. A pay or work-model value is typed on a form only when `scripts/pipeline/comp.py`
+   returns use for that market and field. Pages such as a level split, a posting
+   range or a public wage filing are citations on the policy until the owner
+   writes `expected` and sets `approved: true`.
+2. Offer comparison uses only fields on the offer record and that approved
+   policy. Missing bonus or equity is missing, not zero. Different currencies
+   are not added together. A negotiation draft does not accept, decline, or
+   name a counter the owner has not approved.
+3. Conflict of interest, outside business activity, relatives, criminal-record
+   and "worked here before" questions are held. A blank cell or a default No
+   is not an answer. `scripts/pipeline/answers.py` is the check.
+4. Hiring mail is classified locally. Drafts are not sent. Invites are not
+   accepted. Assessment links are not opened. The owner starts a test, if anyone does.
+5. Application follow-up drafts wait until `min_followup_days` (default 7)
+   after the last touch, and stop after `max_followups` (default 2).
+   Rejections, withdrawals, offers, interviews and assessments are not nudged.
+6. A blocked application is an owner handoff with the exact URL and the reason
+   (upload widget, new Workday account, captcha, missing vault login).
+   Do not invent a password or retry a captcha in the same round.

@@ -54,6 +54,11 @@ their criteria from `local/search_criteria.yaml` and board lists from
 and never use credentials. `skills/analytics-optimizer/` holds the tracker adapter and the
 per-company check; `scripts/analytics_engine.py` computes the metrics.
 
+`scripts/pipeline/` holds the v0.5.0 helpers: inbox labels, tracker proposals,
+comp-policy gate, offer comparison, owner handoff, interview briefs, answer-bank
+checks and follow-up cadence. They are deterministic and offline. Drafts set
+`send` to false. See `scripts/pipeline/README.md`.
+
 ## Routine lifecycle
 
 1. The scheduler fires a routine and passes its `prompt` plus filled parameters.

@@ -1,0 +1,25 @@
+{
+  "messages": [
+    {
+      "id": "m-ack",
+      "from": "jobs@example.com",
+      "subject": "Application received",
+      "date": "2026-02-01",
+      "body": "Thank you for applying to the Senior Backend Engineer role at Example Corp. We have received your application."
+    },
+    {
+      "id": "m-oa",
+      "from": "jobs@example.com",
+      "subject": "Assessment",
+      "date": "2026-02-02",
+      "body": "Please complete the CodeSignal assessment for Example Corp by 2026-02-10. The assistant must not open the link."
+    },
+    {
+      "id": "m-recruiter",
+      "from": "recruiter@example.com",
+      "subject": "Role",
+      "date": "2026-02-03",
+      "body": "I came across your profile and wanted to ask if you are open to a conversation about a backend role."
+    }
+  ]
+}

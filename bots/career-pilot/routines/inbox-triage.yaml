@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../schemas/routine.schema.json
+schema_version: "1.0"
+id: inbox-triage
+name: Hiring inbox triage
+bot: career-pilot
+enabled: false
+schedule:
+  cron: "30 7 * * 1-5"
+  timezone: "{{owner_timezone}}"
+  jitter_minutes: 10
+  overlap: skip
+skills: [hiring-inbox, answer-bank, owner-handoff]
+connectors: [email, calendar, file_storage]
+parameters:
+  report_channel: { description: "Where to send the short summary", default: "chat" }
+prompt: |
+  Triage {{candidate_name}}'s hiring mail with the `hiring-inbox` skill.
+  Time zone: {{owner_timezone}}.
+
+  Read new job-related messages since the last run (acknowledgements,
+  rejections, assessments, interviews, recruiter notes, offers). Classify
+  them with scripts/pipeline/inbox.py and propose tracker updates with
+  scripts/pipeline/status.py. Write outputs under local/inbox/.
+
+  Draft replies only. Do not send mail, accept or decline invites, create
+  calendar events, or open an assessment. Phishing-like mail (fees, identity
+  documents, off-platform chat) goes to the owner-handoff queue with the URL.
+
+  Report to {{report_channel}} with action items first. If nothing changed,
+  one line is enough.
+outputs:
+  - local/inbox/triaged.json
+  - local/inbox/updates.json
+  - local/handoff.yaml

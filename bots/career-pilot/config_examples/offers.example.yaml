@@ -1,0 +1,33 @@
+# Copy to local/offers.yaml (git-ignored).
+# Put only figures the owner copied from an offer letter or a written recruiter note.
+# Leave unknown components null. Do not substitute zero.
+schema_version: "1.0"
+offers:
+  - id: example-corp
+    company: Example Corp
+    role: Senior Backend Engineer
+    market: city-a
+    currency: USD
+    base: 100000
+    bonus_annual: null
+    equity_annual: null
+    location: City A
+    work_model: hybrid
+    visa_sponsorship: unknown
+    start_date: null
+    pto_days: null
+    source: offer letter, owner-entered
+  - id: sample-labs
+    company: Sample Labs
+    role: Staff Engineer
+    market: null
+    currency: EUR
+    base: 90000
+    bonus_annual: 0
+    equity_annual: 0
+    location: City B
+    work_model: remote
+    visa_sponsorship: stated_yes
+    start_date: "2026-06-01"
+    pto_days: 25
+    source: offer letter, owner-entered

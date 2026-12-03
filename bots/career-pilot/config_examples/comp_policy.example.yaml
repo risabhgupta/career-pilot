@@ -1,0 +1,24 @@
+# Copy to local/comp_policy.yaml (git-ignored).
+# Amounts are integers in the currency's major unit. null means unset.
+# Public research goes under sources and proposal. It is not a form answer
+# until the owner writes expected and sets approved: true.
+schema_version: "1.0"
+rules:
+  use_on_form: approved_expected_only
+  must_haves: [visa_sponsorship]
+markets:
+  - id: city-a
+    label: City A (example)
+    currency: USD
+    work_model: remote_or_hybrid
+    visa: sponsorship_required
+    approved: false
+    approved_on: null
+    expected:
+      base: null
+      bonus_annual: null
+      equity_annual: null
+    proposal:
+      suggested_base: null
+      approved: false
+    sources: []

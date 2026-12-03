@@ -7,6 +7,7 @@
 - [README.md](README.md): overview and layout
 - [docs/architecture.md](docs/architecture.md): concepts and file formats
 - [docs/capabilities.md](docs/capabilities.md): everything Career Pilot can do, by file
+- [docs/product-research.md](docs/product-research.md): v0.5.0 research, what shipped, what did not, later roadmap
 - [docs/importing.md](docs/importing.md): mapping to Claude Code, Cursor, Codex, OpenAI Agents SDK, CrewAI, LangGraph
 
 ## Bots
@@ -16,6 +17,8 @@
 - [bots/career-pilot/routines/auto-apply-every-2h.yaml](bots/career-pilot/routines/auto-apply-every-2h.yaml): auto-apply round every 2 hours
 - [bots/career-pilot/routines/morning-digest.yaml](bots/career-pilot/routines/morning-digest.yaml): daily 08:00 status digest
 - [bots/career-pilot/routines/referral-scan.yaml](bots/career-pilot/routines/referral-scan.yaml): weekly draft-only referral scan
+- [bots/career-pilot/routines/inbox-triage.yaml](bots/career-pilot/routines/inbox-triage.yaml): weekday hiring-inbox triage, drafts only
+- [bots/career-pilot/routines/follow-up-cadence.yaml](bots/career-pilot/routines/follow-up-cadence.yaml): weekly application follow-up drafts after the quiet period
 
 ## Skills
 - [skills/getting-started-job-assistant/SKILL.md](skills/getting-started-job-assistant/SKILL.md): onboarding interview
@@ -26,9 +29,16 @@
 - [skills/analytics-optimizer/SKILL.md](skills/analytics-optimizer/SKILL.md): response metrics, tracker adapter, per-company check
 - [skills/interview-prep-assistant/SKILL.md](skills/interview-prep-assistant/SKILL.md): interview and assessment prep
 - [skills/referral-finder/SKILL.md](skills/referral-finder/SKILL.md): draft-only referral finder
+- [skills/hiring-inbox/SKILL.md](skills/hiring-inbox/SKILL.md): classify hiring mail and draft replies
+- [skills/comp-offers/SKILL.md](skills/comp-offers/SKILL.md): approved compensation policy and offer comparison
+- [skills/owner-handoff/SKILL.md](skills/owner-handoff/SKILL.md): blocked-application queue
+- [skills/interview-brief/SKILL.md](skills/interview-brief/SKILL.md): fact-bounded interview brief
+- [skills/answer-bank/SKILL.md](skills/answer-bank/SKILL.md): typed form answers, sensitive questions held
+- [skills/application-followup/SKILL.md](skills/application-followup/SKILL.md): quiet-period follow-up drafts
 
 ## Scripts
 - [scripts/discovery/README.md](scripts/discovery/README.md): ATS sweep, LinkedIn guest search, Workday CXS, Arbeitnow, dedupe, scoring
+- [scripts/pipeline/README.md](scripts/pipeline/README.md): inbox, status, comp, offers, handoff, brief, answers, follow-ups
 
 ## Templates
 - [candidate_profile.example.yaml](bots/career-pilot/templates/candidate_profile.example.yaml)
