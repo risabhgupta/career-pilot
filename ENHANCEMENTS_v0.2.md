@@ -68,7 +68,7 @@ Target: 5-10% = strong, <5% = needs immediate attention
 
 #### Multiple Resume Versions
 
-**Location:** `bots/linkedin-job-manager/templates/cv_versions.example.yaml`
+**Location:** `bots/career-pilot/templates/cv_versions.example.yaml`
 
 **What it does:**
 
@@ -161,7 +161,7 @@ Match Score: 72/100
 
 #### LinkedIn Safety Guidelines
 
-**Location:** `bots/linkedin-job-manager/knowledge/linkedin_safety.md`
+**Location:** `bots/career-pilot/knowledge/linkedin_safety.md`
 
 **Safe Rate Limits (2025-2026):**
 
@@ -223,7 +223,7 @@ Tracks:
 
 #### Validation Rules
 
-**Location:** `bots/linkedin-job-manager/knowledge/validation_rules.md`
+**Location:** `bots/career-pilot/knowledge/validation_rules.md`
 
 **Pre-Flight Checks (10 categories):**
 
@@ -701,10 +701,10 @@ state:
 2. **Copy new template files:**
 
    ```bash
-   cp bots/linkedin-job-manager/templates/cv_versions.example.yaml local/cv_versions.yaml
-   cp bots/linkedin-job-manager/templates/analytics.example.yaml local/analytics.yaml
-   cp bots/linkedin-job-manager/templates/linkedin_state.example.yaml local/linkedin_state.yaml
-   cp bots/linkedin-job-manager/templates/company_history.example.yaml local/company_history.yaml
+   cp bots/career-pilot/templates/cv_versions.example.yaml local/cv_versions.yaml
+   cp bots/career-pilot/templates/analytics.example.yaml local/analytics.yaml
+   cp bots/career-pilot/templates/linkedin_state.example.yaml local/linkedin_state.yaml
+   cp bots/career-pilot/templates/company_history.example.yaml local/company_history.yaml
    ```
 
 3. **Create new directories:**

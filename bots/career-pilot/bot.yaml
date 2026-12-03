@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=../../schemas/bot.schema.json
 schema_version: "1.0"
-id: linkedin-job-manager
-name: LinkedIn & Job-Search Manager
-version: 0.2.1
+id: career-pilot
+name: Career Pilot
+version: 0.4.0
 description: >-
   Manages one person's job search end to end: CV and LinkedIn optimisation,
   ATS-safe CV building with A/B testing, fresh-role discovery across LinkedIn,
@@ -96,6 +96,7 @@ skills:
 routines:
   - routines/auto-apply-every-2h.yaml
   - routines/morning-digest.yaml
+  - routines/referral-scan.yaml
 
 knowledge:
   - knowledge/guardrails.md
@@ -111,6 +112,8 @@ templates:
   - config_examples/analytics.example.yaml
   - config_examples/linkedin_state.example.yaml
   - config_examples/company_history.example.yaml
+  - config_examples/search_criteria.example.yaml
+  - config_examples/boards.example.json
 
 state:
   # Paths the skills read/write. All live under the git-ignored local/ folder.
@@ -124,7 +127,8 @@ state:
   linkedin_state: local/linkedin_state.yaml
   company_history: local/company_history.yaml
   interviews_dir: local/interviews/
-  referrals: local/referrals.md
+  referrals_dir: local/jobs/referrals/   # drafts_<company>.md, referrals.md
+  connections_export: local/private/Connections.csv   # LinkedIn data export, owner-provided
 
 parameters:
   candidate_name: { description: "Owner's preferred name", required: true }

@@ -343,10 +343,10 @@ Thank you,
 
 ## Process
 
-1. **Triggered by:** Calendar event with "interview" keyword OR manual request
+1. **Triggered by:** a calendar event or email mentioning an interview, recruiter screen or online assessment (found by the digest or an auto-apply round), OR a manual request
 2. **Gather info:** Company name, role, interviewer names (if known), interview type
 3. **Research company:** News, tech stack, culture (web search, Glassdoor, LinkedIn)
-4. **Research interviewers:** LinkedIn profiles, posts, common ground
+4. **Research interviewers (only if the invite names them):** logged-out public sources only (web search, talks, public GitHub). Never use the owner's logged-in LinkedIn to view profiles
 5. **Generate STAR stories:** Extract from candidate experience, format as STAR
 6. **Prepare questions:** Technical + behavioral based on role level
 7. **Salary research:** Levels.fyi, Glassdoor (web search)
@@ -382,3 +382,26 @@ interview_round: 2
 - STAR stories should be **truthful** - only use real experiences from candidate profile
 - Salary data is **estimates** - actual offers vary
 - Follow-up emails are **drafts** - owner reviews and sends
+
+## Operating rules (v2)
+
+- **Inputs:** company, role and req id from the tracker row; round type; date and time in
+  the owner's time zone; interviewer names only if the invite gives them; the job description
+  (from the round files, else fetch the posting again). Candidate facts come only from the
+  CV, `local/candidate_profile.yaml` and the answer bank.
+- **Assessments** (for example a timed coding platform): note format, duration and proctoring
+  rules from the invite. Never open the assessment link; the owner takes it.
+- **STAR stories:** 5-7, built only from real facts with their real numbers. Any missing part
+  (situation detail, team size, metric) is marked `[owner to fill]`, never invented. Map each
+  story to 2-3 behavioural questions.
+- **Compensation context:** use only the owner's approved expectations from the answer bank.
+  Market ranges may go in the private doc as cited estimates. Flag any interviewer ask outside
+  the approved answers for the owner.
+- **Sponsorship / relocation:** if the role is overseas, add a line on the company's sponsor
+  status (for example from an official sponsor register) and a reminder to confirm sponsorship early.
+- **Output:** a private doc (`Interview Prep: <Company> <Role> <YYYY-MM-DD>`), saved locally
+  under `local/interviews/` and optionally uploaded to the owner's cloud drive. Send the link
+  plus a 3-line summary 24-48 h before the interview and note it in the tracker row.
+- **Never:** accept or decline invites, reply to recruiters, join calls, open assessment
+  links, invent experience, or put passwords, account details or vault IDs in the doc.
+  Prep docs are private; keep employer names out of anything published.

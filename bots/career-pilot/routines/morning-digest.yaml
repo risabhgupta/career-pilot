@@ -2,7 +2,7 @@
 schema_version: "1.0"
 id: morning-digest
 name: Morning job-search digest
-bot: linkedin-job-manager
+bot: career-pilot
 enabled: false
 schedule:
   cron: "0 8 * * *"

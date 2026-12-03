@@ -19,7 +19,12 @@ relax a rule for one named action only.
 
 ## Consent and approval
 
-1. **New questions go to the owner.** That covers consent checkboxes,
+1. **New questions** follow the routine's `unknown_question_policy`. With `hold`
+   (default) they go to the owner and the application stays unsubmitted. With
+   `infer_and_report` (owner opt-in) the bot fills the most confident truthful answer,
+   submits, and lists every inferred answer for the owner to confirm. Neither mode
+   permits inventing facts, ticking optional consents, or inferring legal, immigration,
+   criminal-record, salary or consent answers. That covers consent checkboxes,
    legal or criminal-record questions, AI-use or recording consents,
    arbitration, background checks, NDAs and non-competes, salary not in the
    answer bank, essays and "why us" answers. Leave the application
@@ -37,18 +42,21 @@ relax a rule for one named action only.
 
 ## Platforms
 
-1. **LinkedIn Easy Apply is allowed** when enabled in the routine. Apply both on
-   the employer's own site/ATS (preferred) AND via LinkedIn Easy Apply if available.
-   This maximizes application reach across all channels.
-2. **Aggregator applications** (Indeed, Naukri, Glassdoor, etc.) are allowed when
-   enabled in the routine. Prefer the employer's own site, but also apply through
-   the aggregator to increase visibility.
-3. LinkedIn profile changes require owner approval. Job discovery and applications
-   (Easy Apply) are automated when enabled.
-4. Respect rate limits: keep at least 3 s between guest-search calls and stop
+1. **LinkedIn is read-only and logged-out.** No connection requests, messages,
+   InMails, likes, comments, follows, profile-view automation or any other
+   LinkedIn action. Discovery uses the public guest search only. Referral
+   outreach is drafted for the owner to send themselves.
+2. **Employer site first.** Apply on the employer's own site or ATS whenever a
+   posting exists. Use LinkedIn Easy Apply only when the role has no employer
+   posting, the routine enables it and the owner signed in through the vault. Never
+   apply to the same role on two channels.
+3. **Aggregator one-click apply** (Indeed, Naukri, Glassdoor, etc.) happens only if the
+   routine enables it; discovery through them is always fine.
+4. LinkedIn profile changes need owner approval; prefer handing over ready-to-paste text.
+5. Respect rate limits: keep at least 3 s between guest-search calls and stop
    on HTTP 429. Do not try to defeat bot detection. Make one attempt at a
    captcha, then hand it to the owner.
-5. Run one browser worker at a time per account.
+6. Run one browser worker at a time per account.
 
 ## Secrets and personal data
 

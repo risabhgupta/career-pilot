@@ -44,3 +44,20 @@ local profile.
 format, name matches folder, description length), cross-references (skills,
 routine and knowledge paths), placeholder declarations and the personal-data
 scan. CI also runs gitleaks and markdownlint.
+
+## Scripts
+
+`scripts/discovery/` holds small, read-only helpers that skills call: ATS sweeps, the
+LinkedIn guest-search reader, Workday CXS, Arbeitnow, dedupe and scoring. They take
+their criteria from `local/search_criteria.yaml` and board lists from
+`local/jobs/boards.json` (examples in `bots/career-pilot/config_examples/`), write JSON,
+and never use credentials. `skills/analytics-optimizer/` holds the tracker adapter and the
+per-company check; `scripts/analytics_engine.py` computes the metrics.
+
+## Routine lifecycle
+
+1. The scheduler fires a routine and passes its `prompt` plus filled parameters.
+2. The agent takes the overlap lock (stale after 3 hours), loads the named skill and runs it.
+3. State goes to `local/jobs/` (`seen.jsonl`, `backlog.md`, `boards.json`, `rotation.json`);
+   statuses go to the tracker only from evidence.
+4. The agent reports short, with action items first, then releases the lock, also on failure.

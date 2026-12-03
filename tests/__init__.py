@@ -1,1 +1,1 @@
-"""Test suite for grok-bot."""
+"""Test suite for career-pilot."""

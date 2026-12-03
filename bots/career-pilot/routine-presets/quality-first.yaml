@@ -18,24 +18,25 @@ parameters:
 
   # Sources (highly curated)
   enable_linkedin_guest: true
-  enable_linkedin_easy_apply: true  # Apply via LinkedIn for dream roles
+  enable_linkedin_easy_apply: false  # fallback only, when a role has no employer posting; owner opt-in
   enable_ats_apis: true
   enable_job_boards: false  # Dream roles only - no generic boards
-  enable_job_board_apply: false  # Dream roles only - employer sites preferred
+  enable_job_board_apply: false  # employer site first; aggregator apply is an owner opt-in
   enable_email_alerts: true
 
   # Only from specific companies/sources
   whitelist_companies_only: false  # Set to true + define whitelist
 
-  # Multi-channel strategy (apply both on employer site AND LinkedIn for dream roles)
-  dual_channel_application: true  # Every channel counts for dream roles
+  # One channel per role: the employer's own site. Never apply to the same role on two channels.
+  dual_channel_application: false
 
   # LinkedIn (read-only essentially)
-  linkedin_profile_views_per_day: 5
-  linkedin_connection_requests_per_day: 0
+  linkedin_profile_views_per_day: 0  # LinkedIn is read-only and logged-out
+  linkedin_connection_requests_per_day: 0  # never automated
 
   # Validation (very strict)
   min_skills_match: 80
+  unknown_question_policy: hold  # hold | infer_and_report (owner opt-in)
   allow_salary_mismatch: false
   require_location_match: true
   require_seniority_match: true

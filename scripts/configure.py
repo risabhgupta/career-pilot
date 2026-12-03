@@ -4,8 +4,8 @@ Interactive configuration wizard for career-pilot.
 Sets up candidate profile, answer bank, and initial configuration.
 
 Usage:
-  python scripts/configure.py --bot job-search-manager
-  python scripts/configure.py --bot job-search-manager --resume path/to/resume.pdf
+  python scripts/configure.py --bot career-pilot
+  python scripts/configure.py --bot career-pilot --resume path/to/resume.pdf
 """
 
 import argparse
@@ -637,12 +637,12 @@ Add interview dates, feedback, and other notes below:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Interactive configuration wizard for grok-bot"
+        description="Interactive configuration wizard for career-pilot"
     )
     parser.add_argument(
         "--bot",
-        default="linkedin-job-manager",
-        help="Bot ID to configure (default: linkedin-job-manager)"
+        default="career-pilot",
+        help="Bot ID to configure (default: career-pilot)"
     )
     parser.add_argument(
         "--resume",

@@ -1,5 +1,10 @@
 # LinkedIn Safety & Rate Limit Guidelines
 
+> **Status (v0.4.0):** Career Pilot no longer sends connection requests, messages or
+> engagement on LinkedIn, and does not use the owner's logged-in session for discovery or
+> referral search. The rate-limit and ban-avoidance material below is kept as background
+> for owners who run their own tooling; the bot itself follows `guardrails.md`.
+
 Based on 2025-2026 industry research and LinkedIn Terms of Service.
 
 ## Rate Limits (Safe Thresholds)

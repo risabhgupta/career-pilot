@@ -48,7 +48,7 @@ python scripts/analytics_engine.py --local-dir local --window-days 30
 
 ```bash
 # Copy template
-cp bots/linkedin-job-manager/templates/cv_versions.example.yaml local/cv_versions.yaml
+cp bots/career-pilot/templates/cv_versions.example.yaml local/cv_versions.yaml
 
 # Edit to match your background
 # Keep 2-3 versions you'll actually use:
@@ -124,7 +124,7 @@ python skills/ats-cv-builder/scripts/optimize_ats.py \
 
 ```bash
 # Copy template
-cp bots/linkedin-job-manager/templates/linkedin_state.example.yaml local/linkedin_state.yaml
+cp bots/career-pilot/templates/linkedin_state.example.yaml local/linkedin_state.yaml
 ```
 
 ### Set Your Limits (edit local/linkedin_state.yaml)
@@ -166,7 +166,7 @@ safety_mode: conservative  # conservative | moderate | aggressive
 
 ```bash
 # Copy template
-cp bots/linkedin-job-manager/templates/company_history.example.yaml local/company_history.yaml
+cp bots/career-pilot/templates/company_history.example.yaml local/company_history.yaml
 ```
 
 ### Add Your Current Employer

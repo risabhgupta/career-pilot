@@ -7,15 +7,15 @@ description: >-
   tracker with application emails and writes a dated digest document.
 license: MIT
 metadata:
-  version: "1.0"
-  bot: linkedin-job-manager
+  version: "1.1"
+  bot: career-pilot
 ---
 
 # Job-search digest
 
 1. Read the tracker (`local/tracker.md`).
 2. Search email for the last 24 h (72 h on Mondays, or since the last digest)
-   using the status queries in `bots/linkedin-job-manager/knowledge/source_registry.md`:
+   using the status queries in `bots/career-pilot/knowledge/source_registry.md`:
    acknowledgements, rejections, assessments, interview invites, action needed.
 3. Match each email to a tracker row by company and role or req id. Update the
    status **only from what the email says**. Unmatched emails go into an
@@ -28,5 +28,12 @@ metadata:
    - Changes today: company, role, old status → new status, evidence.
    - The full application table.
    - Never include passwords, codes, account details or salary figures.
-5. Do not reply to emails, accept invites, open assessment links or apply.
-6. Send the owner the document link and a 2-3 line summary. If nothing changed, say so in one line.
+   - Pipeline block: assessments and interviews pending with due dates; open
+     referral asks and their follow-up dates (from `local/jobs/referrals/referrals.md`).
+   - Weekly (Mondays): the 3-line analytics block from the `analytics-optimizer` skill.
+5. Cross-check calendar events and interview emails so each upcoming screen has a
+   prep doc link (see `interview-prep-assistant`). Never reply to emails, accept or
+   decline invites, open assessment links or apply.
+6. Updating an existing digest the same day: edit the same document, and say
+   what changed since the last version rather than creating a second one.
+7. Send the owner the document link and a 2-3 line summary. If nothing changed, say so in one line.

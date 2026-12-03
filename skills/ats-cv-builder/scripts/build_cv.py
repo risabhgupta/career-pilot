@@ -5,7 +5,7 @@ Usage:
   python build_cv.py local/candidate_profile.yaml -o local/cv/cv.docx [--theme band|minimal]
                      [--font Calibri] [--pdf]
 
-Input shape: bots/linkedin-job-manager/templates/candidate_profile.example.yaml
+Input shape: bots/career-pilot/templates/candidate_profile.example.yaml
 (schema: schemas/candidate_profile.schema.json). `**bold**` inside bullets is honoured.
 
 ATS design choices (see ../references/ats-rules.md):

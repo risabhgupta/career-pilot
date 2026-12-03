@@ -1,10 +1,10 @@
-# MCP Servers for Grok-Bot
+# MCP Servers for Career Pilot
 
 Model Context Protocol (MCP) servers providing job search automation capabilities.
 
 ## Overview
 
-This directory contains 4 MCP servers that enable the grok-bot to interact with external services:
+This directory contains 4 MCP servers that enable the career-pilot to interact with external services:
 
 1. **Email** - Read job alerts, send drafts, extract confirmation codes
 2. **Browser** - Automate web forms, fill applications, capture screenshots
@@ -109,7 +109,7 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
   "mcpServers": {
     "email": {
       "command": "python",
-      "args": ["/path/to/grok-bot/mcp-servers/email/server.py"],
+      "args": ["/path/to/career-pilot/mcp-servers/email/server.py"],
       "env": {
         "IMAP_SERVER": "imap.gmail.com",
         "SMTP_SERVER": "smtp.gmail.com",
@@ -119,21 +119,21 @@ Add to your Claude Desktop MCP configuration (`~/Library/Application Support/Cla
     },
     "browser": {
       "command": "python",
-      "args": ["/path/to/grok-bot/mcp-servers/browser/server.py"],
+      "args": ["/path/to/career-pilot/mcp-servers/browser/server.py"],
       "env": {
         "BROWSER_HEADLESS": "true"
       }
     },
     "vault": {
       "command": "python",
-      "args": ["/path/to/grok-bot/mcp-servers/vault/server.py"],
+      "args": ["/path/to/career-pilot/mcp-servers/vault/server.py"],
       "env": {
         "VAULT_TYPE": "1password"
       }
     },
     "job-boards": {
       "command": "python",
-      "args": ["/path/to/grok-bot/mcp-servers/job-boards/server.py"],
+      "args": ["/path/to/career-pilot/mcp-servers/job-boards/server.py"],
       "env": {
         "ADZUNA_APP_ID": "your_id",
         "ADZUNA_APP_KEY": "your_key"
@@ -390,7 +390,7 @@ mcp inspect email
 
 ## Support
 
-- **Issues:** https://github.com/risabhgupta/grok-bot/issues
+- **Issues:** https://github.com/risabhgupta/career-pilot/issues
 - **Documentation:** See main repo README
 - **MCP Specification:** https://modelcontextprotocol.io
 
