@@ -1,8 +1,9 @@
 # Source registry for the auto-apply job cycle
 
 Where fresh roles appear, how to query them, and which emails carry alerts
-and status. Read this every round. Last checked 2026-11-23; "live-tested"
-means it returned data that day.
+and status. Read this every round. Last checked 2026-12-03 for the hiring-inbox
+note in section 6. ATS endpoints below were last live-tested 2026-11-23 unless
+a row says otherwise. "live-tested" means it returned data that day.
 
 Placeholders: `{{kw}}` a title keyword, `{{loc}}` a location string, `{{iso_timestamp}}` an ISO-8601 timestamp.
 
@@ -98,6 +99,15 @@ appear in the owner's own inbox should be added to `local/`, not here.
 - For each company named in today's alerts and LinkedIn cards, fetch its careers page and grep for `greenhouse|lever|ashby|myworkdayjobs|smartrecruiters|workable|recruitee|personio|teamtailor`.
 - Visa-sponsor lists: UK register, Japan Dev sponsors, Arbeitnow visa jobs.
 - Recent Series B+ funding news in the target domain.
+
+## 6. Hiring inbox classes (local, not an endpoint)
+
+`scripts/pipeline/inbox.py` labels message text the connector already fetched.
+It does not call Gmail. Classes: acknowledgement, rejection, online assessment,
+interview, recruiter reach-out, offer, action needed, phishing review, other.
+The queries in section 1 still decide which mail to read. Status changes are
+proposals from `scripts/pipeline/status.py` until the message supports them.
+No new network endpoint was live-tested for this section.
 
 ## Appendix: research sources
 

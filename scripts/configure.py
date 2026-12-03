@@ -510,7 +510,8 @@ Auto-populated responses for common application questions.
 ## Background
 
 - **Years of experience:** [Calculate from your experience section]
-- **Have you worked at this company before:** No
+- **Have you worked at this company before:** hold until you set policy owner_approved for that employer. Do not default this to No.
+- **Compensation on forms:** only after local/comp_policy.yaml has approved: true for that market. Copy bots/career-pilot/config_examples/comp_policy.example.yaml.
 - **Why are you looking:** [Be honest but professional]
 
 ## References

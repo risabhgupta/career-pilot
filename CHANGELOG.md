@@ -6,6 +6,34 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-03
+
+Post-application loop: hiring inbox, approved pay, offers, handoffs, briefs,
+answer-bank holds and a quiet-period follow-up. Drafts only. See
+[docs/product-research.md](docs/product-research.md).
+
+### Added
+
+- `scripts/pipeline/`: inbox classification, tracker and calendar proposals,
+  compensation approval gate, offer comparison, owner handoff queue, interview
+  brief, answer-bank resolver and follow-up cadence. Unit tests in
+  `tests/unit/test_pipeline.py`.
+- Skills `hiring-inbox`, `comp-offers`, `owner-handoff`, `interview-brief`,
+  `answer-bank` and `application-followup`.
+- Routines `inbox-triage` (weekdays 07:30) and `follow-up-cadence`
+  (Wednesdays 09:00). Both ship disabled.
+- Example comp policy, offers, handoff queue, inbox messages, interview brief
+  input and follow-up rows under `bots/career-pilot/config_examples/`.
+- Answer bank columns for type and policy. Conflict, outside-business,
+  relatives and criminal-record rows are holds, not a default No.
+- Tracker status `Offer`.
+
+### Changed
+
+- Guardrails, safety notes, capabilities, README and `llms.txt` cover the new
+  loop. Pay on a form requires `comp.py` to return use. Assessment links stay
+  unopened. Follow-up drafts wait `min_followup_days` (default 7).
+
 ## [0.4.0] - 2026-12-02
 
 Renamed to **Career Pilot** and brought the repository up to date with the running assistant.

@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "company": "Example Corp",
+      "role": "Senior Backend Engineer",
+      "status": "Acknowledged",
+      "submitted": "2026-01-15",
+      "last_touch": "2026-01-15",
+      "touches": 0
+    },
+    {
+      "company": "Sample Labs",
+      "role": "Staff Engineer",
+      "status": "Interview invite",
+      "submitted": "2026-01-10",
+      "last_touch": "2026-01-20",
+      "touches": 0
+    }
+  ]
+}

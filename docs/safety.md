@@ -27,3 +27,7 @@ of the definition, not an afterthought. The binding list is in
    changes only on evidence.
 8. **Quiet by default.** Routines report only when something changed or the
    owner needs to act.
+9. **Proposals, not side effects, after submit.** Inbox labels, calendar items,
+   follow-up notes and negotiation replies are drafts. Pay figures need an
+   approved comp policy. The assistant does not start an assessment, accept an
+   invite, or send a nudge inside the quiet period.

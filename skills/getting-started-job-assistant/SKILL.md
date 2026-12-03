@@ -8,7 +8,7 @@ description: >-
   templates.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
   bot: career-pilot
 ---
 
@@ -27,11 +27,13 @@ Ask these **one at a time** and wait for each answer:
    mid-tier, top-tier). Do overseas roles need visa sponsorship and relocation support?
 4. Any companies to exclude (for example your current employer), and a
    maximum number of applications per company?
-5. Your standard application answers: notice period, current and expected pay
-   per market, work authorization or citizenship, education dates, how you
-   heard about roles, and yes/no answers to the common legal questions
-   (criminal record, non-compete, government employee, relatives at the
-   company). Voluntary EEO answers are optional.
+5. Your standard application answers: notice period, work authorization,
+   education dates, and how you heard about roles. Expected pay is stored per
+   market in `local/comp_policy.yaml` and is not typed on a form until you set
+   `approved: true` for that market. Conflict of interest, outside business,
+   relatives, criminal record and "have you worked here before" are recorded
+   as hold. A blanket No is not assumed. Say so explicitly, per employer, if
+   you want one of those answered. Voluntary EEO answers are optional.
 6. Which email do you apply with? Connect it so I can read job alerts, status
    mail and verification codes. Connect cloud storage too if you want digests saved there.
 7. When a form asks something not in your answer bank, should I **hold** the
@@ -56,11 +58,14 @@ Then:
   verbatim and ask about anything ambiguous: dates, titles, metrics.
   Flag conflicts between documents (for example a CV versus an offer letter)
   and ask the owner which one is right.
-- Write `local/answer_bank.md` with each answer's approval date and scope,
-  and create `local/tracker.md` from the templates.
+- Write `local/answer_bank.md` from the template, including the type and
+  policy columns, and create `local/tracker.md`. Copy
+  `config_examples/comp_policy.example.yaml` to `local/comp_policy.yaml`
+  and leave `approved` false until the owner sets a number.
 - Build the CV with the `ats-cv-builder` skill and show it to the owner.
-- Offer the two routines (`auto-apply-every-2h`, `morning-digest`) with
-  their parameters filled in. Turn them on only after the owner says yes.
+- Offer the routines (`auto-apply-every-2h`, `morning-digest`, `inbox-triage`,
+  `follow-up-cadence`, `referral-scan`) with their parameters filled in,
+  including `min_followup_days` (default 7). Turn them on only after the owner says yes.
 - Until auto-submit is approved: search employer career boards (ATS),
   not just LinkedIn, for fresh postings. Send a shortlist with links and wait for approval.
 - Never store passwords in these files. Logins go in the vault.

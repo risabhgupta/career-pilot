@@ -1,29 +1,37 @@
 # Answer bank (EXAMPLE)
 
 Copy to `local/answer_bank.md` (git-ignored). Each answer records **when**
-the owner approved it and its **scope**. The bot uses only answers in
-this file, earlier approved answers, or plain CV facts. Anything else goes
-to the owner.
+the owner approved it, its **scope**, and a **policy**. The bot uses an
+answer only when `scripts/pipeline/answers.py` returns `action=use`.
 
-| Question pattern | Answer | Scope | Approved |
-|---|---|---|---|
-| Notice period | 1 month | all | YYYY-MM-DD |
-| How did you hear about us | LinkedIn | all | YYYY-MM-DD |
-| Authorised to work in {{country}} without sponsorship? | No | Country B | YYYY-MM-DD |
-| Will you require visa sponsorship? | Yes (Country B), No (Country A) | per country | YYYY-MM-DD |
-| Willing to relocate? | Yes | all | YYYY-MM-DD |
-| Earliest start date | "1 month after offer, subject to visa processing" | overseas | YYYY-MM-DD |
-| Current compensation | `<fill in>` | per market | YYYY-MM-DD |
-| Expected compensation | `<fill in per market/currency>` | per market | YYYY-MM-DD |
-| Criminal record / regulatory discipline | No | all | YYYY-MM-DD |
-| Non-compete or restrictive covenant | No | all | YYYY-MM-DD |
-| Government / public-sector employee | No | all | YYYY-MM-DD |
-| Relatives or close relationships at the company | No | all | YYYY-MM-DD |
-| Gender (voluntary) | `<fill in or "Decline">` | all | YYYY-MM-DD |
-| Race / ethnicity / veteran / disability (voluntary) | Decline to self-identify | all | YYYY-MM-DD |
-| AI-assisted screening consent | ask owner | per company | |
-| Interview recording / transcription consent | ask owner | per company | |
-| Optional marketing / talent-community consent | leave unticked | all | |
+Policy `owner_approved` is an explicit yes to that cell. Policy `hold` (or a
+blank policy on a sensitive question) is not an answer. Conflict of interest,
+outside business activity, relatives, and criminal-record questions are not
+defaulted to No.
+
+Compensation rows are notes. The figure typed on a form comes from an
+approved `local/comp_policy.yaml`, not from this table.
+
+| Question pattern | Type | Answer | Scope | Approved | Policy |
+|---|---|---|---|---|---|
+| Notice period | notice | 1 month | all | YYYY-MM-DD | owner_approved |
+| How did you hear about us | source | Careers site | per source | YYYY-MM-DD | owner_approved |
+| Authorised to work in the country without sponsorship | work_authorization | No | Country B | YYYY-MM-DD | owner_approved |
+| Will you require visa sponsorship | sponsorship | Yes (Country B), No (Country A) | per country | YYYY-MM-DD | owner_approved |
+| Willing to relocate | relocation | Yes | all | YYYY-MM-DD | owner_approved |
+| Earliest start date | start_date | 1 month after offer, subject to visa processing | overseas | YYYY-MM-DD | owner_approved |
+| Expected compensation | compensation | | per market | | hold |
+| Criminal record or regulatory discipline | legal | | all | | hold |
+| Non-compete or restrictive covenant | legal | No | all | YYYY-MM-DD | owner_approved |
+| Government or public-sector employee | legal | | all | | hold |
+| Relatives or close relationships at the company | legal | | per employer | | hold |
+| Outside business activity or conflict of interest | legal | | per employer | | hold |
+| Worked at this company before | legal | | per employer | | hold |
+| Gender (voluntary) | demographic | Decline to self-identify | all | YYYY-MM-DD | owner_approved |
+| Race, ethnicity, veteran or disability (voluntary) | demographic | Decline to self-identify | all | YYYY-MM-DD | owner_approved |
+| AI-assisted screening consent | consent | | per company | | hold |
+| Interview recording or transcription consent | consent | | per company | | hold |
+| Optional marketing or talent-community consent | consent | leave unticked | all | YYYY-MM-DD | owner_approved |
 
 ## Essays and free text (approved drafts)
 

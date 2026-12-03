@@ -1,0 +1,20 @@
+# Copy to local/handoff.yaml (git-ignored).
+# One open item per blocked application. No passwords, tokens or one-time codes.
+schema_version: "1.0"
+items:
+  - id: example-captcha
+    kind: captcha
+    company: Example Corp
+    role: Senior Backend Engineer
+    url: https://jobs.example.com/apply/123
+    why: Captcha was not solved. One attempt only; the owner finishes it.
+    created: 2026-02-01
+    status: open
+  - id: example-workday
+    kind: workday_account
+    company: Sample Labs
+    role: Staff Engineer
+    url: https://sample.wd1.myworkdayjobs.com/en-US/careers/job/City/Staff-Engineer_R-100
+    why: This Workday site needs a new candidate account. Create it with the vault.
+    created: 2026-02-01
+    status: open

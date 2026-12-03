@@ -7,7 +7,7 @@ description: >-
   tracker with application emails and writes a dated digest document.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
   bot: career-pilot
 ---
 
@@ -37,3 +37,11 @@ metadata:
 6. Updating an existing digest the same day: edit the same document, and say
    what changed since the last version rather than creating a second one.
 7. Send the owner the document link and a 2-3 line summary. If nothing changed, say so in one line.
+8. When messages are exported, classify them with `scripts/pipeline/inbox.py`
+   and propose tracker rows with `scripts/pipeline/status.py` (`hiring-inbox`).
+   Apply a status only when the evidence snippet is in the message. Do not
+   create calendar events or open assessments.
+9. List open items from `local/handoff.yaml` (`owner-handoff`) with the URL
+   and the why, ahead of the pipeline table.
+10. Mention follow-ups only when `scripts/pipeline/followups.py` says `draft`.
+    Do not add a nudge for a row it marks `under_min_days`.

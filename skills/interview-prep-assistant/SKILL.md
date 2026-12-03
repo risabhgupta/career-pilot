@@ -248,6 +248,12 @@ For Manager roles:
 
 ### 5. Salary Negotiation Data
 
+Pay the owner can type, and any counter, comes from `comp-offers`. The sample
+below is a shape from an older draft. Do not copy its figures into a form,
+a brief or a reply. For the role brief itself, run `interview-brief`
+(`scripts/pipeline/brief.py`) and do not fill headcount, funding or news
+that the sources do not state.
+
 **Research salary bands:**
 
 - Levels.fyi (by company, level, location)

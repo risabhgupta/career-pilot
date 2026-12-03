@@ -53,6 +53,29 @@ What Career Pilot can do today, and which file defines each behaviour.
 - **ATS CV builder** with per-JD keyword gap questions; **profile presence** text for
   LinkedIn, GitHub and articles.
 
+## After you apply (v0.5.0)
+
+- **Hiring inbox** (`skills/hiring-inbox`, `scripts/pipeline/inbox.py`,
+  `status.py`): labels acknowledgement, rejection, online assessment, interview,
+  recruiter reach-out, offer, action needed and phishing review. Drafts only.
+  Tracker updates are proposals. Calendar items are not created. Assessments
+  are not opened.
+- **Comp policy and offers** (`comp-offers`, `comp.py`, `offers.py`): public
+  research is a citation until the owner sets `approved: true`. Missing bonus
+  or equity is not treated as zero. Currencies are not mixed.
+- **Owner handoff** (`owner-handoff`, `handoff.py`): Ashby or Workable upload
+  failures, new Workday accounts, captcha, missing vault logins and unapproved
+  questions, each with a URL and a why. No passwords stored.
+- **Interview brief** (`interview-brief`, `brief.py`): posting excerpt, skill
+  overlap, do-not-claim gaps, copied stories and quoted notes. Headcount,
+  funding and news stay empty unless a note you passed in says them.
+- **Answer bank** (`answer-bank`, `answers.py`): question types. Conflict,
+  outside-business, relatives and criminal-record questions are held rather
+  than answered No, unless the row is `owner_approved`.
+- **Follow-up cadence** (`application-followup`, `followups.py`): no draft
+  before `min_followup_days` (default 7) and none after `max_followups`
+  (default 2). Live interviews and assessments are not nudged.
+
 ## Referrals (draft-only)
 
 - Sources: LinkedIn data export provided by the owner, two-way email correspondents found

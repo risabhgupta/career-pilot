@@ -27,6 +27,12 @@ LangGraph or a custom runtime) can clone this repo and load the bot.
 | Analytics | `analytics-optimizer`, `scripts/analytics_engine.py` | Response, interview and funnel metrics by source, ATS and CV version, with sample-size gates. Suggests, never acts. |
 | Interview prep | `interview-prep-assistant` | Company brief, STAR stories from real facts (`[owner to fill]` for gaps), likely questions, assessment notes. |
 | Referrals (draft-only) | `referral-finder` | Matches targets against a LinkedIn data export and two-way email correspondents, drafts short personal asks for the owner to send, tracks follow-ups. |
+| Hiring inbox | `hiring-inbox`, `scripts/pipeline/inbox.py` | Classifies recruiter and ATS mail, drafts replies, proposes tracker and calendar updates. Does not send, accept invites, or start assessments. |
+| Comp and offers | `comp-offers` | Gates pay and work-model answers on an owner-approved policy. Compares offers from the letter only. |
+| Owner handoff | `owner-handoff` | Queue of blocked applications with the exact URL and the reason (upload, Workday account, captcha, vault login). |
+| Interview brief | `interview-brief` | Role brief from the posting, real skills and quoted notes. Does not invent company facts. |
+| Answer bank | `answer-bank` | Typed answers. Conflict and similar questions are held instead of a default No. |
+| Follow-up cadence | `application-followup` | Drafts a nudge only after the minimum quiet days. Does not nag live interviews. |
 | Profile presence | `profile-presence` | Paste-ready LinkedIn text, GitHub profile README and pinned repos, technical articles. |
 
 ## Routines
@@ -36,6 +42,8 @@ LangGraph or a custom runtime) can clone this repo and load the bot.
 | `auto-apply-every-2h` | every 2 hours | One discovery + apply round with an overlap lock, report with action items first. |
 | `morning-digest` | daily 08:00 | Reconcile tracker with email, write the digest. |
 | `referral-scan` | Mondays 09:00 | Draft up to 3 referral asks and list due follow-ups. Draft-only. |
+| `inbox-triage` | weekdays 07:30 | Classify hiring mail, draft replies, propose tracker updates. Draft-only. |
+| `follow-up-cadence` | Wednesdays 09:00 | Draft nudges for quiet applications after the minimum days. Draft-only. |
 
 Presets in `bots/career-pilot/routine-presets/` (`aggressive`, `balanced`, `selective`,
 `quality-first`) set volume, score thresholds and cadence. All routines ship disabled.
@@ -127,7 +135,7 @@ In short:
 ├── bots/
 │   └── career-pilot/
 │       ├── bot.yaml           persona, instructions, connectors, skills, routines
-│       ├── routines/          auto-apply-every-2h, morning-digest, referral-scan
+│       ├── routines/          auto-apply, morning digest, referral scan, inbox triage, follow-up
 │       ├── routine-presets/   aggressive, balanced, selective, quality-first
 │       ├── knowledge/         guardrails, source registry, validation and recovery rules
 │       ├── config_examples/   search criteria, boards, CV versions, analytics, company history
@@ -140,9 +148,16 @@ In short:
 │   ├── interview-prep-assistant/
 │   ├── referral-finder/
 │   ├── profile-presence/
-│   └── job-digest/
+│   ├── job-digest/
+│   ├── hiring-inbox/          recruiter and ATS mail triage, drafts only
+│   ├── comp-offers/           approved pay policy and offer comparison
+│   ├── owner-handoff/         blocked applications with URL and reason
+│   ├── interview-brief/       fact-bounded company and role brief
+│   ├── answer-bank/           typed answers; sensitive questions held
+│   └── application-followup/  quiet-period nudge drafts
 ├── scripts/
 │   ├── discovery/             ATS sweep, LinkedIn guest search, Workday CXS, Arbeitnow, dedupe, score
+│   ├── pipeline/              inbox, status, comp, offers, handoff, brief, answers, follow-ups
 │   ├── analytics_engine.py, validate.py, pii_scan.py, configure.py, to_crewai.py, health_check.py
 ├── mcp-servers/               optional email, browser, vault and job-board MCP servers
 ├── schemas/                   JSON Schemas for bot, routine, candidate profile, CV version

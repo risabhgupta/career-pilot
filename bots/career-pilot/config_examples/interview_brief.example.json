@@ -1,0 +1,19 @@
+{
+  "company": "Example Corp",
+  "role": "Senior Backend Engineer",
+  "jd": "We use Kafka and Kubernetes on AWS.\nThe loop may include a take-home.\n",
+  "candidate_skills": ["kafka", "aws"],
+  "stories": [
+    {
+      "id": "ledger",
+      "skills": ["kafka"],
+      "summary": "Shipped a ledger service. Summary must come from the owner's notes."
+    }
+  ],
+  "public_notes": [
+    {
+      "url": "https://example.com/blog/platform",
+      "text": "The engineering blog says the platform uses Kafka."
+    }
+  ]
+}

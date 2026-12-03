@@ -9,6 +9,8 @@ description: >-
 schedule:
   auto_apply: "0 */2 * * *"  # Every 2 hours (current default)
   morning_digest: "0 8 * * *"  # Daily at 8am
+  inbox_triage: "30 7 * * 1-5"  # Weekdays, before the digest. Drafts only.
+  follow_up_cadence: "0 9 * * 3"  # Wednesdays. Drafts only; respects min_followup_days.
 
 parameters:
   applications_per_round: 70
@@ -30,6 +32,10 @@ parameters:
   # LinkedIn (read-only)
   linkedin_profile_views_per_day: 0  # LinkedIn is read-only and logged-out
   linkedin_connection_requests_per_day: 0  # never automated
+
+  # Draft-only application nudges. Do not write one before this many quiet days.
+  min_followup_days: 7
+  max_application_followups: 2
 
   # Validation (standard)
   min_skills_match: 60
