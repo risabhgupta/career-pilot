@@ -6,6 +6,11 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Markdown lint: blank lines around headings and lists in
+  `skills/auto-apply-job-cycle/SKILL.md`.
+
 ## [0.5.0] - 2026-12-03
 
 Post-application loop: hiring inbox, approved pay, offers, handoffs, briefs,
