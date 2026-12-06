@@ -54,10 +54,16 @@ their criteria from `local/search_criteria.yaml` and board lists from
 and never use credentials. `skills/analytics-optimizer/` holds the tracker adapter and the
 per-company check; `scripts/analytics_engine.py` computes the metrics.
 
-`scripts/pipeline/` holds the v0.5.0 helpers: inbox labels, tracker proposals,
-comp-policy gate, offer comparison, owner handoff, interview briefs, answer-bank
-checks and follow-up cadence. They are deterministic and offline. Drafts set
-`send` to false. See `scripts/pipeline/README.md`.
+`scripts/pipeline/` holds the v0.5.0 and v0.6.0 helpers: inbox labels, tracker
+proposals, comp-policy gate, offer comparison, owner handoff, interview briefs,
+answer-bank checks (with ID, legal and conflict classes), consent policy,
+inferred-answer ledger, submission ledger (proof, duplicates, caps) and follow-up
+cadence. They are deterministic and offline. Drafts set `send` to false. See
+`scripts/pipeline/README.md`.
+
+`scripts/publish_dashboard.py` and `scripts/dashboard/` build a static, multi-tab,
+`noindex` dashboard from the tracker and the queues, behind a privacy guard, and
+can publish it to any GitHub Pages repository. See `docs/dashboard.md`.
 
 ## Routine lifecycle
 

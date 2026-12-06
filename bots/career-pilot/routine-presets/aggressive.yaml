@@ -13,6 +13,9 @@ schedule:
   follow_up_cadence: "0 9 * * 3"  # Wednesdays. Drafts only; respects min_followup_days.
 
 parameters:
+  # Form handling (v0.6.0). The owner's standing rules live in local/application_policy.yaml.
+  unknown_question_policy: infer_and_report  # hold = ask first; infer_and_report = fill the most confident truthful answer, report it after
+  refresh_dashboard: true  # rebuild and publish the dashboard after every auto-apply round and every digest
   applications_per_round: 100
   score_threshold: 65  # Lower threshold = more applications
   per_company_cap: 5

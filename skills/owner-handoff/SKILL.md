@@ -8,7 +8,7 @@ description: >-
   Never stores a password and never retries a captcha.
 license: MIT
 metadata:
-  version: "1.0"
+  version: "1.1"
   bot: career-pilot
 ---
 
@@ -26,7 +26,17 @@ python scripts/pipeline/handoff.py enqueue local/handoff.yaml \
 ```
 
 Kinds: `ashby_upload`, `workable_upload`, `workday_account`, `captcha`,
-`portal_password`, `unknown_question`, `phishing_review`.
+`portal_password`, `portal_signup`, `unknown_question`, `phishing_review`,
+`id_number`, `legal_disclosure`, `role_choice`, `possible_duplicate`.
+
+- `id_number`: the form wants a government ID number. The owner supplies it for
+  that one application; it is never stored or put in the queue.
+- `legal_disclosure`: a criminal, credit or regulatory question. Never guessed.
+  The owner's answer is stored once on an `owner_approved` answer-bank row.
+- `role_choice`: a portal asks which role a step belongs to.
+- `possible_duplicate`: `ledger.py` found two submissions for one requisition.
+  The owner decides; never withdraw on your own.
+- `portal_signup`: a portal account needs the owner (see `portal-operations`).
 
 Rules:
 

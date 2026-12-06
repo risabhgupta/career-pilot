@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/grok-bot/schemas/application_policy.schema.json",
+  "title": "Application policy (the owner's standing rules for filling forms)",
+  "type": "object",
+  "required": ["schema_version", "new_form_questions", "legal_disclosures", "consents", "id_numbers", "limits"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "new_form_questions": {
+      "type": "object",
+      "required": ["policy"],
+      "additionalProperties": false,
+      "properties": { "policy": { "enum": ["hold", "infer_and_report"] } }
+    },
+    "legal_disclosures": {
+      "type": "object",
+      "required": ["policy"],
+      "additionalProperties": false,
+      "properties": {
+        "policy": { "const": "ask_owner_and_store" },
+        "stored_answers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["topic", "answer", "approved_on"],
+            "additionalProperties": false,
+            "properties": {
+              "topic": { "type": "string" },
+              "answer": { "type": "string" },
+              "approved_on": { "type": "string" },
+              "scope": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "conflict_questions": {
+      "type": "object",
+      "required": ["policy"],
+      "additionalProperties": false,
+      "properties": {
+        "policy": { "enum": ["hold", "owner_default"] },
+        "default_answer": { "type": ["string", "null"] },
+        "approved_on": { "type": ["string", "null"] }
+      }
+    },
+    "consents": {
+      "type": "object",
+      "required": ["optional", "required_privacy_terms", "binding_authorisations"],
+      "additionalProperties": false,
+      "properties": {
+        "optional": { "const": "untick" },
+        "required_privacy_terms": { "const": "tick" },
+        "binding_authorisations": { "const": "per_employer_approval" },
+        "approved": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["employer", "kinds", "approved_on"],
+            "additionalProperties": false,
+            "properties": {
+              "employer": { "type": "string" },
+              "kinds": {
+                "type": "array",
+                "items": { "enum": ["arbitration", "nda", "background_check", "ai_screening", "recording"] }
+              },
+              "approved_on": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "id_numbers": {
+      "type": "object",
+      "required": ["policy"],
+      "additionalProperties": false,
+      "properties": { "policy": { "const": "owner_per_application" } }
+    },
+    "how_heard": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default": { "type": "string" },
+        "linkedin_only_if_found_there": { "type": "boolean" }
+      }
+    },
+    "start_and_notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "notice_period_days": { "type": "integer", "minimum": 0 },
+        "earliest_start_date": { "type": ["string", "null"] }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": ["per_company_cap"],
+      "additionalProperties": false,
+      "properties": {
+        "per_company_cap": { "type": "integer", "minimum": 1 },
+        "excluded_companies": { "type": "array", "items": { "type": "string" } },
+        "min_per_round": { "type": "integer", "minimum": 0 },
+        "max_per_round": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "count_a_submission_only_with": {
+          "type": "array",
+          "items": { "enum": ["confirmation_text", "screenshot"] }
+        },
+        "detect_possible_duplicates": { "type": "boolean" }
+      }
+    }
+  }
+}

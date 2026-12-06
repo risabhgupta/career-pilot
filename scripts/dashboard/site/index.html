@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Job search dashboard</title>
+  <meta name="description" content="Job search dashboard: applications, upcoming interviews, insights and a daily digest.">
+  <meta name="theme-color" content="#0e6b5c">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="dash.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="brand" data-title>Job search dashboard</span>
+    </div>
+    <div class="container">
+      <nav class="tabs" id="tabs" aria-label="Dashboard sections">
+        <a href="#/overview" data-view="overview">Overview</a>
+        <a href="#/upcoming" data-view="upcoming">Upcoming</a>
+        <a href="#/applications" data-view="applications">Applications</a>
+        <a href="#/insights" data-view="insights">Insights</a>
+        <a href="#/actions" data-view="actions">Action needed <span class="badge" id="actions-badge" hidden></span></a>
+        <a href="#/digest" data-view="digest">Daily digest</a>
+      </nav>
+    </div>
+  </header>
+  <main id="view" class="container page-main" tabindex="-1">
+    <p class="status">Loading dashboard…</p>
+    <noscript><p class="status">This dashboard needs JavaScript to draw its tables and charts. The raw data is in <a href="data.json">data.json</a>.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="foot-updated">Generated from the application tracker.</p>
+    </div>
+  </footer>
+</body>
+</html>

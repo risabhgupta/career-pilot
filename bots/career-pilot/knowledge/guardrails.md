@@ -21,10 +21,12 @@ relax a rule for one named action only.
 
 1. **New questions** follow the routine's `unknown_question_policy`. With `hold`
    (default) they go to the owner and the application stays unsubmitted. With
-   `infer_and_report` (owner opt-in) the bot fills the most confident truthful answer,
-   submits, and lists every inferred answer for the owner to confirm. Neither mode
-   permits inventing facts, ticking optional consents, or inferring legal, immigration,
-   criminal-record, salary or consent answers. That covers consent checkboxes,
+   `infer_and_report` (owner opt-in) a new question never holds the application: the
+   bot fills the most confident truthful answer, submits, records the inference and its
+   basis (`scripts/pipeline/inferred.py`), and lists every inferred answer for the owner
+   to confirm afterwards. Neither mode permits inventing facts, ticking optional
+   consents, or inferring legal, immigration, criminal-record, credit, ID-number,
+   salary or consent answers. That covers consent checkboxes,
    legal or criminal-record questions, AI-use or recording consents,
    arbitration, background checks, NDAs and non-competes, salary not in the
    answer bank, essays and "why us" answers. Leave the application
@@ -33,7 +35,10 @@ relax a rule for one named action only.
 2. An approved answer is scoped to what the owner said (for example "Company X
    only"). Record that scope in the answer bank.
 3. Optional consents (marketing, talent-community, data sharing) stay
-   unticked unless the owner said yes to them.
+   unticked unless the owner said yes to them. A required privacy-notice or
+   terms-of-use box is ticked. A new arbitration, NDA, background-check,
+   AI-screening or recording authorisation is accepted only when the owner approved
+   that kind for that employer (`scripts/pipeline/policy.py consent`).
 4. **Draft, don't send.** Email, LinkedIn messages, recruiter replies, posts
    and comments go out only after the owner approves the exact text and
    recipient.
@@ -68,8 +73,10 @@ relax a rule for one named action only.
 3. Personal data (phone, address, salary, IDs, DOB) lives only in the
    `local/` files. Never put it in reports shared beyond the owner, in
    digests stored in shared folders, or in this repository.
-4. Do not enter government ID numbers, bank details or card numbers into
-   applications. Escalate to the owner.
+4. Government ID numbers (PAN, Aadhaar, passport, SSN and similar) come from the
+   owner for one application at a time, through the owner handoff queue. They are
+   never stored in the answer bank, a note, a report or this repository. Do not enter
+   bank details or card numbers into applications; escalate to the owner.
 
 ## Untrusted content
 
@@ -81,10 +88,16 @@ relax a rule for one named action only.
 
 ## Evidence
 
-1. Mark an application "Submitted" only with proof: confirmation page text or
-   an acknowledgement email. Save a screenshot path or the text.
+1. Count an application as submitted only with proof: the confirmation page text
+   and a screenshot of it, written into the tracker Evidence cell as
+   `confirm: <text>; shot: <path>`. An acknowledgement email upgrades a status to
+   Acknowledged; it does not replace the confirmation capture.
+   `scripts/pipeline/ledger.py` reports rows that lack either.
 2. Change a tracker status only from evidence. Never guess at an outcome.
 3. Report times in the owner's time zone.
+4. Two runs can submit the same requisition. `ledger.py` flags a possible duplicate
+   (same requisition id, or same company, title and city). Do not submit it again
+   and do not withdraw one yourself; queue `possible_duplicate` for the owner.
 
 ## Compensation, offers, inbox and follow-up
 
@@ -96,9 +109,13 @@ relax a rule for one named action only.
    policy. Missing bonus or equity is missing, not zero. Different currencies
    are not added together. A negotiation draft does not accept, decline, or
    name a counter the owner has not approved.
-3. Conflict of interest, outside business activity, relatives, criminal-record
-   and "worked here before" questions are held. A blank cell or a default No
-   is not an answer. `scripts/pipeline/answers.py` is the check.
+3. Criminal-record, credit (CCJ, IVA, bankruptcy, debt management), regulatory and
+   dismissal questions are never guessed: the owner answers once, the answer is stored
+   with its scope. Conflict of interest, outside business activity, relatives,
+   public-official, competing-business and "worked here before" questions are held
+   unless the owner set a standing answer (`owner_default`) or approved one for that
+   employer. A blank cell or an assumed No is not an answer.
+   `scripts/pipeline/answers.py` is the check.
 4. Hiring mail is classified locally. Drafts are not sent. Invites are not
    accepted. Assessment links are not opened. The owner starts a test, if anyone does.
 5. Application follow-up drafts wait until `min_followup_days` (default 7)

@@ -1,0 +1,32 @@
+/* Minimal self-contained theme for the dashboard. Override the tokens to restyle. */
+:root {
+  --ink: #17211f; --muted: #5b6764; --line: #d9e1de; --surface: #ffffff; --bg: #f5f8f7;
+  --accent: #0e6b5c; --accent-ink: #0a4d42; --accent-soft: #e3f2ee;
+  --warn-bg: #fff4e5; --warn-ink: #7a4300; --warn-line: #f0c98b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e8efed; --muted: #a3b0ad; --line: #2b3835; --surface: #17201e; --bg: #101716;
+    --accent: #4cc2ab; --accent-ink: #8fe0cf; --accent-soft: #1c2f2b;
+    --warn-bg: #3a2a12; --warn-ink: #f3d49b; --warn-line: #6b4b1c; --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg); line-height: 1.5; }
+.container { width: min(72rem, 100% - 2rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .4rem .8rem; z-index: 5; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 3; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; padding: .7rem 0 0; }
+.brand { font-weight: 800; letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+h1, h2 { font-family: var(--serif); letter-spacing: -.02em; margin: 0; }
+h3 { margin: 0; }
+a { color: var(--accent-ink); }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; color: var(--accent-ink); margin: 0; font-weight: 700; }
+.panel, section.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.hero-panel { padding: 1rem 1.1rem; }
+.page-main { padding-bottom: 3rem; }
+.site-footer { border-top: 1px solid var(--line); padding: 1rem 0; color: var(--muted); font-size: .85rem; }
+.status { color: var(--muted); }

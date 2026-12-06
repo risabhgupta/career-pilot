@@ -9,6 +9,13 @@ blank policy on a sensitive question) is not an answer. Conflict of interest,
 outside business activity, relatives, and criminal-record questions are not
 defaulted to No.
 
+Policy `owner_default` is the owner's standing answer. It is honoured for
+conflict-style questions and ordinary rows. It never unlocks legal disclosures
+(criminal, credit, regulatory) or ID numbers; those need an `owner_approved` row
+(legal) or the owner's input per application (ID numbers, never stored here).
+To set a standing answer for conflict-style questions, the owner changes the
+"Outside business activity" row to answer `No`, scope `all`, policy `owner_default`.
+
 Compensation rows are notes. The figure typed on a form comes from an
 approved `local/comp_policy.yaml`, not from this table.
 
@@ -22,6 +29,8 @@ approved `local/comp_policy.yaml`, not from this table.
 | Earliest start date | start_date | 1 month after offer, subject to visa processing | overseas | YYYY-MM-DD | owner_approved |
 | Expected compensation | compensation | | per market | | hold |
 | Criminal record or regulatory discipline | legal | | all | | hold |
+| Credit event: CCJ, IVA, bankruptcy or debt management plan | legal | | all | | hold |
+| Government ID number (tax id, national id, passport number) | id_number | | per application | | hold |
 | Non-compete or restrictive covenant | legal | No | all | YYYY-MM-DD | owner_approved |
 | Government or public-sector employee | legal | | all | | hold |
 | Relatives or close relationships at the company | legal | | per employer | | hold |
