@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "id": "northwind-login",
+      "priority": "high",
+      "title": "Northwind Trading, Backend Engineer: sign-in needed",
+      "detail": "Posting closes soon.",
+      "since": "2026-02-01",
+      "due": "2026-02-09T23:59:00+07:00",
+      "resolve_regex": "^northwind .*backend"
+    },
+    {
+      "id": "city-b-roles",
+      "priority": "low",
+      "title": "Three roles are over the per-company cap",
+      "detail": "Skipped unless you raise the cap."
+    }
+  ]
+}

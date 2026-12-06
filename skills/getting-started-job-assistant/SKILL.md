@@ -8,7 +8,7 @@ description: >-
   templates.
 license: MIT
 metadata:
-  version: "1.3"
+  version: "1.4"
   bot: career-pilot
 ---
 
@@ -62,6 +62,19 @@ Then:
   policy columns, and create `local/tracker.md`. Copy
   `config_examples/comp_policy.example.yaml` to `local/comp_policy.yaml`
   and leave `approved` false until the owner sets a number.
+- Copy `config_examples/application_policy.example.yaml` to
+  `local/application_policy.yaml` and fill it from the answers above: the
+  new-question policy, the per-company cap and excluded companies, notice period,
+  and the "How did you hear about us?" default. Leave `legal_disclosures`,
+  `id_numbers` and `consents` as shipped: criminal, credit and regulatory
+  questions are asked once and stored, ID numbers are asked per application and
+  never stored, binding authorisations (arbitration, NDA, background check) need
+  a per-employer yes. Set `conflict_questions.policy: owner_default` and a
+  `default_answer` only if the owner says so in those words.
+- Offer the dashboard (`dashboard-publisher`): a static page of applications,
+  upcoming interviews and action items. Copy `config_examples/dashboard.example.yaml`
+  to `local/dashboard.yaml`. For hosting, ask which GitHub Pages repository to use
+  and for a token limited to that repository, kept in an environment variable.
 - Build the CV with the `ats-cv-builder` skill and show it to the owner.
 - Offer the routines (`auto-apply-every-2h`, `morning-digest`, `inbox-triage`,
   `follow-up-cadence`, `referral-scan`) with their parameters filled in,

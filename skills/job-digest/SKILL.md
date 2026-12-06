@@ -7,7 +7,7 @@ description: >-
   tracker with application emails and writes a dated digest document.
 license: MIT
 metadata:
-  version: "1.2"
+  version: "1.3"
   bot: career-pilot
 ---
 
@@ -45,3 +45,10 @@ metadata:
    and the why, ahead of the pipeline table.
 10. Mention follow-ups only when `scripts/pipeline/followups.py` says `draft`.
     Do not add a nudge for a row it marks `under_min_days`.
+11. Run `python scripts/pipeline/ledger.py check local/tracker.md` and list
+    unproven submissions, possible duplicates, over-cap companies and excluded
+    companies under action items. A row counts as submitted only with
+    `confirm:` text and a `shot:` reference in Evidence.
+12. Refresh the dashboard (`dashboard-publisher`) after the document is written
+    and put its link in the summary. If the privacy guard refuses, say which
+    kind of data matched, not the data.

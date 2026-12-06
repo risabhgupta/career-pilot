@@ -26,6 +26,11 @@ KINDS = {
     "portal_password": "No vault login for this portal. The owner signs in. Do not invent a password.",
     "unknown_question": "A required answer is not approved. The application stays unsubmitted.",
     "phishing_review": "The message asks for a fee, identity documents, or an off-platform chat.",
+    "id_number": "The form asks for a government ID number. The owner supplies it for this application only; it is never stored.",
+    "legal_disclosure": "The form asks a criminal, credit or regulatory question. Never guessed; the owner answers once and the answer is stored.",
+    "role_choice": "The employer asks which role or requisition an upload or step belongs to. The owner picks.",
+    "possible_duplicate": "Two runs may have submitted the same requisition. The owner decides whether to withdraw one.",
+    "portal_signup": "A portal account needs the owner (email-only sign-up with a verification step). Offer to create it with a vault-generated password.",
 }
 
 FORBIDDEN = {"password", "passwd", "secret", "token", "otp", "cookie", "code"}

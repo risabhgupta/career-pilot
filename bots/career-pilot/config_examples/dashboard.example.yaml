@@ -1,0 +1,19 @@
+# Copy to local/dashboard.yaml (git-ignored). Used by scripts/publish_dashboard.py.
+# Nothing here is a secret. The publish token comes from an environment variable.
+title: Job search dashboard
+timezone: Europe/London                 # any IANA zone; every time on the page uses it
+tracker: local/tracker.md
+state_dir: local/dashboard_state        # upcoming.json, actions.json, overrides.json (optional)
+handoff: local/handoff.yaml             # open items become "Action needed" (reasons are not copied)
+inferred: local/inferred.yaml           # only a count of unconfirmed inferred answers is shown
+cap_per_company: 3
+require_proof: false                    # true: count only rows with confirmation text + screenshot
+deny_terms: []                          # extra terms that must never reach the page (names, employers)
+deny_terms_file: local/pii_denylist.txt # one term per line; the same file pii_scan.py reads
+allow: []                               # exact matches the guard may ignore, e.g. a company called "Vault"
+publish:
+  remote: https://github.com/OWNER/PAGES_REPO.git
+  branch: main
+  subdir: job-search                    # served at https://OWNER.github.io/PAGES_REPO/job-search/
+  token_env: GITHUB_TOKEN               # fine-grained token, contents write on the Pages repo only
+  live_url: https://OWNER.github.io/PAGES_REPO/job-search/

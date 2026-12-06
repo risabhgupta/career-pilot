@@ -6,6 +6,58 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-06
+
+Operating rules become policy, portals get a playbook, and the job search gets
+a dashboard. Everything is generic: no owner data, example values only.
+
+### Added
+
+- Dashboard: `scripts/publish_dashboard.py` and `scripts/dashboard/`. A static,
+  `noindex`, six-tab site (Overview, Upcoming, Applications, Insights, Action
+  needed, Daily digest) built from the tracker, state files, handoff queue and
+  inferred-answer ledger. A privacy guard refuses to write when it finds an email,
+  phone, ID number, salary figure, secret, credit or criminal detail, a forbidden
+  field name or a deny-listed term. Idempotent publish to any GitHub Pages
+  repository with a repository-scoped token read from an environment variable.
+  Guide: `docs/dashboard.md`. Tests: `tests/unit/test_dashboard.py`.
+- Skills `portal-operations` and `dashboard-publisher`, and
+  `knowledge/portal_playbook.md`: Workday quirks, guest apply, vault-created
+  portal accounts, mailbox codes, one browser at a time, the owner-input queue and
+  portal coverage by region.
+- `scripts/pipeline/policy.py`, `application_policy.example.yaml` and
+  `schemas/application_policy.schema.json`: the owner's standing form rules
+  (new-question policy, legal disclosures, conflict questions, consents with
+  per-employer approvals, ID numbers, how-heard default, notice and start date,
+  cap and exclusions, evidence).
+- `scripts/pipeline/inferred.py`: ledger of inferred answers with a required
+  basis, grouped report, confirm and correct. Refuses legal, credit, ID, consent,
+  pay and immigration topics.
+- `scripts/pipeline/ledger.py`: a submission counts only with `confirm:` and
+  `shot:` evidence; possible-duplicate detection (same requisition id, or same
+  company, title and city), cap and excluded-company checks.
+- `answers.py`: question classes `id_number`, `legal_disclosure` and `conflict`
+  with `class` and `handoff_kind` on holds; policy `owner_default` (standing answer
+  for conflict-style questions only); `heard_about()`.
+- Owner-handoff kinds `id_number`, `legal_disclosure`, `role_choice`,
+  `possible_duplicate` and `portal_signup`.
+- Dashboard config, upcoming, actions and overrides examples under
+  `bots/career-pilot/config_examples/`.
+- Routine parameters `application_policy`, `refresh_dashboard` and
+  `dashboard_config`; presets set `unknown_question_policy`.
+
+### Changed
+
+- `auto-apply-job-cycle` 2.3: policy-driven answers, consents and IDs, inference
+  ledger, duplicate check before submitting, proof rule, dashboard refresh (step 9c).
+- `answer-bank` 1.1, `owner-handoff` 1.1, `job-digest` 1.3 (ledger findings and
+  dashboard link), `getting-started-job-assistant` 1.4 (policy and dashboard setup).
+- Guardrails: ID numbers come from the owner per application and are never
+  stored; legal and credit answers are asked once and stored; a submission needs
+  confirmation text and a screenshot; possible duplicates are queued, not withdrawn.
+- `auto-apply-every-2h` and `morning-digest` refresh the dashboard after each run.
+- Tracker status `Offer` is a reply in the dashboard and gets its own colour.
+
 ### Fixed
 
 - Markdown lint: blank lines around headings and lists in

@@ -9,10 +9,12 @@ schedule:
   timezone: "{{owner_timezone}}"
   jitter_minutes: 15
   overlap: skip
-skills: [job-digest]
+skills: [job-digest, owner-handoff, dashboard-publisher]
 connectors: [email, file_storage]
 parameters:
   digest_folder: { description: "Cloud folder for dated digest docs, e.g. Drive > Job Search", required: true }
+  refresh_dashboard: { description: "Rebuild and publish the dashboard after the digest", default: true }
+  dashboard_config: { description: "Dashboard settings file (see config_examples/dashboard.example.yaml)", default: "local/dashboard.yaml" }
   report_channel: { description: "Where to send the short summary", default: "chat" }
 prompt: |
   Write {{candidate_name}}'s morning job-search digest with the `job-digest` skill.
@@ -23,12 +25,19 @@ prompt: |
 
   Create a dated document "Job Search Digest YYYY-MM-DD" in {{digest_folder}}
   with: counts by status, changes since yesterday, action items with due
-  dates in {{owner_timezone}}, and the full application table. Never include
-  passwords, codes or account details.
+  dates in {{owner_timezone}}, the open owner-handoff items, the ledger findings
+  from scripts/pipeline/ledger.py (unproven rows, possible duplicates, over-cap
+  companies), and the full application table. Never include passwords, codes,
+  account details, ID numbers or salary figures.
+
+  When {{refresh_dashboard}} is true, rebuild and publish the dashboard with
+  {{dashboard_config}} after the document is written. If the privacy guard
+  refuses, report which kind of data matched, not the data.
 
   Do not reply to any email, accept any invite, open any assessment or apply.
-  Send {{report_channel}} the document link plus a 2-3 line summary, with
-  action items first.
+  Send {{report_channel}} the document link and the dashboard link plus a 2-3
+  line summary, with action items first.
 outputs:
   - local/tracker.md
   - "{{digest_folder}}/Job Search Digest YYYY-MM-DD"
+  - "dashboard (published when refresh_dashboard is true)"

@@ -69,12 +69,54 @@ What Career Pilot can do today, and which file defines each behaviour.
 - **Interview brief** (`interview-brief`, `brief.py`): posting excerpt, skill
   overlap, do-not-claim gaps, copied stories and quoted notes. Headcount,
   funding and news stay empty unless a note you passed in says them.
-- **Answer bank** (`answer-bank`, `answers.py`): question types. Conflict,
-  outside-business, relatives and criminal-record questions are held rather
-  than answered No, unless the row is `owner_approved`.
+- **Answer bank** (`answer-bank`, `answers.py`): question types and classes.
+  Conflict, outside-business, relatives and criminal-record questions are held
+  rather than answered No, unless the row is `owner_approved`. From v0.6.0 the
+  owner can set a standing answer for conflict-style questions (`owner_default`);
+  it never unlocks legal disclosures or ID numbers.
 - **Follow-up cadence** (`application-followup`, `followups.py`): no draft
   before `min_followup_days` (default 7) and none after `max_followups`
   (default 2). Live interviews and assessments are not nudged.
+
+## Operating rules as policy (v0.6.0)
+
+- **Application policy** (`application_policy.yaml`, `policy.py`,
+  `schemas/application_policy.schema.json`): the owner's standing form rules.
+  Optional consents stay unticked, required privacy and terms boxes are ticked,
+  and a new arbitration, NDA, background-check, AI-screening or recording
+  authorisation needs a per-employer yes. Notice, start date, per-company cap,
+  excluded companies and the "How did you hear about us?" default live here.
+  Expected pay stays in `comp_policy.yaml`, per market.
+- **Never hold on a new question** (`unknown_question_policy: infer_and_report`,
+  `inferred.py`): the most confident truthful answer is filled, the inference and
+  its basis are recorded, and the owner confirms or corrects afterwards in one
+  grouped report. Legal, credit, ID-number, consent, pay and immigration topics
+  are refused by the ledger and handled by the owner instead. Facts are never invented.
+- **Legal and credit disclosures** (criminal record, CCJ, IVA, bankruptcy,
+  regulatory discipline, dismissal): never guessed. Asked once, stored with scope.
+- **ID numbers** (PAN, Aadhaar, passport, SSN): supplied by the owner for one
+  application, never stored. Queued as `id_number`.
+- **How did you hear about us** (`answers.heard_about`): the real source; "Careers
+  site" unless the job was actually found on LinkedIn or a board.
+- **Submission ledger** (`ledger.py`): a submission counts only with confirmation
+  text and a screenshot (`confirm:` and `shot:` in Evidence). Flags possible
+  duplicates (two runs, one requisition), companies at or over the cap and
+  excluded companies.
+
+## Portals and the dashboard (v0.6.0)
+
+- **Portal operations** (`portal-operations`, `knowledge/portal_playbook.md`):
+  Workday quirks, guest apply, account creation with a vault-generated password,
+  one-time codes read from the owner's mailbox, one browser automation at a time,
+  the owner-input queue (new kinds: `id_number`, `legal_disclosure`, `role_choice`,
+  `possible_duplicate`, `portal_signup`), and the portal coverage list by region.
+- **Dashboard** (`dashboard-publisher`, `scripts/publish_dashboard.py`,
+  `scripts/dashboard/`, `docs/dashboard.md`): static, `noindex`, six tabs
+  (Overview, Upcoming, Applications, Insights, Action needed, Daily digest) built
+  from the tracker, state files, handoff queue and inferred-answer ledger, with a
+  privacy guard and an idempotent publish to any GitHub Pages repository.
+- **Routines:** `auto-apply-every-2h` and `morning-digest` refresh the dashboard
+  after every run (`refresh_dashboard`). Presets set `unknown_question_policy`.
 
 ## Referrals (draft-only)
 

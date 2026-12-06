@@ -1,0 +1,52 @@
+# yaml-language-server: $schema=../../../schemas/application_policy.schema.json
+# Copy to local/application_policy.yaml (git-ignored).
+# The owner's standing rules for filling application forms. Every value here is
+# fictional. Pay amounts live in comp_policy.yaml, not here.
+schema_version: "1.0"
+
+new_form_questions:
+  # hold: leave the form unsubmitted and ask.
+  # infer_and_report: never hold on a new question. Fill the most confident
+  #   truthful answer from the CV and approved answers, submit, and list every
+  #   inferred answer afterwards (scripts/pipeline/inferred.py). Never invent a fact.
+  policy: infer_and_report
+
+legal_disclosures:
+  # Criminal record, credit events (CCJ, IVA, bankruptcy, debt management),
+  # regulatory discipline, dismissal. Never guessed under any policy.
+  policy: ask_owner_and_store
+  stored_answers: []        # [{topic: criminal_record, answer: "<owner words>", approved_on: YYYY-MM-DD, scope: all}]
+
+conflict_questions:
+  # Conflict of interest, outside business, relatives, public official,
+  # competing business, directorships, worked here before.
+  policy: hold              # hold | owner_default
+  default_answer: null      # e.g. "No", only with policy owner_default
+  approved_on: null
+
+consents:
+  optional: untick          # marketing, talent community, data sharing
+  required_privacy_terms: tick
+  binding_authorisations: per_employer_approval   # arbitration, NDA, background check, AI screening, recording
+  approved: []              # [{employer: Example Corp, kinds: [background_check], approved_on: YYYY-MM-DD}]
+
+id_numbers:
+  policy: owner_per_application   # PAN, Aadhaar, passport, SSN: asked each time, never stored
+
+how_heard:
+  default: Careers site
+  linkedin_only_if_found_there: true
+
+start_and_notice:
+  notice_period_days: 30
+  earliest_start_date: null       # YYYY-MM-DD, set by the owner; never typed otherwise
+
+limits:
+  per_company_cap: 3
+  excluded_companies: []          # current employer and any the owner names
+  min_per_round: 3
+  max_per_round: 20
+
+evidence:
+  count_a_submission_only_with: [confirmation_text, screenshot]
+  detect_possible_duplicates: true   # two runs submitting one requisition

@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "id": "example-screen",
+      "company": "Example Corp",
+      "title": "Example Corp recruiter screen, Senior Backend Engineer",
+      "type": "interview",
+      "start": "2026-02-10T15:00:00+07:00",
+      "end": "2026-02-10T15:30:00+07:00",
+      "note": "Booked by the owner"
+    },
+    {
+      "id": "sample-oa",
+      "company": "Sample Labs",
+      "title": "Sample Labs online assessment (due)",
+      "type": "assessment",
+      "start": "2026-02-12T23:59:00+07:00",
+      "end": "2026-02-12T23:59:00+07:00",
+      "deadline": true,
+      "note": "Not started. The owner opens it."
+    }
+  ]
+}
