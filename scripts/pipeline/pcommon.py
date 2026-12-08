@@ -143,3 +143,85 @@ def urls_in(text: str):
         if url not in found:
             found.append(url)
     return found
+
+
+# Status words the tracker template and the pipeline already use. A shifted
+# column often lands a score or a date in Status; those must not count.
+_STATUS_START = re.compile(
+    r"^(?:"
+    r"submitted|acknowledged|assessment|interview|offer|rejected|withdrawn|closed|"
+    r"backlog|needs owner|action needed|skipped|blocked|not submitted|negotiating"
+    r")\b",
+    re.I,
+)
+
+
+def split_markdown_row(line: str) -> list[str]:
+    """Split one markdown table row on pipes that are not escaped.
+
+    ``\\|`` is a literal pipe inside a cell. A backslash escapes only a pipe.
+    The opening and closing border pipes are not cells.
+    """
+    text = line.strip()
+    if text.startswith("|"):
+        text = text[1:]
+    cells: list[str] = []
+    buf: list[str] = []
+    i = 0
+    while i < len(text):
+        if text[i] == "\\" and i + 1 < len(text) and text[i + 1] == "|":
+            buf.append("|")
+            i += 2
+            continue
+        if text[i] == "|":
+            cells.append("".join(buf).strip())
+            buf = []
+            i += 1
+            continue
+        buf.append(text[i])
+        i += 1
+    tail = "".join(buf).strip()
+    border = line.strip().endswith("|") and not line.strip().endswith("\\|")
+    if not (cells and tail == "" and border):
+        cells.append(tail)
+    return cells
+
+
+def _looks_like_status(value: str) -> bool:
+    return bool(_STATUS_START.match((value or "").strip()))
+
+
+def fit_row_cells(header: list[str], cells: list[str]) -> list[str]:
+    """Realign a row that contains an unescaped pipe.
+
+    Escaped pipes never show up as extra cells. When Status is already a
+    tracker status, surplus cells are part of the last column (usually
+    Evidence) and are joined there. Otherwise, if folding the surplus into
+    Role puts a tracker status back into Status, that fold is kept. That is
+    the role-title case: ``Engineer | Platform`` must not move a score into
+    Status and make a backlog row look submitted.
+    """
+    width = len(header) if header else 0
+    while width and len(cells) > width and cells and cells[-1] == "":
+        cells = cells[:-1]
+    if not header or len(cells) <= width:
+        return cells
+    status_at = header.index("status") if "status" in header else None
+    if status_at is not None and status_at < len(cells) and _looks_like_status(cells[status_at]):
+        last = width - 1
+        if last >= status_at:
+            return cells[:last] + [" | ".join(cells[last:]).strip()]
+    if status_at is None or "role" not in header:
+        return cells
+    role_at = header.index("role")
+    if role_at >= status_at:
+        return cells
+    extra = len(cells) - width
+    merged = " | ".join(cells[role_at:role_at + extra + 1]).strip()
+    folded = cells[:role_at] + [merged] + cells[role_at + extra + 1:]
+    if len(folded) != width:
+        return cells
+    unfolded = cells[status_at] if status_at < len(cells) else ""
+    if _looks_like_status(folded[status_at]) and not _looks_like_status(unfolded):
+        return folded
+    return cells

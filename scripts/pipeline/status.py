@@ -14,7 +14,7 @@ from __future__ import annotations
 import argparse
 import re
 
-from pcommon import company_in_text, norm_text, read_json, write_json
+from pcommon import company_in_text, fit_row_cells, norm_text, read_json, split_markdown_row, write_json
 
 # Higher rank wins. Rejection outranks live stages. Withdrawn is sticky.
 RANK = {
@@ -79,7 +79,9 @@ def parse_tracker(markdown: str) -> list[dict]:
     for line in markdown.splitlines():
         if not line.strip().startswith("|"):
             continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        cells = split_markdown_row(line)
+        if header is not None:
+            cells = fit_row_cells(header, cells)
         if header is None and "company" in [c.lower() for c in cells] and "status" in [c.lower() for c in cells]:
             header = [c.lower() for c in cells]
             continue

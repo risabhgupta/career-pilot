@@ -19,6 +19,11 @@ To set a standing answer for conflict-style questions, the owner changes the
 Compensation rows are notes. The figure typed on a form comes from an
 approved `local/comp_policy.yaml`, not from this table.
 
+If the answer depends on the country, name that country in the question
+pattern (`in Germany`, `in the United States`). That row then matches only a
+question that names the same country. A scope such as `per country` does not
+do this on its own.
+
 | Question pattern | Type | Answer | Scope | Approved | Policy |
 |---|---|---|---|---|---|
 | Notice period | notice | 1 month | all | YYYY-MM-DD | owner_approved |

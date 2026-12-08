@@ -12,7 +12,7 @@ events, open assessments, or call the network.
 | `offers.py` | `comp-offers` | Compare offer records. Missing pay is missing, not zero. |
 | `handoff.py` | `owner-handoff` | Queue a blocked application with its URL. Refuses secrets. |
 | `brief.py` | `interview-brief` | Brief from the posting and the facts you pass in. |
-| `answers.py` | `answer-bank` | Use or hold a form answer. Classifies ID numbers, legal disclosures and conflict-style questions; `owner_default` honours a standing answer for conflict-style questions only. `heard_about()` answers "How did you hear about us?" from the real source. |
+| `answers.py` | `answer-bank` | Use or hold a form answer. Classifies ID numbers, legal disclosures and conflict-style questions; `owner_default` honours a standing answer for conflict-style questions only. A pattern that names a country matches only a question that names the same country. `heard_about()` answers "How did you hear about us?" from the real source. |
 | `policy.py` | `auto-apply-job-cycle` | Consent decisions (untick optional, tick required privacy, hold binding authorisations without a per-employer yes) and per-company limits from `application_policy.yaml`. |
 | `inferred.py` | `auto-apply-job-cycle` | Ledger of inferred form answers with their basis. Refuses legal, ID, consent, pay and immigration topics. Groups unconfirmed answers into one report. |
 | `ledger.py` | `auto-apply-job-cycle`, `job-digest` | Counts a submission only with `confirm:` and `shot:` evidence. Flags possible duplicates, companies at or over the cap and excluded companies. Read-only. |

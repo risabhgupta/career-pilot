@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-from pcommon import norm_company, norm_text
+from pcommon import fit_row_cells, norm_company, norm_text, split_markdown_row
 
 NOT_SUBMITTED = {"needs owner", "backlog", "action needed", "skipped", "blocked", "not submitted"}
 
@@ -40,13 +40,20 @@ REQ_RX = re.compile(
 
 
 def parse_tracker(markdown: str) -> list[dict]:
-    """Rows of the strict example tracker table, keyed by lower-cased header."""
+    """Rows of the strict example tracker table, keyed by lower-cased header.
+
+    Pipes inside a cell are ``\\|``. An unescaped pipe in the role title is
+    folded back into Role when that is what puts Status back on a real status,
+    so a backlog row is not read as submitted with a numeric status.
+    """
     header = None
     rows = []
     for line in markdown.splitlines():
         if not line.strip().startswith("|"):
             continue
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        cells = split_markdown_row(line)
+        if header is not None:
+            cells = fit_row_cells(header, cells)
         lowered = [c.lower() for c in cells]
         if header is None:
             if "company" in lowered and "role" in lowered and "status" in lowered:

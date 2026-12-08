@@ -1,6 +1,8 @@
 """Unit tests for the v0.6.0 dashboard builder and its privacy guard. No network."""
 import datetime as dt
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -228,6 +230,7 @@ def test_shipped_examples_build_and_pass_the_guard(tmp_path):
     ex = ROOT / "bots" / "career-pilot" / "config_examples"
     cfg = core.load_config(str(ex / "dashboard.example.yaml"))
     assert cfg["timezone"] == "Europe/London" and cfg["publish"]["subdir"] == "job-search"
+    assert cfg["cap_per_company"] == 3
     tracker = (ROOT / "bots" / "career-pilot" / "templates" / "tracker.example.md").read_text()
     root = make_root(tmp_path, tracker=tracker, extra={
         "local/dashboard_state/upcoming.json": (ex / "dashboard_upcoming.example.json").read_text(),
@@ -236,3 +239,108 @@ def test_shipped_examples_build_and_pass_the_guard(tmp_path):
     })
     data = core.build(config(), root, tmp_path / "site", None, NOW)
     assert data["rows"] and data["upcoming"] and data["actions"]
+
+
+PIPE_TRACKER = """| Date | Company | Role | Location | Source | URL / Job ID | Posted | Score | Status | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-02-01 | Example Corp | Staff Engineer \\| Platform | City A | Greenhouse | https://example.com/1 | 2026-01-30 | 84 | Backlog | queued |
+| 2026-02-02 | Example Corp | Senior Engineer | Platform | City A | Greenhouse | https://example.com/2 | 2026-01-30 | 84 (Java, Kafka) | Backlog | queued |
+| 2026-02-03 | Sample Labs | Data Engineer | City B | Lever | https://example.com/3 | 2026-01-30 | 70 | Submitted | confirm: ok; shot: b.png |
+"""
+
+
+@pytest.mark.unit
+def test_pipe_in_role_does_not_publish_backlog_as_submitted():
+    rows = core.rows_from_tracker(PIPE_TRACKER)
+    by_role = {row["role"]: row["status_label"] for row in rows}
+    assert "Staff Engineer | Platform" not in by_role
+    assert "Senior Engineer | Platform" not in by_role
+    assert by_role == {"Data Engineer": "Submitted"}
+
+
+@pytest.mark.unit
+def test_explicit_null_cap_reaches_dashboard_data(tmp_path):
+    path = tmp_path / "dash.yaml"
+    path.write_text("cap_per_company: null\ntimezone: Asia/Bangkok\n")
+    cfg = core.load_config(str(path))
+    assert cfg["cap_per_company"] is None
+    data = core.build_data(config(cap_per_company=None), make_root(tmp_path), NOW)
+    assert data["cap_per_company"] is None
+
+
+def _application(company):
+    return {
+        "n": 1, "company": company, "role": "Engineer", "location": "City A",
+        "country": "Not stated", "source": "Greenhouse", "applied": "2026-02-01",
+        "status": "submitted", "status_label": "Submitted", "updated": "2026-02-01",
+    }
+
+
+@pytest.mark.unit
+def test_insights_company_list_follows_the_cap(tmp_path):
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node is required to render app.js")
+    script = ROOT / "tests" / "unit" / "render_insights.js"
+    app_js = ROOT / "scripts" / "dashboard" / "site" / "app.js"
+
+    def render(cap, rows):
+        payload = {
+            "title": "Job search dashboard",
+            "timezone": "UTC",
+            "tz_short": "UTC",
+            "tz_label": "UTC",
+            "generated_label": "1 Feb 2026",
+            "cap_per_company": cap,
+            "first_day": "2026-02-01",
+            "rows": rows,
+            "upcoming": [],
+            "actions": [],
+            "resolved_actions": [],
+        }
+        dest = tmp_path / f"data-{cap}.json"
+        dest.write_text(json.dumps(payload))
+        proc = subprocess.run([node, str(script), str(dest), str(app_js)], capture_output=True, text=True, check=False)
+        assert proc.returncode == 0, proc.stderr
+        return json.loads(proc.stdout)
+
+    def company_table(report):
+        tables = [item for item in report["tables"] if item["headers"][:1] == ["Company"]]
+        return tables[-1] if tables else None
+
+    small = (
+        [_application("Alpha Co")] * 4
+        + [_application("Beta Co")] * 3
+        + [_application("Gamma Co")] * 2
+        + [_application("Delta Co")]
+    )
+    capped = render(3, small)
+    assert "Companies near the 3-application cap" in capped["headings"]
+    assert "Companies with the most applications" not in capped["headings"]
+    table = company_table(capped)
+    assert table["headers"] == ["Company", "Used", "Slots left"]
+    names = [row[0] for row in table["rows"]]
+    assert names == ["Alpha Co", "Beta Co", "Gamma Co"]
+    assert "4/3" in table["rows"][0][1] and "0 (over)" in table["rows"][0][2]
+    assert "2/3" in table["rows"][2][1] and table["rows"][2][2] == "1"
+
+    open_cap = render(None, small)
+    assert "Companies with the most applications" in open_cap["headings"]
+    assert "Companies near the 3-application cap" not in open_cap["headings"]
+    listed = company_table(open_cap)
+    assert listed["headers"] == ["Company", "Applications"]
+    assert [row[0] for row in listed["rows"]] == ["Alpha Co", "Beta Co"]
+    assert [row[1] for row in listed["rows"]] == ["4", "3"]
+
+    wide = [_application("Peak Co (Remote)")] * 5
+    for i in range(1, 15):
+        wide += [_application(f"N{i:02d}")] * 3
+    top = company_table(render(None, wide))
+    assert [row[0] for row in top["rows"]][0] == "Peak Co"
+    assert len(top["rows"]) == 12
+    assert "N12" not in [row[0] for row in top["rows"]]
+    assert "(Remote)" not in top["rows"][0][0]
+
+    quiet = render(None, [_application("Only Co"), _application("Only Co")])
+    assert company_table(quiet) is None
+    assert any("No company has 3 or more applications." in line for line in quiet["muted"])

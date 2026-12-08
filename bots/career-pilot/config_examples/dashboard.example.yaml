@@ -6,7 +6,7 @@ tracker: local/tracker.md
 state_dir: local/dashboard_state        # upcoming.json, actions.json, overrides.json (optional)
 handoff: local/handoff.yaml             # open items become "Action needed" (reasons are not copied)
 inferred: local/inferred.yaml           # only a count of unconfirmed inferred answers is shown
-cap_per_company: 3
+cap_per_company: 3                      # null: no cap; Insights lists the companies with the most applications
 require_proof: false                    # true: count only rows with confirmation text + screenshot
 deny_terms: []                          # extra terms that must never reach the page (names, employers)
 deny_terms_file: local/pii_denylist.txt # one term per line; the same file pii_scan.py reads

@@ -6,6 +6,9 @@ Copy to `local/tracker.md` (git-ignored). One row per attempt. Change
 Statuses: `Submitted`, `Acknowledged`, `Assessment due <date>`, `Interview invite`,
 `Offer`, `Rejected`, `Action needed`, `Needs owner`, `Backlog`, `Withdrawn`.
 
+Write a pipe inside a cell as `\|` (a title such as `Engineer \| Platform`).
+An unescaped pipe in the role is kept in that column so Status does not shift.
+
 <!-- AUTO-APPLY LOCK lines are written and removed here by the auto-apply skill. -->
 
 | Date | Company | Role | Location | Source | URL / Job ID | Posted | Score | Status | Evidence |
