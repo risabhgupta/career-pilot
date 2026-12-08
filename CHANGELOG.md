@@ -6,6 +6,19 @@ versioning: [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Insights no longer invents a 3-application cap when `cap_per_company` is null.
+  The section is "Companies with the most applications" (3 or more, top 12) and
+  has no slots-left column. A set cap still lists companies near that cap.
+- A country-specific answer-bank row matches only a question that names the
+  same country. It does not match a different country, or a question that names
+  none. "us" is not the United States, and a Germany row does not match France
+  or Europe. `answer-bank` 1.2.
+- Tracker rows split on unescaped pipes. A role title that contains `\|` or a
+  raw pipe keeps Status in the status column, so a backlog row is not shown as
+  submitted with a numeric status.
+
 ## [0.6.0] - 2026-12-06
 
 Operating rules become policy, portals get a playbook, and the job search gets

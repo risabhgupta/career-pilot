@@ -104,7 +104,7 @@ If still short, report the shortfall and why (e.g. sponsorship-only gaps). Never
 ## 8. Apply
 
 - Latest CV only; per-JD tailoring limited to: choosing which true facts to stress in free-text answers or a short cover note, mirroring the JD's exact names for skills the CV already proves. Never add skills, numbers, titles, dates or tools not in the CV/answer bank.
-- Answers: run `scripts/pipeline/answers.py` (`answer-bank`) first. `action=use` may be typed. `action=hold` is not typed and names a `class`:
+- Answers: run `scripts/pipeline/answers.py` (`answer-bank`) first. `action=use` may be typed. `action=hold` is not typed and names a `class`. A pattern that names a country is used only when the question names that same country. Classes:
   - `id_number` (PAN, Aadhaar, passport, SSN and similar): never taken from the bank or memory. Enqueue `id_number` on `local/handoff.yaml` and stop. The owner supplies the number for that one application; it is never stored.
   - `legal_disclosure` (criminal record, credit events such as CCJ / IVA / bankruptcy, regulatory discipline, dismissal): never guessed, under any policy. Ask the owner once, store the answer on an `owner_approved` row, and reuse it only within its scope. Until then enqueue `legal_disclosure`.
   - `conflict` (conflict of interest, outside business, relatives, public official, competing business, directorships, worked here before): follows the owner's `conflict_questions.policy`. `hold` asks. `owner_default` types the owner's standing answer (a row with policy `owner_default`).

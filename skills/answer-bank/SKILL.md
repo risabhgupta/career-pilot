@@ -4,12 +4,13 @@ description: >-
   Look up an application question in the answer bank by type, classify
   sensitive ones (ID numbers, legal and credit disclosures, conflict-style
   questions), and hold them unless the owner approved an answer or set a
-  standing default for conflict-style questions. Use when a form asks
+  standing default for conflict-style questions. A pattern that names a country
+  matches only questions that name the same country. Use when a form asks
   something, when onboarding writes the bank, or when the owner approves a new
   answer. Compensation still goes through the comp-offers approval gate.
 license: MIT
 metadata:
-  version: "1.1"
+  version: "1.2"
   bot: career-pilot
 ---
 
@@ -61,6 +62,14 @@ Other holds:
 
 When the owner answers, add a row with the approval date, the scope
 (one employer or all) and `owner_approved`. Do not widen the scope.
+
+A row whose question pattern names a country matches only a question that
+names that same country. It does not match a question about a different
+country, or a question that names none. The country has to be written in the
+pattern; the scope column is not a country filter. "US" and "U.S." mean the
+United States, and the word "us" does not. Europe and the EU are one region,
+not a stand-in for Germany, France, or another member state. A pattern that
+names no country can still match a question that names one.
 
 "How did you hear about us?" is not stored per job. `heard_about()` in
 `answers.py` returns the real source: `Careers site` (or the closest dropdown

@@ -313,7 +313,8 @@
     f.appendChild(h("div", { class: "grid2" },
       sec("Response rate by source", "Sources with at least 3 applications. Replies = rejections, closures, interviews, assessments.", rateTable(function (r) { return r.source; }, "Source", 3)),
       sec("Response rate by country", null, rateTable(function (r) { return r.country; }, "Country", 1))));
-    f.appendChild(sec("Companies near the 3-application cap", "Counts every submitted role per company, including rejected ones.", capList()));
+    var companyCap = activeCompanyCap();
+    f.appendChild(sec(companyCap ? ("Companies near the " + companyCap + "-application cap") : "Companies with the most applications", "Counts every submitted role per company, including rejected ones.", capList()));
     return f;
   }
   function funnel() {
@@ -324,16 +325,27 @@
     var steps = [["Submitted", n], ["Acknowledged+", ack], ["Any reply", rep], ["Interview / OA", prog]];
     return hbars(steps.map(function (s) { return { label: s[0], value: s[1], text: s[1] + " · " + pct(s[1], n) }; }));
   }
+  function activeCompanyCap() {
+    var cap = D && D.cap_per_company;
+    return (typeof cap === "number" && cap > 0) ? cap : null;
+  }
   function capList() {
     var g = {}, names = {};
     ROWS.forEach(function (r) { var k = coKey(r.company); g[k] = (g[k] || 0) + 1; names[k] = names[k] || r.company.replace(/\s*\([^)]*\)/g, ""); });
-    var cap = D.cap_per_company || 3;
-    var arr = Object.keys(g).filter(function (k) { return g[k] >= cap - 1; }).sort(function (a, b) { return g[b] - g[a] || names[a].localeCompare(names[b]); });
-    if (!arr.length) return h("p", { class: "muted", text: "No company is at 2 or more." });
+    var cap = activeCompanyCap();
+    var arr = Object.keys(g).sort(function (a, b) { return g[b] - g[a] || names[a].localeCompare(names[b]); });
+    if (cap) arr = arr.filter(function (k) { return g[k] >= cap - 1; });
+    else arr = arr.filter(function (k) { return g[k] >= 3; }).slice(0, 12);
+    if (!arr.length) return h("p", { class: "muted", text: cap ? ("No company is at " + (cap - 1) + " or more.") : "No company has 3 or more applications." });
+    var head = cap
+      ? h("thead", null, h("tr", null, h("th", { text: "Company" }), h("th", { text: "Used" }), h("th", { class: "num", text: "Slots left" })))
+      : h("thead", null, h("tr", null, h("th", { text: "Company" }), h("th", { class: "num", text: "Applications" })));
     return h("div", { class: "tbl-wrap" }, h("table", { class: "dt keep" },
-      h("thead", null, h("tr", null, h("th", { text: "Company" }), h("th", { text: "Used" }), h("th", { class: "num", text: "Slots left" }))),
+      head,
       h("tbody", null, arr.map(function (k) {
-        var used = g[k], left = Math.max(0, cap - used);
+        var used = g[k];
+        if (!cap) return h("tr", null, h("td", { text: names[k] }), h("td", { class: "num", text: String(used) }));
+        var left = Math.max(0, cap - used);
         return h("tr", null, h("td", { text: names[k] }), h("td", null, h("span", { class: "cap-dots" + (left === 0 ? " full" : ""), text: new Array(Math.min(used, 6) + 1).join("● ").trim() }), " ", h("span", { class: "muted fine", text: used + "/" + cap })), h("td", { class: "num", text: left === 0 ? (used > cap ? "0 (over)" : "0") : left }));
       }))));
   }

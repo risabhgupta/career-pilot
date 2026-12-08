@@ -14,6 +14,7 @@ import inferred  # noqa: E402
 import ledger  # noqa: E402
 import policy  # noqa: E402
 import pcommon  # noqa: E402
+import status  # noqa: E402
 
 BANK = """| Question pattern | Type | Answer | Scope | Approved | Policy |
 |---|---|---|---|---|---|
@@ -157,3 +158,109 @@ def test_inferred_answers_refuse_never_infer_topics_and_group_report(tmp_path):
     assert inferred.main(["record", str(out), "--question", "Any criminal record?", "--answer", "No",
                           "--basis", "x", "--out", str(out)]) == 2
     assert not out.exists()
+
+
+COUNTRY_BANK = """| Question pattern | Type | Answer | Scope | Approved | Policy |
+|---|---|---|---|---|---|
+| Will you require visa sponsorship in the United States? | sponsorship | No, United States | United States | 2026-01-01 | owner_approved |
+| Will you require visa sponsorship in the United Kingdom? | sponsorship | Yes, United Kingdom | United Kingdom | 2026-01-01 | owner_approved |
+| Will you require visa sponsorship in Germany? | sponsorship | Yes, Germany | Germany | 2026-01-01 | owner_approved |
+| Will you require visa sponsorship in Ireland? | sponsorship | Yes, Ireland | Ireland | 2026-01-01 | owner_approved |
+| Notice period | notice | 30 days | all | 2026-01-01 | owner_approved |
+| visa sponsorship | sponsorship | Ask owner | all | | hold |
+"""
+
+PIPE_TRACKER = """| Date | Company | Role | Location | Source | URL / Job ID | Posted | Score | Status | Evidence |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-02-01 | Example Corp | Staff Engineer \\| Platform | City A | Greenhouse | https://example.com/jobs/1 | 2026-01-30 | 84 | Backlog | queued |
+| 2026-02-02 | Example Corp | Senior Engineer | Platform | City A | Greenhouse | https://example.com/jobs/2 | 2026-01-30 | 84 (Java, Kafka) | Backlog | queued |
+| 2026-02-03 | Sample Labs | Data Engineer | City B | Lever | https://example.com/jobs/3 | 2026-01-30 | 70 | Submitted | confirm: ok \\| note; shot: b.png |
+| 2026-02-04 | Northwind Trading | Backend Engineer | City A | Greenhouse | https://example.com/jobs/4 | 2026-01-30 | 81 | Submitted | confirm: ok | shot: c.png |
+"""
+
+
+@pytest.mark.unit
+def test_country_names_do_not_false_positive():
+    assert answers._countries("Please tell us your notice period") == set()
+    assert answers._countries("How did you hear about us?") == set()
+    assert answers._countries("https://example.wd1.myworkdayjobs.com/en-US/careers") == set()
+    assert answers._countries("Bank of America") == set()
+    assert answers._countries("South America") == set()
+    assert answers._countries("North America") == set()
+    assert answers._countries("New England") == set()
+    assert answers._countries("Ukraine") == set()
+    assert answers._countries("Indiana") == set()
+    assert answers._countries("American Indian") == set()
+    assert "us" in answers._countries("in the US")
+    assert "us" in answers._countries("in the us")
+    assert "us" in answers._countries("U.S. citizen")
+    assert "us" in answers._countries("visa sponsorship in the USA")
+    assert "us" in answers._countries("work in America")
+    assert "us" in answers._countries("non-US citizen")
+    assert answers._countries("British Columbia") == {"canada"}
+    assert answers._countries("Northern Ireland") == {"uk"}
+    assert answers._countries("Ireland") == {"ireland"}
+    assert answers._countries("Germany") == {"germany"}
+    assert answers._countries("France") == {"france"}
+    assert answers._countries("Europe") == {"eu"}
+    assert answers._countries("the EU") == {"eu"}
+    assert answers._countries("eu") == set()
+    assert answers._countries("queue") == set()
+    assert {"united", "states", "kingdom"} <= answers._COUNTRY_OVERLAP_SKIP
+
+
+@pytest.mark.unit
+def test_country_specific_rows_match_only_that_country():
+    entries = answers.parse_bank(COUNTRY_BANK)
+
+    def used(question):
+        result = answers.resolve(question, entries)
+        return result["action"], result.get("answer")
+
+    assert used("Will you require visa sponsorship in the United States?") == ("use", "No, United States")
+    assert used("Will you require visa sponsorship in the USA?") == ("use", "No, United States")
+    assert used("Will you require visa sponsorship in the UK?") == ("use", "Yes, United Kingdom")
+    assert used("Will you require visa sponsorship in Germany?") == ("use", "Yes, Germany")
+    assert used("Will you require visa sponsorship in Ireland?") == ("use", "Yes, Ireland")
+    # Northern Ireland is the UK, not the Ireland row.
+    assert used("Will you require visa sponsorship in Northern Ireland?") == ("use", "Yes, United Kingdom")
+    # Word overlap would clear the 0.6 bar; the country gate is what blocks these.
+    assert used("Will you require visa sponsorship? Please tell us.") == ("hold", None)
+    assert used("Will you require visa sponsorship in France?") == ("hold", None)
+    assert used("Will you require visa sponsorship in Europe?") == ("hold", None)
+    assert used("Will you require visa sponsorship in Canada?") == ("hold", None)
+    assert used("Will you require visa sponsorship in South America?") == ("hold", None)
+    assert used("Will you require visa sponsorship in British Columbia?") == ("hold", None)
+    # A pattern that names no country still matches a question that names one.
+    notice = answers.resolve("What is your notice period in Germany?", entries)
+    assert notice["action"] == "use" and notice["answer"] == "30 days"
+    assert answers._matches("sponsorship in Europe", "sponsorship in the EU") is True
+    assert answers._matches("sponsorship in Europe", "sponsorship in Germany") is False
+
+
+@pytest.mark.unit
+def test_plain_tracker_rows_split_as_before():
+    example = (ROOT / "bots/career-pilot/templates/tracker.example.md").read_text()
+    for line in example.splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        legacy = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        assert pcommon.split_markdown_row(line) == legacy
+
+
+@pytest.mark.unit
+def test_role_pipe_does_not_move_status():
+    rows = {row["role"]: row for row in ledger.parse_tracker(PIPE_TRACKER)}
+    assert rows["Staff Engineer | Platform"]["status"] == "Backlog"
+    assert rows["Senior Engineer | Platform"]["status"] == "Backlog"
+    assert rows["Senior Engineer | Platform"]["score"] == "84 (Java, Kafka)"
+    assert rows["Data Engineer"]["status"] == "Submitted"
+    assert rows["Data Engineer"]["evidence"] == "confirm: ok | note; shot: b.png"
+    assert rows["Backend Engineer"]["status"] == "Submitted"
+    assert rows["Backend Engineer"]["evidence"] == "confirm: ok | shot: c.png"
+    report = ledger.check(ledger.parse_tracker(PIPE_TRACKER))
+    assert report["counted"] == 2
+    assert report["unproven"] == []
+    parsed = {row["role"]: row["status"] for row in status.parse_tracker(PIPE_TRACKER)}
+    assert parsed["Senior Engineer | Platform"] == "Backlog"
+    assert parsed["Staff Engineer | Platform"] == "Backlog"

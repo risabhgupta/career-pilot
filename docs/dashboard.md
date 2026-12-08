@@ -10,7 +10,7 @@ GitHub Pages repository, or open the built folder from disk (serve it with
 | Overview | `#/overview` | Totals, applied today and this week, response rate, status mix, next up, what needs you |
 | Upcoming | `#/upcoming` | Interviews and assessments by day in your time zone, then recently held |
 | Applications | `#/applications` | Searchable, filterable, sortable table of every submitted application |
-| Insights | `#/insights` | Per-day charts, country, city, source, funnel, response rate by source and country, companies near the cap |
+| Insights | `#/insights` | Per-day charts, country, city, source, funnel, response rate by source and country, companies near the cap (or the most applications when no cap is set) |
 | Action needed | `#/actions` | Items waiting on you, by priority, with due times |
 | Daily digest | `#/digest` | One section per day, newest first: submitted, replies, events |
 
@@ -53,7 +53,7 @@ two-hourly routine.
 
 | File | Purpose |
 |---|---|
-| `local/tracker.md` | The tracker table. Rows with status Needs owner, Backlog or Action needed are not applications. Dates may be ISO or `D Mon YYYY`. |
+| `local/tracker.md` | The tracker table. Rows with status Needs owner, Backlog or Action needed are not applications. Dates may be ISO or `D Mon YYYY`. Write a pipe inside a cell as `\|`. An unescaped pipe in the role title stays in that column, so the status does not shift. |
 | `local/dashboard_state/upcoming.json` | Interviews and assessments you add. Shape: `config_examples/dashboard_upcoming.example.json`. |
 | `local/dashboard_state/actions.json` | Action-needed items. `resolve_regex` plus `since` hide an item once a matching application appears. Shape: `config_examples/dashboard_actions.example.json`. |
 | `local/dashboard_state/overrides.json` | Optional status fixes by regex. Shape: `config_examples/dashboard_overrides.example.json`. |
@@ -69,6 +69,12 @@ only rows whose Evidence has `confirm:` and `shot:` are counted.
 
 Locations come from the Location cell, then the role title. If neither names a
 known city or country, the row shows "Not stated".
+
+`cap_per_company` in the dashboard config is the cap drawn on Insights. Set it
+to null when there is no cap: the section is titled "Companies with the most
+applications" and lists up to 12 companies with 3 or more submitted roles,
+without a slots-left column. A number keeps the near-cap table (companies at
+one under the cap or above) and the slots-left column.
 
 ## Privacy guard
 
